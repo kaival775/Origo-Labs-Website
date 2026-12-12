@@ -50,34 +50,24 @@ const ROUTING_PROFILES = [
   },
 ]
 
-export function WorkbenchAndWorkflow({ onOpenImage }) {
+export function WorkbenchSection({ onOpenImage }) {
   const [approvalStatus, setApprovalStatus] = useState('pending') // 'pending' | 'approved' | 'rejected'
   const [retrievalIdx, setRetrievalIdx] = useState(0)
   const [routingIdx, setRoutingIdx] = useState(0)
 
-  const timelineRef = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 0.75', 'end 0.65'],
-  })
-  const progressHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
-
   const activeDoc = RETRIEVAL_CHIPS[retrievalIdx]
   const activeRoute = ROUTING_PROFILES[routingIdx]
-  const pillarIcons = [Shield, Eye, FileCheck2]
 
   return (
-    <>
-      {/* [03] INTERACTIVE WORKBENCH BENTO (Live product UI instead of raw video screenshots) */}
       <section
         id="workbench"
-        className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
+        className="arch-grid arch-section bg-[var(--bg-deep)] text-[var(--ink-light)] py-20 sm:py-28"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
               <div className="mb-4">
-                <SectionLabel index="04">INSIDE THE WORKBENCH</SectionLabel>
+                <SectionLabel index="03">INSIDE THE WORKBENCH</SectionLabel>
               </div>
               <h2 className="kyma-h2 text-white m-0">
                 BUILT FOR <span className="text-[var(--accent)]">LIVE INSPECTION.</span>
@@ -325,11 +315,22 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
           </div>
         </div>
       </section>
+  )
+}
 
-      {/* [05] HOW IT WORKS — Warm Cream Vertical Tick-Ruler Timeline with Unified Rounded Cards */}
+export function WorkflowSection() {
+  const timelineRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 0.75', 'end 0.65'],
+  })
+  const progressHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
+  const pillarIcons = [Shield, Eye, FileCheck2]
+
+  return (
       <section
         id="workflow"
-        className="arch-grid arch-section bg-[var(--bg-cream)] text-[var(--ink-dark)] py-20 sm:py-28 border-b border-black/15"
+        className="arch-grid arch-section bg-[var(--bg-stone)] text-[var(--ink-dark)] py-20 sm:py-28"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="mb-6">
@@ -407,6 +408,5 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
           </div>
         </div>
       </section>
-    </>
   )
 }

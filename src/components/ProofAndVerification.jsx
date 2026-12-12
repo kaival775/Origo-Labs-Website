@@ -23,10 +23,12 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
 
   return (
     <>
-      {/* [05] FEATURED RECORDED RUN — Interactive Proof Card (raw captures open on demand) */}
+      <div className="blend-cream-to-dark" aria-hidden="true" />
+
+      {/* [06] FEATURED RECORDED RUN — Chapter 3 Dark Opening */}
       <section
         id="recorded-run"
-        className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
+        className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.06]"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="mb-6">
@@ -120,10 +122,10 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
         </div>
       </section>
 
-      {/* [06] AUTHENTICITY, CHECKSUMS & OPEN LIMITS */}
+      {/* [07] AUTHENTICITY, CHECKSUMS & OPEN LIMITS */}
       <section
         id="verification"
-        className="arch-grid arch-section bg-[#08080b] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
+        className="arch-grid arch-section bg-[#09090e] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.06]"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
@@ -205,10 +207,10 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
         </div>
       </section>
 
-      {/* [07] INTEGRATIONS CHECKERBOARD */}
+      {/* [08] INTEGRATIONS CHECKERBOARD */}
       <section
         id="integrations"
-        className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
+        className="arch-grid arch-section bg-[var(--bg-deep)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.06]"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">

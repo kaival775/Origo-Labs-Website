@@ -5,7 +5,7 @@ import { Navbar } from './src/components/Navbar'
 import { HeroSection } from './src/components/HeroSection'
 import { ExecutorFlowSection } from './src/components/ExecutorFlowSection'
 import { PhilosophyAndEstimator } from './src/components/PhilosophyAndEstimator'
-import { WorkbenchAndWorkflow } from './src/components/WorkbenchAndWorkflow'
+import { WorkbenchSection, WorkflowSection } from './src/components/WorkbenchAndWorkflow'
 import { ProofAndVerification } from './src/components/ProofAndVerification'
 import { BuilderTiersAndFooter } from './src/components/BuilderTiersAndFooter'
 import { DemoModal, ImageZoomModal, ManifestModal, NoteModal } from './src/components/Modals'
@@ -60,9 +60,11 @@ export default function App() {
 
         <ExecutorFlowSection />
 
+        <WorkbenchSection onOpenImage={openImage} />
+
         <PhilosophyAndEstimator />
 
-        <WorkbenchAndWorkflow onOpenImage={openImage} />
+        <WorkflowSection />
 
         <ProofAndVerification
           onOpenImage={openImage}

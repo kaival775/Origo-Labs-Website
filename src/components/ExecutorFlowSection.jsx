@@ -102,7 +102,7 @@ export function ExecutorFlowSection() {
   return (
     <section
       id="architecture"
-      className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
+      className="arch-grid arch-section bg-[#09090e] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.06]"
     >
       <div className="max-w-[1380px] mx-auto">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">

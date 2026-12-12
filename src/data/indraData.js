@@ -84,14 +84,14 @@ export const LINKS = {
 export const NAV_SECTIONS = [
   { id: 'overview', index: '01', label: 'Overview' },
   { id: 'architecture', index: '02', label: 'Architecture' },
-  { id: 'philosophy', index: '03', label: 'Estimator' },
-  { id: 'workbench', index: '04', label: 'Workbench' },
+  { id: 'workbench', index: '03', label: 'Workbench' },
+  { id: 'philosophy', index: '04', label: 'Estimator' },
   { id: 'workflow', index: '05', label: 'Process' },
   { id: 'recorded-run', index: '06', label: 'Case Proof' },
   { id: 'verification', index: '07', label: 'Checksums' },
   { id: 'integrations', index: '08', label: 'Integrations' },
-  { id: 'builder', index: '09', label: 'Founders' },
-  { id: 'tiers', index: '10', label: 'Access' },
+  { id: 'tiers', index: '09', label: 'Access' },
+  { id: 'builder', index: '10', label: 'Founders' },
   { id: 'questions', index: '11', label: 'FAQ' },
   { id: 'download', index: '12', label: 'Get Indra' },
 ]

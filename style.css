@@ -4,10 +4,11 @@
 
 :root {
   --bg-dark: #07070a;
-  --bg-deep: #0b0b10;
-  --surface-dark: #0e0e14;
-  --surface-dark-2: #15151e;
+  --bg-deep: #0b0b11;
+  --surface-dark: #101018;
+  --surface-dark-2: #171722;
   --bg-cream: #f4f4e8;
+  --bg-stone: #ebeae0;
   --ink-dark: #07070a;
   --ink-light: #f4f4f6;
   --accent: #7cf4ca;
@@ -15,7 +16,7 @@
   --ember: #f0a868;
   --muted-dark: #9ca0ab;
   --muted-light: #5c5c56;
-  --grid-line: rgba(156, 156, 156, 0.12);
+  --grid-line: rgba(156, 156, 156, 0.1);
   --pad: max(4vw, (100vw - 1380px) / 2);
   --ease-expo: cubic-bezier(0.2, 0.75, 0.16, 1);
   background: var(--bg-dark);
@@ -107,6 +108,31 @@ body::after {
       rgba(255, 255, 255, 0.05) 1px,
       transparent 1px,
       transparent 10px
+    );
+  }
+
+  /* Soft organic tonal transition bands between dark and warm-cream chapters */
+  .blend-dark-to-cream {
+    height: clamp(72px, 8vw, 128px);
+    background: linear-gradient(
+      180deg,
+      #0b0b11 0%,
+      #1a1b20 26%,
+      #4a4c4b 54%,
+      #b5b5aa 78%,
+      #f4f4e8 100%
+    );
+  }
+
+  .blend-cream-to-dark {
+    height: clamp(72px, 8vw, 128px);
+    background: linear-gradient(
+      180deg,
+      #ebeae0 0%,
+      #b0b0a5 24%,
+      #474849 52%,
+      #181920 78%,
+      #07070a 100%
     );
   }
 

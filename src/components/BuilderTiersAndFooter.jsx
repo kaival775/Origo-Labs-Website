@@ -60,16 +60,111 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
 
   return (
     <>
-      {/* [09] THE TEAM & OPERATING CHARTER — Warm Cream with Unified Rounded Studio Cards */}
+      {/* [09] ACCESS & PILOTS — Completing Chapter 3 Dark */}
+      <section
+        id="tiers"
+        className="arch-grid arch-section bg-[var(--bg-deep)] text-[var(--ink-light)] py-20 sm:py-28"
+      >
+        <div className="max-w-[1380px] mx-auto">
+          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+            <div>
+              <div className="mb-4">
+                <SectionLabel index="09">ACCESS &amp; PILOTS</SectionLabel>
+              </div>
+              <h2 className="kyma-h2 text-white m-0">
+                OPEN SOURCE FIRST. <span className="text-[var(--accent)]">PILOTS</span> WHEN READY.
+              </h2>
+            </div>
+
+            <div className="inline-flex rounded-full border border-white/15 bg-[var(--surface-dark)] p-1">
+              {[
+                ['openSource', 'OPEN SOURCE (MIT)'],
+                ['pilot', 'PILOT & VALIDATION'],
+              ].map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setTierMode(key)}
+                  aria-pressed={tierMode === key}
+                  className={`px-4 py-2 rounded-full font-mono-tech text-xs transition-colors cursor-pointer ${
+                    tierMode === key
+                      ? 'bg-[var(--accent)] text-[#07070a] font-bold'
+                      : 'text-[var(--muted-dark)] hover:text-white'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-6">
+            {activeTiers.map((tier) => (
+              <div
+                key={tier.name}
+                className={`flex flex-col justify-between p-6 sm:p-8 rounded-2xl border ${
+                  tier.featured
+                    ? 'bg-[var(--surface-dark-2)] border-[var(--accent)]/60 shadow-[0_0_40px_-15px_rgba(124,244,202,0.25)]'
+                    : 'bg-[var(--surface-dark)] border-white/10'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-6">
+                    <span className="font-mono-tech text-xs text-[var(--muted-dark)]">{tier.period}</span>
+                    <span
+                      className={`font-mono-tech text-[10px] px-2.5 py-1 rounded-full font-bold ${
+                        tier.featured ? 'bg-[var(--accent)] text-[#07070a]' : 'border border-white/15 text-white'
+                      }`}
+                    >
+                      {tier.tag}
+                    </span>
+                  </div>
+
+                  <h3 className="kyma-h3 text-white mb-2">{tier.name}</h3>
+                  <div className="font-display font-extrabold text-4xl sm:text-5xl text-[var(--accent)] tracking-tight mb-4">
+                    <ScrambleText text={tier.price} />
+                  </div>
+                  <p className="text-sm text-[var(--muted-dark)] leading-relaxed mb-6">{tier.summary}</p>
+
+                  <ul className="space-y-3 border-t border-white/10 pt-5 mb-8 list-none p-0">
+                    {tier.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5 font-mono-tech text-[11px] text-white/90">
+                        <Check className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <a
+                  href={tier.href}
+                  target={tier.href.startsWith('#') ? undefined : '_blank'}
+                  rel={tier.href.startsWith('#') ? undefined : 'noreferrer'}
+                  className="kyma-cta group"
+                >
+                  <span>{tier.cta}</span>
+                  <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--accent)] text-[#07070a]">
+                    <PixelArrow className="w-4 h-4" />
+                  </span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="blend-dark-to-cream" aria-hidden="true" />
+
+      {/* [10] THE FOUNDERS & CHARTER — Chapter 4 Warm Cream */}
       <section
         id="builder"
-        className="arch-grid arch-section bg-[var(--bg-cream)] text-[var(--ink-dark)] py-20 sm:py-28 border-b border-black/15"
+        className="arch-grid arch-section bg-[var(--bg-cream)] text-[var(--ink-dark)] py-20 sm:py-24 border-b border-black/10"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
               <div className="mb-4">
-                <SectionLabel index="09" light>
+                <SectionLabel index="10" light>
                   THE FOUNDERS
                 </SectionLabel>
               </div>
@@ -169,103 +264,10 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
         </div>
       </section>
 
-      {/* [10] ACCESS & PILOTS */}
-      <section
-        id="tiers"
-        className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
-      >
-        <div className="max-w-[1380px] mx-auto">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <div>
-              <div className="mb-4">
-                <SectionLabel index="10">ACCESS &amp; PILOTS</SectionLabel>
-              </div>
-              <h2 className="kyma-h2 text-white m-0">
-                OPEN SOURCE FIRST. <span className="text-[var(--accent)]">PILOTS</span> WHEN READY.
-              </h2>
-            </div>
-
-            <div className="inline-flex rounded-full border border-white/15 bg-[var(--surface-dark)] p-1">
-              {[
-                ['openSource', 'OPEN SOURCE (MIT)'],
-                ['pilot', 'PILOT & VALIDATION'],
-              ].map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setTierMode(key)}
-                  aria-pressed={tierMode === key}
-                  className={`px-4 py-2 rounded-full font-mono-tech text-xs transition-colors cursor-pointer ${
-                    tierMode === key
-                      ? 'bg-[var(--accent)] text-[#07070a] font-bold'
-                      : 'text-[var(--muted-dark)] hover:text-white'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-6">
-            {activeTiers.map((tier) => (
-              <div
-                key={tier.name}
-                className={`flex flex-col justify-between p-6 sm:p-8 rounded-2xl border ${
-                  tier.featured
-                    ? 'bg-[var(--surface-dark-2)] border-[var(--accent)]/60 shadow-[0_0_40px_-15px_rgba(124,244,202,0.25)]'
-                    : 'bg-[var(--surface-dark)] border-white/10'
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-6">
-                    <span className="font-mono-tech text-xs text-[var(--muted-dark)]">{tier.period}</span>
-                    <span
-                      className={`font-mono-tech text-[10px] px-2.5 py-1 rounded-full font-bold ${
-                        tier.featured ? 'bg-[var(--accent)] text-[#07070a]' : 'border border-white/15 text-white'
-                      }`}
-                    >
-                      {tier.tag}
-                    </span>
-                  </div>
-
-                  <h3 className="kyma-h3 text-white mb-2">{tier.name}</h3>
-                  <div className="font-display font-extrabold text-4xl sm:text-5xl text-[var(--accent)] tracking-tight mb-4">
-                    <ScrambleText text={tier.price} />
-                  </div>
-                  <p className="text-sm text-[var(--muted-dark)] leading-relaxed mb-6">{tier.summary}</p>
-
-                  <ul className="space-y-3 border-t border-white/10 pt-5 mb-8 list-none p-0">
-                    {tier.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2.5 font-mono-tech text-[11px] text-white/90">
-                        <Check className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <a
-                  href={tier.href}
-                  target={tier.href.startsWith('#') ? undefined : '_blank'}
-                  rel={tier.href.startsWith('#') ? undefined : 'noreferrer'}
-                  className="kyma-cta group"
-                >
-                  <span>{tier.cta}</span>
-                  <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--accent)] text-[#07070a]">
-                    <PixelArrow className="w-4 h-4" />
-                  </span>
-                </a>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* [11] FAQ & ENGINEERING NOTES — Warm Cream with Unified Rounded Studio Cards */}
+      {/* [11] FAQ & ENGINEERING NOTES — Warm Stone (#ebeae0) extending Chapter 4 */}
       <section
         id="questions"
-        className="arch-grid arch-section bg-[var(--bg-cream)] text-[var(--ink-dark)] py-20 sm:py-28 border-b border-black/15"
+        className="arch-grid arch-section bg-[var(--bg-stone)] text-[var(--ink-dark)] py-20 sm:py-24 border-b border-black/10"
       >
         <div className="max-w-[1380px] mx-auto space-y-24">
           <div className="grid lg:grid-cols-12 gap-10">
@@ -376,12 +378,12 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
         </div>
       </section>
 
-      {/* [12] DOWNLOAD & WORKFLOW PILOT FORM */}
+      {/* [12] DOWNLOAD & WORKFLOW PILOT CARD — Elevated Dark Panel inside Warm Cream Closing */}
       <section
         id="download"
-        className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
+        className="arch-grid arch-section bg-[var(--bg-cream)] text-[var(--ink-dark)] pt-20 pb-10"
       >
-        <div className="max-w-[1380px] mx-auto">
+        <div className="max-w-[1380px] mx-auto bg-[#09090e] text-[var(--ink-light)] rounded-3xl border border-black p-6 sm:p-10 lg:p-12 shadow-2xl">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-6">
               <SectionLabel index="12">WINDOWS x64 / {BRAND.tag}</SectionLabel>
