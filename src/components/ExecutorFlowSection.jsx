@@ -198,7 +198,7 @@ export function ExecutorFlowSection() {
         </div>
 
         {/* Interactive Hub-and-Spoke "Executor" Flow Canvas */}
-        <div className="studio-card p-5 sm:p-8 lg:p-10 shadow-[0_30px_90px_rgba(0,0,0,0.55)]">
+        <div className="harness-card studio-card p-5 sm:p-8 lg:p-10 shadow-[0_30px_90px_rgba(0,0,0,0.55)]">
           {/* Desktop 3-Column Bezier Flow Stage */}
           <div ref={stageRef} className="hidden lg:grid grid-cols-12 items-center relative min-h-[380px]">
             {/* Pixel-exact SVG Bezier Curves anchored to measured DOM icon & hub centers */}
@@ -210,9 +210,8 @@ export function ExecutorFlowSection() {
               {geometry.leftPaths.map((p, idx) => {
                 const isSelected = selectedId === p.id
                 return (
-                  <g key={p.id}>
-                    <path
-                      d={p.d}
+                  <g key={p.id} className="harness-inputs" style={{ "--branch": (Math.abs(idx - 2) * 90) + "ms" }}>
+                    <path pathLength="1" d={p.d}
                       fill="none"
                       stroke={isSelected ? '#9aa0ff' : 'rgba(255,255,255,0.12)'}
                       strokeWidth={isSelected ? 2 : 1.1}
@@ -224,7 +223,7 @@ export function ExecutorFlowSection() {
                       strokeOpacity={isSelected ? 1 : 0.45}
                       strokeWidth={isSelected ? 2.4 : 1.4}
                       className="beam-pulse-slow"
-                      style={{ animationDelay: `${idx * 0.55}s` }}
+                      style={{ '--pulse-delay': `${idx * 0.55}s` }}
                     />
                   </g>
                 )
@@ -233,9 +232,8 @@ export function ExecutorFlowSection() {
               {geometry.rightPaths.map((p, idx) => {
                 const isSelected = selectedId === p.id
                 return (
-                  <g key={p.id}>
-                    <path
-                      d={p.d}
+                  <g key={p.id} className="harness-outputs" style={{ "--branch": (Math.abs(idx - 2) * 90 + 90) + "ms" }}>
+                    <path pathLength="1" d={p.d}
                       fill="none"
                       stroke={isSelected ? '#34d399' : 'rgba(255,255,255,0.12)'}
                       strokeWidth={isSelected ? 2 : 1.1}
@@ -247,7 +245,7 @@ export function ExecutorFlowSection() {
                       strokeOpacity={isSelected ? 1 : 0.4}
                       strokeWidth={isSelected ? 2.4 : 1.4}
                       className="beam-pulse-slow"
-                      style={{ animationDelay: `${idx * 0.55 + 0.35}s` }}
+                      style={{ '--pulse-delay': `${idx * 0.55 + 0.35}s` }}
                     />
                   </g>
                 )
@@ -295,7 +293,7 @@ export function ExecutorFlowSection() {
             </div>
 
             {/* Center Node: INDRA HARNESS Core Squircle */}
-            <div className="col-span-6 flex justify-center relative z-10">
+            <div className="harness-core col-span-6 flex justify-center relative z-10">
               <div
                 ref={hubRef}
                 className="w-44 h-44 rounded-3xl bg-[#121218] border border-white/20 shadow-[0_0_60px_rgba(108,114,255,0.22)] flex flex-col items-center justify-center p-5 text-center relative"
@@ -359,7 +357,7 @@ export function ExecutorFlowSection() {
           </div>
 
           {/* Mobile Compact Flow Stack */}
-          <div className="lg:hidden space-y-5">
+          <div className="harness-mobile lg:hidden space-y-5">
             <div className="p-4 rounded-2xl bg-[#121218] border border-white/15 flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-white text-[#09090b] flex items-center justify-center shrink-0">
                 <IndraLogoMark className="w-6 h-6" />
@@ -371,11 +369,12 @@ export function ExecutorFlowSection() {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-3">
-              {[...INPUT_NODES, ...OUTPUT_NODES].map((node) => (
+              {[...INPUT_NODES, ...OUTPUT_NODES].map((node, index) => (
                 <button
                   key={node.id}
                   type="button"
                   onClick={() => setSelectedId(node.id)}
+                  style={{ "--branch": index * 60 + "ms" }}
                   className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                     selectedId === node.id
                       ? 'bg-[#181822] border-[var(--accent-bright)] text-white'

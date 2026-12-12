@@ -1,3 +1,4 @@
+import { BackToTop } from './ActionButtons'
 import { ContactForm } from './ContactForm'
 import React, { useState } from 'react'
 import { ArrowUpRight, Check, Terminal } from 'lucide-react'
@@ -446,7 +447,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
           </div>
 
           <div className="py-8 border-b border-zinc-200 overflow-hidden select-none" aria-hidden="true">
-            <div className="font-display font-extrabold text-[19vw] lg:text-[15.5vw] leading-[0.82] tracking-[-0.06em] uppercase text-[#09090b] text-center">
+            <div className="font-display font-extrabold text-[19vw] lg:text-[15.5vw] leading-[0.82] tracking-[-0.06em] uppercase text-[#09090b] text-center [mask-image:linear-gradient(to_top,rgba(0,0,0,0.22)_4%,transparent_98%)]">
               INDRA
             </div>
           </div>
@@ -455,9 +456,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
             <span>
               © 2026 INDRA BY ORIGO LABS · MIHIR KHATRI, KAIVALYA SONAWANE &amp; DIVYA PANDEY · MIT LICENSED
             </span>
-            <a href="#overview" className="text-[var(--accent-strong)] font-bold hover:underline">
-              BACK TO TOP ↑
-            </a>
+            <BackToTop />
           </div>
         </div>
       </footer>

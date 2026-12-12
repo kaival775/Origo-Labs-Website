@@ -1,0 +1,55 @@
+/*
+From Uiverse.io by JulanDeAlb - https://uiverse.io/JulanDeAlb/tall-swan-6
+MIT License, Copyright (c) JulanDeAlb (JulanDeAlb)
+*/
+.origo-menu-toggle svg {
+  height: 22px;
+  width: 22px;
+  transition: transform 600ms cubic-bezier(.4, 0, .2, 1);
+}
+.origo-menu-toggle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+  transition: stroke-dasharray 600ms cubic-bezier(.4, 0, .2, 1),
+              stroke-dashoffset 600ms cubic-bezier(.4, 0, .2, 1);
+}
+.origo-menu-toggle path:first-child { stroke-dasharray: 12 63 }
+.origo-menu-toggle[aria-expanded="true"] svg { transform: rotate(-45deg) }
+.origo-menu-toggle[aria-expanded="true"] path:first-child {
+  stroke-dasharray: 20 300;
+  stroke-dashoffset: -32.42;
+}
+@media (prefers-reduced-motion: reduce) {
+  .origo-menu-toggle svg, .origo-menu-toggle path { transition: none }
+}
+
+.primary-link {
+  position: relative;
+  padding-block: 12px;
+  white-space: pre;
+  transition: color .22s;
+}
+.primary-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 6px;
+  height: 1px;
+  background: var(--accent-bright);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .38s var(--ease-expo);
+}
+.primary-link:is(:hover, :focus-visible) { color: var(--ink-light) }
+.primary-link:is(:hover, :focus-visible)::after { transform: scaleX(1); transform-origin: left }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .primary-link > span > span { display: inline-block }
+  .primary-link:hover > span > span {
+    animation: nav-letter .42s var(--delay) ease-in-out;
+  }
+  @keyframes nav-letter {
+    45% { transform: translateY(-3px); color: var(--accent-bright) }
+  }
+}

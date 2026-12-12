@@ -1,9 +1,9 @@
-import React, { useState } from 'react'
+import { DownloadLink, WatchDemo } from './ActionButtons'
+import React, { useEffect, useRef, useState } from 'react'
+import { HeroCompletion } from './HeroCompletion'
 import { IndraCore } from './IndraCore'
 import { motion } from 'framer-motion'
 import {
-  ArrowRight,
-  Play,
   ShieldCheck,
   CheckCircle2,
   FolderLock,
@@ -112,7 +112,45 @@ const HERO_SCENARIOS = [
   },
 ]
 
+function WorkbenchReveal({ children }) {
+  // Measure a stationary wrapper so the animated panel never changes its own progress.
+  const target = useRef(null)
+  useEffect(() => {
+    const wrapper = target.current
+    const panel = wrapper.firstElementChild
+    let previous
+    function update() {
+      const top = wrapper.getBoundingClientRect().top
+      const progress = Math.max(0, Math.min(1, (1 - top / window.innerHeight) / 0.78))
+      if (previous === progress) return
+      previous = progress
+      const remaining = 1 - progress
+      panel.style.transform = progress === 1 ? 'none'
+        : `translateY(${88 * remaining}px) scale(${1 - .44 * remaining ** 1.35})`
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    const observer = new ResizeObserver(update)
+    observer.observe(wrapper.parentElement)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      observer.disconnect()
+    }
+  }, [])
+
+  return (
+    <div ref={target} id="hero-workbench" className="relative max-w-5xl mx-auto">
+      <div className="relative origin-top">
+        {children}
+      </div>
+    </div>
+  )
+}
+
 export function HeroSection({ onOpenDemo }) {
+  const [paused, setPaused] = useState(false)
   const [scenarioIdx, setScenarioIdx] = useState(0)
   const [approvedDemo, setApprovedDemo] = useState(false)
 
@@ -157,7 +195,7 @@ export function HeroSection({ onOpenDemo }) {
               className="hero-h1-wrap"
             >
               <h1>
-                Your AI<br/>workstation.<br/><span className="text-[var(--accent-bright)]">Your control.</span>
+                Your AI<br/>workstation.<br/><HeroCompletion paused={paused} />
               </h1>
             </motion.div>
 
@@ -176,22 +214,8 @@ export function HeroSection({ onOpenDemo }) {
               transition={{ duration: 0.55, delay: 0.14, ease: [0.2, 0.75, 0.16, 1] }}
               className="core-actions"
             >
-              <a
-                href="#download"
-                className="inline-flex items-center gap-2.5 px-6 h-12 rounded-full bg-white text-[#09090b] font-mono-tech text-xs font-bold hover:bg-[var(--accent)] hover:text-white transition-colors"
-              >
-                <span>Get for Windows</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-
-              <button
-                type="button"
-                onClick={onOpenDemo}
-                className="inline-flex items-center gap-2.5 px-5 h-12 rounded-full bg-[var(--surface-dark)] text-white border border-white/15 font-mono-tech text-xs font-bold hover:border-[var(--accent-bright)] hover:text-[var(--accent-bright)] transition-colors cursor-pointer"
-              >
-                <Play className="w-3.5 h-3.5 fill-current text-[var(--accent-bright)]" />
-                <span>Watch demo</span>
-              </button>
+              <DownloadLink>Get for Windows</DownloadLink>
+              <WatchDemo onClick={onOpenDemo} />
 
               <a
                 href="#architecture"
@@ -202,14 +226,9 @@ export function HeroSection({ onOpenDemo }) {
             </motion.div>
           </div>
 
-            <IndraCore active={scenarioIdx} select={selectScenario} />
+            <IndraCore paused={paused} setPaused={setPaused} active={scenarioIdx} select={selectScenario} />
           </div>
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.18, ease: [0.2, 0.75, 0.16, 1] }}
-            id="hero-workbench" className="relative max-w-5xl mx-auto"
-          >
+          <WorkbenchReveal>
             {/* Outer subtle halo behind window */}
             <div
               className="absolute -inset-3 rounded-[28px] opacity-55 blur-2xl pointer-events-none"
@@ -396,7 +415,7 @@ export function HeroSection({ onOpenDemo }) {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </WorkbenchReveal>
         </div>
       </section>
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { Pause, Play } from 'lucide-react'
 import { IndraLogoMark } from './Primitives'
 
@@ -35,10 +35,9 @@ function renderField(ctx, size, t, tiltX, tiltY, mode, compact) {
   ctx.restore()
 }
 
-export function IndraCore({ active, select }) {
+export function IndraCore({ active, select, paused, setPaused }) {
   const canvas = useRef(null)
   const time = useRef(0)
-  const [paused, setPaused] = useState(false)
   useEffect(() => {
     const el = canvas.current
     const ctx = el.getContext('2d')

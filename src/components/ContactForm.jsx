@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { CheckCircle2, Mail, Send } from 'lucide-react'
 import { CONTACT_EMAIL } from '../data/indraData'
 
 const service = 'https://formsubmit.co'
@@ -7,6 +7,8 @@ const control = 'mt-2 w-full rounded-xl border border-white/15 bg-[#09090d] px-3
 
 export function ContactForm() {
   const [status, setStatus] = useState('idle')
+  const [note, setNote] = useState('')
+  const accepted = status === 'accepted'
   const inFlight = useRef(false)
   const sending = status === 'sending'
 
@@ -44,6 +46,7 @@ export function ContactForm() {
       if (/activat|confirm your email/i.test(result.message || '')) {
         setStatus('activation')
       } else if (result.success === true || result.success === 'true') {
+        setNote(data.get('message').slice(0, 96))
         form.reset()
         setStatus('accepted')
       } else {
@@ -65,7 +68,7 @@ export function ContactForm() {
         <p className="text-sm text-[var(--muted-dark)] mt-2">Ask about Indra, share feedback or tell us what you’d like to automate.</p>
       </div>
       <form action={`${service}/${CONTACT_EMAIL}`} method="post" onSubmit={submit}
-        onInput={e => { e.target.setCustomValidity(''); if (!sending) setStatus('idle') }}
+        onInput={e => { e.target.setCustomValidity(''); if (accepted) setNote(''); if (!sending) setStatus('idle') }}
         aria-busy={sending} aria-label="Contact Origo Labs">
         <input type="hidden" name="_subject" value="Indra website inquiry | Origo Labs" />
         <input type="hidden" name="_template" value="table" />
@@ -100,12 +103,35 @@ export function ContactForm() {
             <input type="checkbox" required className="mt-1 size-4 shrink-0 accent-indigo-500"/>
             <span>I agree to send my details through FormSubmit so Origo Labs can reply. Please leave out passwords, API keys and confidential data.</span>
           </label>
-          <button type="submit" className="kyma-cta group w-full disabled:opacity-60">
-            {sending ? 'Sending…' : 'Send message'} <ArrowUpRight className="size-5"/>
-          </button>
+          <div className="send-slot" data-state={status}>
+            {accepted && note && (
+              <div className="send-flight" aria-hidden="true" onAnimationEnd={event => {
+                if (event.target === event.currentTarget) setNote('')
+              }}>
+                <div className="send-sheet">
+                  <strong>INDRA / ORIGO LABS</strong>
+                  <span>{note}</span>
+                </div>
+                <i className="plane-wing" /><i className="plane-keel" />
+              </div>
+            )}
+            {accepted ? (
+              <div className="send-receipt">
+                <CheckCircle2 size={22} aria-hidden="true" />
+                <div>
+                  <strong>Thanks for reaching out.</strong>
+                  <p>Accepted for delivery to Origo Labs.</p>
+                </div>
+              </div>
+            ) : (
+              <button type="submit" className="kyma-cta w-full">
+                {sending ? 'Sending…' : 'Send message'} <Send size={19} aria-hidden="true"/>
+              </button>
+            )}
+          </div>
         </fieldset>
       </form>
-      <div role="status" className="text-sm mt-4 text-zinc-200">
+      <div role="status" className={accepted ? "sr-only" : "text-sm mt-4 text-zinc-200"}>
         {status === 'accepted' && <span className="text-[var(--signal)]">Thanks! Your inquiry was accepted for delivery to Origo Labs.</span>}
         {status === 'activation' && 'Our contact inbox is awaiting activation. Please use the email link below for now.'}
         {status === 'offline' && 'This preview cannot send messages. Use the hosted website or email us below.'}

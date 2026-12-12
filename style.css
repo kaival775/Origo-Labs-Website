@@ -1,4 +1,6 @@
 @import "tailwindcss" source(none);
+@import "./src/components/ActionButtons.css";
+@import "./src/components/MenuToggle.css";
 @source "./App.jsx";
 @source "./src";
 
@@ -235,7 +237,7 @@ body::after {
 
 .beam-pulse-slow {
   stroke-dasharray: 38 220;
-  animation: beam-travel 4s linear infinite;
+  animation: beam-travel 4s linear var(--pulse-delay, 0s) infinite;
 }
 
 input[type="range"].indra-slider {
@@ -456,7 +458,7 @@ dialog.indra-dialog::backdrop {
   .core-copy .hero-h1-wrap h1 {font-size:min(10.35vw,68px)}
   .core-actions {justify-content:center;gap:8px}
   .core-actions a:last-child {display:none}
-  .core-actions>* {font-size:11px;padding-inline:14px}
+
   .indra-core {max-width:390px}
   .core-node {padding:0 10px;font-size:10px}
   .node-0 {top:0;right:6%}
@@ -547,4 +549,168 @@ main#main { overflow-x: clip }
   @supports not selector(::-webkit-scrollbar) {
     html { scrollbar-color: var(--accent) var(--bg-deep) }
   }
+}
+
+.hero-completion {
+  color: var(--accent-bright);
+  white-space: pre;
+  display: inline-grid;
+  vertical-align: top;
+}
+.hero-completion::before, .hero-typing { grid-area: 1 / 1 }
+.hero-completion::before { content: "Your control."; visibility: hidden }
+.hero-suggestion { opacity: .4 }
+.hero-typed { position: relative }
+.hero-typed::after {
+  content: '';
+  position: absolute;
+  inset: .15em -.035em .15em auto;
+  width: .035em;
+  background: currentColor;
+  animation: hero-caret 1s steps(2, jump-none) infinite;
+}
+@keyframes hero-caret { to { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-typed::after { display: none }
+}
+
+/* The flight is anchored to the button so resizing the form keeps the landing aligned. */
+.send-slot { position: relative; isolation: isolate }
+.send-slot[data-state="sending"] button { background: var(--accent-strong); color: white }
+.send-flight { display: none }
+.send-receipt {
+  min-height: 72px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #34d39955;
+  background: #102421;
+  color: var(--signal);
+  border-radius: 16px;
+  text-align: left;
+}
+.send-receipt svg { flex-shrink: 0 }
+.send-receipt p { color: var(--ink-light); font-size: 13px; margin: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .send-slot[data-state="sending"] svg { animation: send-ready .8s ease-in-out infinite alternate }
+  @keyframes send-ready { to { transform: translate(-4px, 3px) rotate(-12deg) } }
+  .send-slot[data-state="accepted"]::before {
+    content: 'Sending…';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 40px;
+    background: var(--accent-strong);
+    color: white;
+    font: bold 13px monospace;
+    text-transform: uppercase;
+    animation: send-dock 1.95s both;
+  }
+  .send-flight {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    top: 50%;
+    left: 50%;
+    width: 144px;
+    height: 102px;
+    margin: -51px -72px;
+    filter: drop-shadow(0 8px 10px #0004);
+    animation: send-flight 1.9s both;
+  }
+  .send-sheet, .send-flight i { position: absolute; inset: 0 }
+  .send-sheet {
+    background: #f6f6ff;
+    color: var(--ink-dark);
+    padding: 13px;
+    font: 10px/1.4 monospace;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    animation: fold-sheet .65s .6s both;
+  }
+  .send-sheet strong { color: var(--accent-strong); font-size: 9px; animation: hide-ink .22s .68s both }
+  .send-sheet span { display: block; margin-top: 6px; animation: print-note .42s .18s steps(6) both, hide-ink .22s .68s both }
+  @keyframes hide-ink { to { opacity: 0 } }
+  .plane-wing {
+    background: linear-gradient(165deg,white, #a5adff);
+    clip-path: polygon(0 0,100% 50%,23% 50%);
+    transform-origin: center;
+    animation: fold-wing .5s .81s both;
+  }
+  .plane-keel {
+    background: var(--accent);
+    clip-path: polygon(23% 50%,100% 50%,18% 76%);
+    animation: fold-wing .44s .72s both;
+  }
+  @keyframes print-note { from { clip-path: inset(0 0 100%) } to { clip-path: inset(0) } }
+  @keyframes fold-sheet {
+    from { clip-path: polygon(0 0,100% 0,100% 100%,0 100%,0 50%) }
+    to { clip-path: polygon(0 0,100% 50%,100% 50%,0 100%,23% 50%) }
+  }
+  @keyframes fold-wing {
+    from { transform: perspective(400px) rotateX(170deg); opacity: 0 }
+    28% { opacity: 1 }
+    to { transform: perspective(400px) rotateX(0) }
+  }
+  @media (max-width: 540px) { .send-flight { --paper-height: -226px } }
+  @keyframes send-flight {
+    0% { opacity: 0; transform: translateY(-110px) scale(.76) }
+    18%, 39% { opacity: 1; transform: translateY(var(--paper-height, -154px)) rotate(-4deg) }
+    67% { transform: translate(-52px,-158px) rotate(12deg) scale(.68) }
+    81% { transform: translate(24px,-106px) rotate(54deg) scale(.54) }
+    94% { opacity: 1; transform: translate(6px,-24px) rotate(108deg) scale(.32) }
+    100% { opacity: 0; transform: translate(0,0) rotate(108deg) scale(.05) }
+  }
+  @keyframes send-dock {
+    0%, 55% { inset: 0 0 auto; height: 54px }
+    70%, 95% { inset: 9px calc(50% - 27px) auto; height: 54px; color: transparent }
+    100% { opacity: 0; color: transparent; inset: 9px calc(50% - 27px) auto; height: 54px }
+  }
+  .send-receipt { animation: open-receipt .55s 1.8s cubic-bezier(.2,.75,.22,1) both }
+  @keyframes open-receipt {
+    from { clip-path: inset(20% 49% round 40px); opacity: 0 }
+    to { clip-path: inset(0 round 16px); opacity: 1 }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero-workbench > div { transform: none !important }
+}
+
+/* Reveal the network from its hub without moving the measured SVG endpoints. */
+@media (prefers-reduced-motion: no-preference) {
+  .harness-card[data-reveal="shown"]:not(:focus-within) {
+    .harness-core, .harness-mobile > :first-child {
+      animation: harness-start .68s var(--ease-expo) backwards;
+    }
+    g path:first-child {
+      stroke-dasharray: 1;
+      animation: harness-draw .62s ease-in-out calc(.23s + var(--branch)) backwards;
+    }
+    .harness-inputs { --from: -1 }
+    .harness-outputs { --from: 1 }
+    .beam-pulse-slow {
+      animation: beam-travel 4s linear var(--pulse-delay) infinite,
+                 harness-light .3s ease calc(.85s + var(--branch)) backwards;
+    }
+    .col-span-3 > button, .harness-mobile button {
+      animation: harness-light .42s ease calc(.69s + var(--branch, 0ms)) backwards;
+    }
+    .col-span-3 > button:is(:first-child, :last-child) { --branch: 180ms }
+    .col-span-3 > button:is(:nth-child(2), :nth-child(4)) { --branch: 90ms }
+    .col-span-3:last-child > button { animation-delay: calc(.78s + var(--branch, 0ms)) }
+    .harness-mobile button { animation-delay: calc(.2s + var(--branch)) }
+  }
+  @keyframes harness-start {
+    from { opacity: 0; clip-path: circle(0 at center) }
+    to { opacity: 1; clip-path: circle(70% at center) }
+  }
+  @keyframes harness-draw {
+    from { stroke-dashoffset: var(--from) }
+    to { stroke-dashoffset: 0 }
+  }
+  @keyframes harness-light { from { opacity: 0 } }
 }
