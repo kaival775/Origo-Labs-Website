@@ -175,7 +175,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
             {activeTiers.map((tier) => (
               <div
                 key={tier.name}
-                className={`flex flex-col justify-between p-6 sm:p-8 rounded-2xl border ${
+                className={`flex flex-col justify-between p-6 sm:p-8 scroll-panel rounded-2xl border ${
                   tier.featured
                     ? 'bg-[var(--surface-dark-2)] border-[var(--accent)]/60 shadow-[0_0_40px_-15px_rgba(108,114,255,0.35)]'
                     : 'bg-[var(--surface-dark)] border-white/10'

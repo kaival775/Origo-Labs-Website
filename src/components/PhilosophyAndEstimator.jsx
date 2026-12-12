@@ -209,7 +209,7 @@ export function PhilosophyAndEstimator() {
             </p>
           </div>
 
-          <div className="bg-[#09090b] text-[var(--ink-light)] rounded-2xl border border-zinc-800 p-6 sm:p-10 shadow-2xl">
+          <div className="bg-[#09090b] text-[var(--ink-light)] scroll-panel rounded-2xl border border-zinc-800 p-6 sm:p-10 shadow-2xl">
             <div className="grid lg:grid-cols-12 gap-10">
               <div className="lg:col-span-7 space-y-7">
                 <div>

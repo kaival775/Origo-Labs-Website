@@ -472,3 +472,56 @@ dialog.indra-dialog::backdrop {
   .core-pause {display:none}
   .core-node:hover {translate:none}
 }
+
+/* Use individual transforms so hover effects remain independent. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    --side: -1;
+    --rise: 44px;
+    --shift: 0px;
+    --tilt: 0deg;
+    --zoom: .945;
+    transition: opacity .36s ease, translate .48s ease, rotate .48s ease,
+      scale .48s ease, border-color .22s, background-color .22s, transform .22s;
+  }
+  [data-reveal]:nth-child(even) { --side: 1 }
+  :is(#workbench, #verification, #workflow) [data-reveal] {
+    --shift: clamp(28px, 5vw, 76px);
+    --tilt: 1.5deg;
+    --rise: 24px;
+  }
+  :is(#builder, #tiers, #notes) [data-reveal] {
+    --tilt: 3deg;
+    --shift: 22px;
+    --rise: 56px;
+    --zoom: .92;
+  }
+  :is(#architecture, #recorded-run, #integrations) [data-reveal] {
+    --zoom: .9;
+    --rise: 52px;
+  }
+  main section h2[data-reveal], #questions .faq-item[data-reveal] {
+    --shift: 32px;
+    --rise: 14px;
+    --zoom: 1;
+    --tilt: 0deg;
+  }
+  [data-reveal="above"] { --edge: -1 }
+  [data-reveal="below"] { --edge: 1 }
+  [data-reveal]:not([data-reveal="shown"]):not(:focus-within) {
+    opacity: 0;
+    translate: calc(var(--shift) * var(--side)) calc(var(--rise) * var(--edge));
+    rotate: calc(var(--tilt) * var(--side) * var(--edge));
+    scale: var(--zoom);
+  }
+  [data-reveal="shown"] {
+    transition-duration: .58s, .85s, .85s, .85s, .22s, .22s, .22s;
+    transition-timing-function: cubic-bezier(.19,.78,.22,1);
+  }
+  @media (min-width: 768px) {
+    .grid > [data-reveal="shown"]:nth-child(2n) { transition-delay: 85ms,85ms,85ms,85ms,0s,0s,0s }
+    .grid > [data-reveal="shown"]:nth-child(3n) { transition-delay: 155ms,155ms,155ms,155ms,0s,0s,0s }
+  }
+  main [data-reveal]:focus-within { transition: none }
+}
+main#main { overflow-x: clip }

@@ -370,7 +370,7 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
             {WORKFLOW_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="py-8 sm:py-10 border-b border-zinc-200 space-y-2"
+                className="scroll-panel py-8 sm:py-10 border-b border-zinc-200 space-y-2"
               >
                 <div className="flex items-center gap-2.5 font-mono-tech text-xs font-bold text-[var(--accent-strong)]">
                   <span className="w-2 h-2 rounded-full bg-[var(--accent-strong)]" />

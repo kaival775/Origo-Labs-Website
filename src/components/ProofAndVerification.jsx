@@ -33,7 +33,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
             <SectionLabel index="06">RECORDED RUN / ATLAS CHECKOUT</SectionLabel>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[var(--surface-dark)] p-6 sm:p-10 mb-8">
+          <div className="scroll-panel rounded-2xl border border-white/10 bg-[var(--surface-dark)] p-6 sm:p-10 mb-8">
             <div className="grid lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7 space-y-5">
                 <div className="font-mono-tech text-xs text-[var(--accent-bright)]">
@@ -147,7 +147,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
           </div>
 
           <div className="grid lg:grid-cols-12 gap-6 mb-10">
-            <div className="lg:col-span-7 rounded-2xl bg-[var(--surface-dark)] border border-white/10 p-6 space-y-4">
+            <div className="lg:col-span-7 scroll-panel rounded-2xl bg-[var(--surface-dark)] border border-white/10 p-6 space-y-4">
               <div className="font-mono-tech text-xs text-[var(--signal)] flex items-center gap-2 pb-3 border-b border-white/10">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>OBSERVED PASSING CHECKS ({BRAND.tag})</span>
@@ -162,7 +162,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl bg-[var(--surface-dark)] border border-[var(--ember)]/35 p-6">
+            <div className="lg:col-span-5 scroll-panel rounded-2xl bg-[var(--surface-dark)] border border-[var(--ember)]/35 p-6">
               <div className="flex items-center gap-2 font-mono-tech text-xs text-[var(--ember)] mb-4 pb-3 border-b border-white/10">
                 <AlertTriangle className="w-4 h-4" />
                 <span>CANDID LIMITS · NOT YET VERIFIED</span>
@@ -181,7 +181,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
               return (
                 <div
                   key={rec.file}
-                  className="p-4 rounded-2xl bg-[var(--surface-dark)] border border-white/10 flex flex-col justify-between gap-4"
+                  className="p-4 scroll-panel rounded-2xl bg-[var(--surface-dark)] border border-white/10 flex flex-col justify-between gap-4"
                 >
                   <div>
                     <div className="font-mono-tech text-xs font-bold text-white break-all">{rec.file}</div>
@@ -225,7 +225,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 border-t border-l border-white/10 rounded-2xl overflow-hidden">
+          <div className="grid grid-cols-2 md:grid-cols-4 border-t border-l border-white/10 scroll-panel rounded-2xl overflow-hidden">
             {INTEGRATIONS.map((item, idx) => {
               const row = Math.floor(idx / 4)
               const col = idx % 4

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { observePanels } from './src/observePanels'
 import Lenis from 'lenis'
 import { BRAND, QUESTIONS } from './src/data/indraData'
 import { Navbar } from './src/components/Navbar'
@@ -17,6 +18,7 @@ export const tag = BRAND.tag
 export const questions = QUESTIONS
 
 export default function App() {
+  useEffect(observePanels, [])
   const [demoOpen, setDemoOpen] = useState(false)
   const [manifestOpen, setManifestOpen] = useState(false)
   const [zoomImage, setZoomImage] = useState(null)
