@@ -1,5 +1,6 @@
+import { ContactForm } from './ContactForm'
 import React, { useState } from 'react'
-import { ArrowUpRight, Check, Mail, MessageSquare, Terminal, Copy } from 'lucide-react'
+import { ArrowUpRight, Check, Terminal } from 'lucide-react'
 import {
   BRAND,
   DEPLOYMENT_TIERS,
@@ -19,44 +20,7 @@ import {
 
 export function BuilderTiersAndFooter({ onOpenNote }) {
   const [tierMode, setTierMode] = useState('openSource')
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    org: '',
-    mode: 'Local Ollama / llama.cpp',
-    goal: '',
-    accepted: false,
-  })
-  const [briefSubmitted, setBriefSubmitted] = useState(false)
-  const [copiedBrief, setCopiedBrief] = useState(false)
-
   const activeTiers = DEPLOYMENT_TIERS[tierMode]
-
-  const pilotBriefText = [
-    `Indra by Origo Labs — Pilot Inquiry (Mihir Khatri, Kaivalya Sonawane & Divya Pandey)`,
-    `Name: ${formState.name || '(not provided)'}`,
-    `Email: ${formState.email || '(not provided)'}`,
-    `Org: ${formState.org || '(not provided)'}`,
-    `Mode: ${formState.mode}`,
-    `Goal: ${formState.goal || '(not provided)'}`,
-  ].join('\n')
-
-  const mailtoHref = `mailto:${BRAND.founder.email}?subject=${encodeURIComponent(
-    `Indra workflow inquiry — ${formState.org || formState.name || 'Origo Labs'}`
-  )}&body=${encodeURIComponent(pilotBriefText)}`
-
-  const handleBriefSubmit = (e) => {
-    e.preventDefault()
-    setBriefSubmitted(true)
-  }
-
-  const copyBrief = () => {
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(pilotBriefText).catch(() => {})
-    }
-    setCopiedBrief(true)
-    window.setTimeout(() => setCopiedBrief(false), 2000)
-  }
 
   return (
     <>
@@ -110,7 +74,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-4 border-t border-zinc-200 font-mono-tech text-[10px]">
+                <div className="grid grid-flow-col auto-cols-fr border-t border-zinc-200 font-mono-tech text-[10px]">
                   {member.links.map((lnk, idx) => (
                     <a
                       key={lnk.label}
@@ -118,7 +82,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
                       target={lnk.href.startsWith('#') ? undefined : '_blank'}
                       rel={lnk.href.startsWith('#') ? undefined : 'noreferrer'}
                       className={`py-3 text-center font-bold text-zinc-700 hover:bg-[var(--accent-strong)] hover:text-white transition-colors ${
-                        idx < 3 ? 'border-r border-zinc-200' : ''
+                        idx < member.links.length - 1 ? 'border-r border-zinc-200' : ''
                       }`}
                     >
                       {lnk.label} ↗
@@ -420,129 +384,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
               </ol>
             </div>
 
-            <div id="pilot-form" className="lg:col-span-7 studio-card p-6 sm:p-8">
-              <div className="pb-4 mb-6 border-b border-white/10">
-                <div className="font-mono-tech text-xs text-[var(--accent-bright)]">[START A WORKFLOW PILOT]</div>
-                <h3 className="font-display font-extrabold text-xl sm:text-2xl uppercase text-white mt-1 mb-0">
-                  BRIEF FOR MIHIR, KAIVALYA &amp; DIVYA
-                </h3>
-              </div>
-
-              <form onSubmit={handleBriefSubmit} className="space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <label className="block">
-                    <span className="font-mono-tech text-[10px] text-[var(--muted-dark)] block mb-1.5">NAME *</span>
-                    <input
-                      type="text"
-                      required
-                      value={formState.name}
-                      onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
-                      placeholder="Your name"
-                      className="w-full px-3.5 py-3 rounded-xl bg-[#09090d] border border-white/15 text-white text-sm placeholder:text-white/30 focus:border-[var(--accent-bright)] focus:outline-none"
-                    />
-                  </label>
-
-                  <label className="block">
-                    <span className="font-mono-tech text-[10px] text-[var(--muted-dark)] block mb-1.5">EMAIL *</span>
-                    <input
-                      type="email"
-                      required
-                      value={formState.email}
-                      onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
-                      placeholder="you@team.com"
-                      className="w-full px-3.5 py-3 rounded-xl bg-[#09090d] border border-white/15 text-white text-sm placeholder:text-white/30 focus:border-[var(--accent-bright)] focus:outline-none"
-                    />
-                  </label>
-                </div>
-
-                <label className="block">
-                  <span className="font-mono-tech text-[10px] text-[var(--muted-dark)] block mb-1.5">ORGANIZATION</span>
-                  <input
-                    type="text"
-                    value={formState.org}
-                    onChange={(e) => setFormState((s) => ({ ...s, org: e.target.value }))}
-                    placeholder="Team or repository"
-                    className="w-full px-3.5 py-3 rounded-xl bg-[#09090d] border border-white/15 text-white text-sm placeholder:text-white/30 focus:border-[var(--accent-bright)] focus:outline-none"
-                  />
-                </label>
-
-                <div className="grid sm:grid-cols-3 gap-2">
-                  {['Local Ollama / llama.cpp', 'Ed25519 Signed vLLM', 'Hosted API'].map((modeOption) => (
-                    <button
-                      key={modeOption}
-                      type="button"
-                      onClick={() => setFormState((s) => ({ ...s, mode: modeOption }))}
-                      className={`px-3 py-2.5 rounded-xl text-left font-mono-tech text-[10px] border transition-colors cursor-pointer ${
-                        formState.mode === modeOption
-                          ? 'bg-[var(--accent)] text-white border-[var(--accent)] font-bold'
-                          : 'bg-[#09090d] text-[var(--muted-dark)] border-white/15 hover:text-white'
-                      }`}
-                    >
-                      {modeOption}
-                    </button>
-                  ))}
-                </div>
-
-                <label className="block">
-                  <span className="font-mono-tech text-[10px] text-[var(--muted-dark)] block mb-1.5">WORKFLOW GOAL *</span>
-                  <textarea
-                    required
-                    rows={3}
-                    value={formState.goal}
-                    onChange={(e) => setFormState((s) => ({ ...s, goal: e.target.value }))}
-                    placeholder="Describe the task and verification boundary..."
-                    className="w-full px-3.5 py-3 rounded-xl bg-[#09090d] border border-white/15 text-white text-sm placeholder:text-white/30 focus:border-[var(--accent-bright)] focus:outline-none resize-y"
-                  />
-                </label>
-
-                <label className="flex items-start gap-2.5 text-xs text-[var(--muted-dark)] cursor-pointer">
-                  <input
-                    type="checkbox"
-                    required
-                    checked={formState.accepted}
-                    onChange={(e) => setFormState((s) => ({ ...s, accepted: e.target.checked }))}
-                    className="mt-0.5 accent-[var(--accent)]"
-                  />
-                  <span>Generate a local brief to email or message directly (no hidden tracking).</span>
-                </label>
-
-                <button type="submit" className="kyma-cta group w-full">
-                  <span>PREPARE PILOT BRIEF</span>
-                  <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--accent)] text-white">
-                    <PixelArrow className="w-4 h-4" />
-                  </span>
-                </button>
-              </form>
-
-              {briefSubmitted && (
-                <div className="mt-5 p-4 rounded-xl bg-[#09090d] border border-[var(--accent)] flex flex-wrap gap-2.5">
-                  <a
-                    href={mailtoHref}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent)] text-white font-mono-tech text-xs font-bold"
-                  >
-                    <Mail className="w-3.5 h-3.5" />
-                    <span>OPEN EMAIL</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={copyBrief}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/25 text-white font-mono-tech text-xs hover:border-[var(--accent-bright)] cursor-pointer"
-                  >
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>{copiedBrief ? 'COPIED' : 'COPY BRIEF'}</span>
-                  </button>
-                  <a
-                    href={BRAND.founder.whatsapp}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/25 text-white font-mono-tech text-xs hover:border-[var(--accent-bright)]"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>WHATSAPP</span>
-                  </a>
-                </div>
-              )}
-            </div>
+            <ContactForm />
           </div>
         </div>
       </section>
@@ -567,13 +409,13 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
                     {BRAND.founder.email}
                   </a>
                 </div>
-                <div className="text-[var(--muted-light)]">{BRAND.founder.phone} · India</div>
               </div>
             </div>
 
             <div className="md:col-span-2">
               <div className="font-mono-tech text-[11px] text-[var(--accent-strong)] mb-3">[NAVIGATION]</div>
               <ul className="space-y-2 list-none p-0 m-0 font-mono-tech text-xs">
+                <li><a href="#pilot-form" className="hover:text-[var(--accent-strong)]">Contact us</a></li>
                 {NAV_SECTIONS.slice(0, 6).map((s) => (
                   <li key={s.id}>
                     <a href={`#${s.id}`} className="hover:text-[var(--accent-strong)] transition-colors">{s.label}</a>

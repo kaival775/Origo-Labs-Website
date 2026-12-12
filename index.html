@@ -6,35 +6,10 @@
   <script>
     // Play on fresh visits and reloads, including URLs with a section fragment.
     if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-      const root = document.documentElement
-      root.dataset.intro = 'preparing'
-      // Keep the mark visible through initial layout and shader compilation.
-      // Start the animation clock only once the browser can present frames.
-      let previous = 0, stableSince = 0, frame
-      function startIntro() {
-        if (root.dataset.intro === 'preparing') root.dataset.intro = 'on'
-        cancelAnimationFrame(frame)
-        clearTimeout(fallback)
-      }
-      function checkFrame(now) {
-        // Four callbacks can arrive in just 33 ms on a 120 Hz display,
-        // before the compositor has finished uploading the opening layers.
-        if (!previous || now - previous > 38) stableSince = now
-        previous = now
-        if (now - stableSince >= 145) startIntro()
-        else frame = requestAnimationFrame(checkFrame)
-      }
-      let fallback
-      document.addEventListener('DOMContentLoaded', () => {
-        if (root.dataset.intro !== 'preparing') return
-        fallback = setTimeout(startIntro, 2200)
-        frame = requestAnimationFrame(checkFrame)
-      }, {once:true})
+      document.documentElement.dataset.intro = 'on'
       // Let visitors skip even while the React bundle is still downloading.
       const introEvents = new AbortController()
       function endIntro() {
-        cancelAnimationFrame(frame)
-        clearTimeout(fallback)
         delete document.documentElement.dataset.intro
         introEvents.abort()
         window.dispatchEvent(new Event('indra:intro-end'))
@@ -62,7 +37,7 @@
   <meta property="og:title" content="Indra by Origo Labs — AI work that leaves evidence">
   <meta property="og:description" content="Grant a narrow project folder, pick local or hosted models, inspect tool approvals, offline MiniLM citations, regression tests, and signed audit records.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="./mark.svg">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./indra.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Roboto+Mono:ital,wght@0,500;0,600;0,700;1,700&family=TASA+Orbiter:wght@400..800&display=swap" media="print" onload="this.media='all'">

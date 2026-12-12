@@ -39,7 +39,7 @@
     will-change:transform,opacity;
     width:min(96vmin,640px);
     aspect-ratio:1;
-    animation:intro-collapse calc(var(--beat) * 1.75) cubic-bezier(.42,0,.25,1) both;
+    animation:intro-collapse calc(var(--beat) * 1.75) cubic-bezier(.32,.32,.25,1) both;
   }
   .intro-mark {
     position:absolute;
@@ -55,11 +55,11 @@
     translate:-50% -50%;
     width:var(--diameter);
     will-change:transform;
-    animation:intro-lock calc(var(--beat) * 1.05) cubic-bezier(.44,0,.22,1) both;
+    animation:intro-lock calc(var(--beat) * 1.05) cubic-bezier(.32,.38,.22,1) both;
   }
   .intro-glyph circle,.intro-glyph path {
     transform-origin:center;
-    animation:intro-draw calc(var(--beat) * .88) ease-in-out both;
+    animation:intro-draw calc(var(--beat) * .88) ease-out both;
   }
   .intro-glyph circle:nth-child(2) {animation-delay:calc(var(--beat) * .08)}
   .intro-glyph path {animation-delay:calc(var(--beat) * .23)}
@@ -108,10 +108,6 @@
   }
 }
 @media (prefers-reduced-motion:no-preference) {
-  html[data-intro="preparing"] .brand-intro,
-  html[data-intro="preparing"] .brand-intro * {
-    animation-play-state:paused;
-  }
   .intro-guide {
     position:absolute;
     top:var(--centre);
@@ -131,11 +127,10 @@
   .brand-intro * { animation:none !important }
   .intro-orbits,.intro-flare,.intro-guide { display:none }
 }
-@keyframes intro-draw {from{opacity:.02;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes intro-draw {from{opacity:.4;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
 @keyframes intro-lock {from{transform:rotate(-100deg) scale(.4)}to{transform:rotate(0deg) scale(1)}}
 @keyframes intro-collapse {
-  0%{transform:rotate(-52deg) scale(1.1);opacity:.04}
-  14%{opacity:.08}
+  0%{transform:rotate(-52deg) scale(1.1);opacity:.44}
   36%{opacity:.9}
   68%{opacity:.55}
   100%{transform:rotate(56deg) scale(.3);opacity:0}

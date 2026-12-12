@@ -5,6 +5,14 @@ const html=readFileSync('dist/index.html','utf8')
 assert.equal(html.match(/<h1>/g)?.length,1)
 assert.match(html,/Indra by Origo Labs/)
 assert.match(html,/Windows release &amp; checksums/)
+const contact = html.match(/<form[^>]+aria-label="Contact Origo Labs"[^>]*>[\s\S]*?<\/form>/)?.[0]
+assert.ok(contact, 'Missing contact form')
+assert.match(contact, /action="https:\/\/formsubmit\.co\/origolabsbusiness@gmail\.com"/)
+assert.match(contact, /method="post"/i)
+for (const field of ['name','email','message','interest','_honey']) {
+  assert.ok(contact.includes('name="'+field+'"'), 'Missing contact field '+field)
+}
+assert.ok(html.includes('href="#pilot-form"'))
 const [app,faq]=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
 assert.equal(app['@type'],'SoftwareApplication')
 assert.ok(html.includes(app.downloadUrl))

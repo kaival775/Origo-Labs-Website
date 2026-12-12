@@ -60,6 +60,7 @@ export function Navbar() {
             <a href="#workbench" className="hover:text-white transition-colors">Workbench</a>
             <a href="#verification" className="hover:text-white transition-colors">Verify</a>
             <a href="#builder" className="hover:text-white transition-colors">Founders</a>
+            <a href="#pilot-form" className="hover:text-white transition-colors">Contact us</a>
             <span className="text-white/20">|</span>
             <span className="tabular-nums text-[var(--accent-bright)]">{clock}</span>
           </nav>
@@ -163,12 +164,6 @@ export function Navbar() {
                     </ul>
                     <div className="flex flex-col gap-2">
                       <a
-                        href={`tel:${BRAND.founder.phone.replace(/\s+/g, '')}`}
-                        className="font-mono-tech text-base text-white underline underline-offset-4 hover:text-[var(--accent)]"
-                      >
-                        {BRAND.founder.phone}
-                      </a>
-                      <a
                         href={`mailto:${BRAND.founder.email}`}
                         className="inline-block w-fit px-3 py-1 rounded-full bg-[var(--accent)] text-white font-mono-tech text-xs font-bold"
                       >
@@ -186,7 +181,6 @@ export function Navbar() {
                         ['Release RC.1', LINKS.release],
                         ['SHA256SUMS', LINKS.sha256],
                         ['LinkedIn', BRAND.founder.linkedin],
-                        ['WhatsApp', BRAND.founder.whatsapp],
                       ].map(([label, href]) => (
                         <a
                           key={label}
