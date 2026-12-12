@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
+import { motion, useScroll, useTransform } from 'framer-motion'
 import { XCircle, Lock, ShieldAlert, Cpu } from 'lucide-react'
 import {
   BRAND,
@@ -13,6 +14,23 @@ export function PhilosophyAndEstimator() {
   const [weeklyRuns, setWeeklyRuns] = useState(25)
   const [inferenceMode, setInferenceMode] = useState('local')
   const [strictGuard, setStrictGuard] = useState(true)
+
+  const transitionRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: transitionRef,
+    offset: ['start 0.85', 'end 0.2'],
+  })
+
+  const sectionBg = useTransform(
+    scrollYProgress,
+    [0, 0.22, 0.78, 1],
+    ['#f4f4e8', '#07070a', '#07070a', '#f4f4e8']
+  )
+  const sectionText = useTransform(
+    scrollYProgress,
+    [0, 0.22, 0.78, 1],
+    ['#07070a', '#f4f4f6', '#f4f4f6', '#07070a']
+  )
 
   const estimate = useMemo(() => {
     const baseModelMb = 23
@@ -40,29 +58,32 @@ export function PhilosophyAndEstimator() {
   }, [filesCount, weeklyRuns, inferenceMode, strictGuard])
 
   return (
-    <section id="philosophy" className="bg-[var(--bg-dark)] text-[var(--ink-light)] border-b border-white/[0.08]">
-      {/* Statement & Verified Stats */}
+    <section id="philosophy" className="bg-[var(--bg-cream)] text-[var(--ink-dark)] border-b border-black/15">
+      {/* Statement & Verified Stats on Warm Cream */}
       <div className="arch-grid arch-section pt-20 sm:pt-28 pb-16">
         <div className="max-w-[1380px] mx-auto">
           <div className="mb-8">
-            <SectionLabel index="05">VERIFIED FACTS &amp; BOUNDARY PLANNER</SectionLabel>
+            <SectionLabel index="03" light>
+              VERIFIED FACTS &amp; BOUNDARY PLANNER
+            </SectionLabel>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-10 items-start mb-16">
             <div className="lg:col-span-8">
               <ScrollRevealStatement
+                light
                 text="MODELS PROPOSE WORK. HARNESSES OWN PERMISSIONS. EVIDENCE PROVES THE RESULT."
                 highlights={['HARNESSES', 'PERMISSIONS', 'EVIDENCE']}
               />
             </div>
 
-            <div className="lg:col-span-4 border-l border-white/10 pl-6">
+            <div className="lg:col-span-4 border-l border-black/15 pl-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex -space-x-2">
                   {BRAND.team.map((member) => (
                     <div
                       key={member.id}
-                      className="w-10 h-10 rounded-xl bg-[var(--surface-dark)] text-[var(--accent)] font-display font-extrabold text-xs flex items-center justify-center border border-white/15"
+                      className="w-10 h-10 rounded-xl bg-[#07070a] text-[var(--accent)] font-display font-extrabold text-xs flex items-center justify-center border border-black"
                       title={`${member.name} — ${member.role}`}
                     >
                       {member.monogram}
@@ -70,38 +91,38 @@ export function PhilosophyAndEstimator() {
                   ))}
                 </div>
                 <div>
-                  <div className="font-display font-extrabold text-xs uppercase text-white">
+                  <div className="font-display font-extrabold text-xs uppercase text-black">
                     Mihir, Kaivalya &amp; Divya
                   </div>
-                  <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">
+                  <div className="font-mono-tech text-[10px] text-[var(--muted-light)]">
                     CO-FOUNDERS · {BRAND.org.toUpperCase()}
                   </div>
                 </div>
               </div>
-              <p className="text-sm sm:text-base text-[var(--muted-dark)] leading-relaxed font-medium m-0">
+              <p className="text-sm sm:text-base text-[var(--muted-light)] leading-relaxed font-medium m-0">
                 “The promise isn’t that the model is always right — it’s that the process is{' '}
-                <strong className="text-white">inspectable and under your control.</strong>”
+                <strong className="text-black">inspectable and under your control.</strong>”
               </p>
             </div>
           </div>
 
-          <div className="border-t border-white/10">
+          <div className="border-t border-black/15">
             {VALIDATION_STATS.map((stat) => (
               <div
                 key={stat.unit + stat.value}
-                className="grid md:grid-cols-12 gap-4 items-center py-6 border-b border-white/10 group"
+                className="grid md:grid-cols-12 gap-4 items-center py-6 border-b border-black/15 group"
               >
                 <div className="md:col-span-3 flex items-baseline gap-3">
-                  <span className="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.04em] text-white">
+                  <span className="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.04em] text-black">
                     <ScrambleText text={stat.value} />
                   </span>
-                  <span className="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--surface-dark)] border border-white/15 text-[var(--accent)] font-bold">
+                  <span className="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-[#07070a] text-[var(--accent)] font-bold">
                     {stat.unit}
                   </span>
                 </div>
 
                 <div className="md:col-span-5">
-                  <div className="font-display font-bold text-base sm:text-lg text-white">
+                  <div className="font-display font-bold text-base sm:text-lg text-black">
                     {stat.label}
                   </div>
                 </div>
@@ -112,8 +133,8 @@ export function PhilosophyAndEstimator() {
                       key={idx}
                       className={`h-6 w-1.5 rounded-sm transition-colors duration-300 ${
                         idx < stat.bars
-                          ? 'bg-[var(--accent)]/85 group-hover:bg-[var(--accent)]'
-                          : 'bg-white/10'
+                          ? 'bg-[#07070a] group-hover:bg-[#3a3a35]'
+                          : 'bg-black/15'
                       }`}
                     />
                   ))}
@@ -124,13 +145,17 @@ export function PhilosophyAndEstimator() {
         </div>
       </div>
 
-      {/* Failure Modes Refusal Marquee */}
-      <div className="py-16 sm:py-20 bg-[#09090d] border-y border-white/[0.08] overflow-hidden">
-        <div className="px-[var(--pad)] max-w-[1380px] mx-auto text-center mb-10">
-          <div className="inline-block font-mono-tech text-[11px] text-[var(--accent)] bg-[var(--surface-dark)] border border-white/10 px-3 py-1 rounded-full mb-4">
+      {/* Scroll-Driven Cream -> Dark -> Cream Marquee Interlude */}
+      <motion.div
+        ref={transitionRef}
+        style={{ backgroundColor: sectionBg, color: sectionText }}
+        className="py-20 sm:py-28 border-y border-black/15 overflow-hidden"
+      >
+        <div className="px-[var(--pad)] max-w-[1380px] mx-auto text-center mb-12">
+          <div className="inline-block font-mono-tech text-[11px] text-[var(--accent)] bg-[#07070a] border border-white/15 px-3.5 py-1 rounded-full mb-5">
             [FAILURE MODES INDRA REFUSES]
           </div>
-          <h2 className="kyma-h2 text-white max-w-4xl mx-auto m-0">
+          <h2 className="kyma-h2 max-w-4xl mx-auto m-0">
             YOUR AI WORKFLOW SHOULDN&apos;T BE A{' '}
             <span className="text-[var(--accent)]">BLACK BOX.</span>
           </h2>
@@ -165,26 +190,26 @@ export function PhilosophyAndEstimator() {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Interactive Scope & Privacy Estimator */}
+      {/* Interactive Scope & Privacy Estimator on Warm Cream */}
       <div className="arch-grid arch-section py-20 sm:py-24">
         <div className="max-w-[1380px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-10">
             <div className="lg:col-span-8">
-              <div className="font-mono-tech text-xs text-[var(--accent)] mb-3">
+              <div className="font-mono-tech text-xs text-[var(--muted-light)] mb-3">
                 [INTERACTIVE BOUNDARY PLANNER]
               </div>
-              <h2 className="kyma-h2 text-white m-0">
-                MODEL YOUR WORKSPACE <span className="text-[var(--accent)]">BOUNDARY.</span>
+              <h2 className="kyma-h2 text-black m-0">
+                MODEL YOUR WORKSPACE <span className="bg-[#07070a] text-[var(--accent)] px-2 rounded-lg">BOUNDARY.</span>
               </h2>
             </div>
-            <p className="lg:col-span-4 text-sm text-[var(--muted-dark)] font-medium m-0">
+            <p className="lg:col-span-4 text-sm text-[var(--muted-light)] font-medium m-0">
               Configure your folder size, weekly runs, and inference posture to inspect Indra’s local footprint before installing.
             </p>
           </div>
 
-          <div className="studio-card p-6 sm:p-10 shadow-2xl">
+          <div className="bg-[#07070a] text-[var(--ink-light)] rounded-2xl border border-black p-6 sm:p-10 shadow-2xl">
             <div className="grid lg:grid-cols-12 gap-10">
               <div className="lg:col-span-7 space-y-7">
                 <div>
@@ -263,7 +288,7 @@ export function PhilosophyAndEstimator() {
                         className={`p-3 rounded-xl text-left font-mono-tech text-[11px] border transition-colors cursor-pointer ${
                           inferenceMode === id
                             ? 'bg-[var(--accent)] text-[#07070a] border-[var(--accent)] font-bold'
-                            : 'bg-[#07070b] text-[var(--muted-dark)] border-white/10 hover:border-white/30 hover:text-white'
+                            : 'bg-[#111118] text-[var(--muted-dark)] border-white/10 hover:border-white/30 hover:text-white'
                         }`}
                       >
                         {label}
@@ -281,7 +306,7 @@ export function PhilosophyAndEstimator() {
                       Mandatory in Indra when untrusted tool or document text enters context.
                     </div>
                   </div>
-                  <div className="inline-flex rounded-full border border-white/15 bg-[#07070b] p-1">
+                  <div className="inline-flex rounded-full border border-white/15 bg-[#111118] p-1">
                     {[
                       [true, 'ENABLED'],
                       [false, 'STANDARD'],
@@ -304,8 +329,7 @@ export function PhilosophyAndEstimator() {
                 </div>
               </div>
 
-              {/* Output Summary */}
-              <div className="lg:col-span-5 rounded-2xl bg-[#07070b] border border-white/10 p-6 flex flex-col justify-between gap-6">
+              <div className="lg:col-span-5 rounded-2xl bg-[#111118] border border-white/10 p-6 flex flex-col justify-between gap-6">
                 <div>
                   <div className="font-mono-tech text-[11px] text-[var(--muted-dark)] mb-2">
                     ESTIMATED LOCAL KNOWLEDGE FOOTPRINT
@@ -352,7 +376,7 @@ export function PhilosophyAndEstimator() {
           </div>
 
           <div className="mt-8">
-            <FullWidthCta href="#verification" prefix="SHA">
+            <FullWidthCta href="#verification" variant="light" prefix="SHA">
               INSPECT RELEASE CHECKSUMS &amp; TEST LEDGER
             </FullWidthCta>
           </div>

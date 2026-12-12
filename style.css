@@ -7,13 +7,15 @@
   --bg-deep: #0b0b10;
   --surface-dark: #0e0e14;
   --surface-dark-2: #15151e;
+  --bg-cream: #f4f4e8;
   --ink-dark: #07070a;
   --ink-light: #f4f4f6;
   --accent: #7cf4ca;
   --accent-blue: #5b9bff;
   --ember: #f0a868;
   --muted-dark: #9ca0ab;
-  --grid-line: rgba(255, 255, 255, 0.055);
+  --muted-light: #5c5c56;
+  --grid-line: rgba(156, 156, 156, 0.12);
   --pad: max(4vw, (100vw - 1380px) / 2);
   --ease-expo: cubic-bezier(0.2, 0.75, 0.16, 1);
   background: var(--bg-dark);
@@ -159,6 +161,18 @@ body::after {
     border-color: rgba(255, 255, 255, 0.2);
   }
 
+  /* Unified Light Studio Card on Warm Cream */
+  .studio-card-light {
+    background: #ffffff;
+    border: 1px solid rgba(7, 7, 10, 0.12);
+    border-radius: 1rem;
+    transition: border-color 0.22s ease, transform 0.22s ease;
+  }
+
+  .studio-card-light:hover {
+    border-color: rgba(7, 7, 10, 0.35);
+  }
+
   /* Unified Action Bar matching Hero pill/rounded studio geometry */
   .kyma-cta {
     position: relative;
@@ -185,6 +199,18 @@ body::after {
     color: var(--ink-dark);
     border-color: var(--accent);
     box-shadow: 0 10px 30px -10px rgba(124, 244, 202, 0.45);
+  }
+
+  .kyma-cta-light {
+    background: var(--ink-dark);
+    color: var(--bg-cream);
+    border-color: var(--ink-dark);
+  }
+
+  .kyma-cta-light:hover {
+    background: var(--accent);
+    color: var(--ink-dark);
+    border-color: var(--ink-dark);
   }
 }
 
@@ -290,7 +316,7 @@ input[type="range"].indra-slider::-moz-range-thumb {
   animation: blink-dot 1.15s steps(1) infinite;
 }
 
-/* Unified Dark Studio FAQ Accordion */
+/* Unified FAQ Accordion on Warm Cream */
 details.faq-item summary {
   list-style: none;
   cursor: pointer;
@@ -302,12 +328,12 @@ details.faq-item summary {
   font-family: "TASA Orbiter", sans-serif;
   font-weight: 700;
   font-size: clamp(1rem, 1.28vw, 1.18rem);
-  color: var(--ink-light);
+  color: var(--ink-dark);
   transition: color 0.2s ease;
 }
 
 details.faq-item summary:hover {
-  color: var(--accent);
+  color: #363632;
 }
 
 details.faq-item summary::-webkit-details-marker {
@@ -316,8 +342,9 @@ details.faq-item summary::-webkit-details-marker {
 
 details.faq-item[open] .faq-chevron {
   transform: rotate(90deg);
-  border-color: var(--accent);
+  background: var(--ink-dark);
   color: var(--accent);
+  border-color: var(--ink-dark);
 }
 
 .skip-link {

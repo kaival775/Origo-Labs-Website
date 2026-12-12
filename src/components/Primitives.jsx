@@ -69,12 +69,20 @@ export function ScrambleText({ text, className = '' }) {
   )
 }
 
-export function SectionLabel({ index, children }) {
+export function SectionLabel({ index, children, light = false }) {
   const labelText = Array.isArray(children) ? children.join('') : String(children ?? '')
   return (
-    <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-[var(--surface-dark)] border border-white/12 font-mono-tech text-[11px] font-bold tracking-tight text-[var(--muted-dark)]">
-      <span className="text-[var(--accent)]">[{index}]</span>
-      <ScrambleText text={labelText.toUpperCase()} className="text-white" />
+    <div
+      className={`inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full font-mono-tech text-[11px] font-bold tracking-tight border ${
+        light
+          ? 'bg-white border-black/15 text-[var(--muted-light)]'
+          : 'bg-[var(--surface-dark)] border-white/12 text-[var(--muted-dark)]'
+      }`}
+    >
+      <span className={light ? 'bg-[#07070a] text-[var(--accent)] px-1.5 py-0.5 rounded-full text-[10px]' : 'text-[var(--accent)]'}>
+        [{index}]
+      </span>
+      <ScrambleText text={labelText.toUpperCase()} className={light ? 'text-[#07070a]' : 'text-white'} />
       <span className="text-[var(--accent)] animate-blink-dot" aria-hidden="true">_</span>
     </div>
   )
@@ -107,7 +115,8 @@ export function PixelArrow({ className = 'w-5 h-5', direction = 'right' }) {
   )
 }
 
-export function FullWidthCta({ href, onClick, children, prefix = null, target, rel }) {
+export function FullWidthCta({ href, onClick, children, variant = 'dark', prefix = null, target, rel }) {
+  const cls = `kyma-cta group w-full ${variant === 'light' ? 'kyma-cta-light' : ''}`
   const inner = (
     <>
       <span className="flex items-center gap-3">
@@ -122,14 +131,14 @@ export function FullWidthCta({ href, onClick, children, prefix = null, target, r
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className="kyma-cta group w-full">
+      <button type="button" onClick={onClick} className={cls}>
         {inner}
       </button>
     )
   }
 
   return (
-    <a href={href} target={target} rel={rel} className="kyma-cta group w-full">
+    <a href={href} target={target} rel={rel} className={cls}>
       {inner}
     </a>
   )
@@ -144,7 +153,7 @@ function RevealWord({ word, progress, range, highlight, baseColor, activeColor }
   )
 }
 
-export function ScrollRevealStatement({ text, highlights = [], className = '' }) {
+export function ScrollRevealStatement({ text, highlights = [], light = false, className = '' }) {
   const containerRef = useRef(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -152,8 +161,8 @@ export function ScrollRevealStatement({ text, highlights = [], className = '' })
   })
 
   const words = text.split(' ')
-  const baseColor = '#464a56'
-  const activeColor = '#f4f4f6'
+  const baseColor = light ? '#a5a79e' : '#464a56'
+  const activeColor = light ? '#07070a' : '#f4f4f6'
 
   return (
     <div ref={containerRef} className={className}>
@@ -171,7 +180,7 @@ export function ScrollRevealStatement({ text, highlights = [], className = '' })
               range={[start, end]}
               highlight={isHighlight}
               baseColor={baseColor}
-              activeColor={isHighlight ? '#7cf4ca' : activeColor}
+              activeColor={isHighlight && !light ? '#7cf4ca' : activeColor}
             />
           )
         })}

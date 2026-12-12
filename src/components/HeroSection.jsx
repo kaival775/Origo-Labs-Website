@@ -393,23 +393,23 @@ export function HeroSection({ onOpenDemo }) {
         </div>
       </section>
 
-      {/* Unified Dark Studio Runtime Strip */}
-      <div className="arch-grid bg-[#09090d] text-[var(--ink-light)] border-b border-white/[0.08]">
+      {/* Alternating Warm Cream Runtime Strip with Unified Rounded Cards */}
+      <div className="arch-grid bg-[var(--bg-cream)] text-[var(--ink-dark)] border-b border-black/15">
         <div className="px-[var(--pad)] relative z-10">
-          <div className="max-w-[1380px] mx-auto grid grid-cols-2 lg:grid-cols-4 border-l border-white/[0.08]">
+          <div className="max-w-[1380px] mx-auto grid grid-cols-2 lg:grid-cols-4 border-l border-black/12">
             {ECOSYSTEM_PARTNERS.slice(0, 4).map((partner) => (
               <div
                 key={partner.id}
-                className="border-r border-t lg:border-t-0 border-white/[0.08] p-5 sm:p-6 flex items-center gap-4 min-h-[84px] hover:bg-white/[0.02] transition-colors"
+                className="border-r border-t lg:border-t-0 border-black/12 p-5 sm:p-6 flex items-center gap-4 min-h-[84px] hover:bg-black/[0.03] transition-colors"
               >
-                <div className="w-10 h-10 shrink-0 rounded-xl border border-white/12 bg-[var(--surface-dark)] flex items-center justify-center text-[var(--accent)]">
+                <div className="w-10 h-10 shrink-0 rounded-xl border border-black/15 bg-white flex items-center justify-center text-[#07070a] shadow-xs">
                   <EcosystemIcon id={partner.id} className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-display font-extrabold text-sm sm:text-base uppercase tracking-tight text-white truncate">
+                  <div className="font-display font-extrabold text-sm sm:text-base uppercase tracking-tight text-black truncate">
                     {partner.name}
                   </div>
-                  <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] truncate">
+                  <div className="font-mono-tech text-[10px] text-[var(--muted-light)] truncate">
                     {partner.role}
                   </div>
                 </div>

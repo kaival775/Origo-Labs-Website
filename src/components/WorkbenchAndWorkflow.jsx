@@ -77,7 +77,7 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
               <div className="mb-4">
-                <SectionLabel index="03">INSIDE THE WORKBENCH</SectionLabel>
+                <SectionLabel index="04">INSIDE THE WORKBENCH</SectionLabel>
               </div>
               <h2 className="kyma-h2 text-white m-0">
                 BUILT FOR <span className="text-[var(--accent)]">LIVE INSPECTION.</span>
@@ -326,77 +326,79 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
         </div>
       </section>
 
-      {/* [04] HOW IT WORKS — Unified Dark Studio Timeline */}
+      {/* [05] HOW IT WORKS — Warm Cream Vertical Tick-Ruler Timeline with Unified Rounded Cards */}
       <section
         id="workflow"
-        className="arch-grid arch-section bg-[var(--bg-deep)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
+        className="arch-grid arch-section bg-[var(--bg-cream)] text-[var(--ink-dark)] py-20 sm:py-28 border-b border-black/15"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="mb-6">
-            <SectionLabel index="04">HOW IT WORKS</SectionLabel>
+            <SectionLabel index="05" light>
+              HOW IT WORKS
+            </SectionLabel>
           </div>
 
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-16">
             <div className="lg:col-span-8">
-              <h2 className="kyma-h2 text-white m-0">
+              <h2 className="kyma-h2 text-black m-0">
                 FROM FOLDER GRANT TO{' '}
-                <span className="text-[var(--accent)]">SIGNED HANDOFF.</span>
+                <span className="bg-[#07070a] text-[var(--accent)] px-2 rounded-lg">SIGNED HANDOFF.</span>
               </h2>
             </div>
-            <p className="lg:col-span-4 text-sm sm:text-base text-[var(--muted-dark)] font-medium m-0">
+            <p className="lg:col-span-4 text-sm sm:text-base text-[var(--muted-light)] font-medium m-0">
               Four explicit gates so humans keep authority over files and execution.
             </p>
           </div>
 
-          <div ref={timelineRef} className="relative pl-10 sm:pl-16 border-t border-white/10">
+          <div ref={timelineRef} className="relative pl-10 sm:pl-16 border-t border-black/15">
             <div
-              className="absolute left-0 top-0 bottom-0 w-7 sm:w-10 border-r border-white/10 flex flex-col justify-between py-2 pointer-events-none"
+              className="absolute left-0 top-0 bottom-0 w-7 sm:w-10 border-r border-black/15 flex flex-col justify-between py-2 pointer-events-none"
               aria-hidden="true"
             >
               {Array.from({ length: 30 }).map((_, idx) => (
                 <span
                   key={idx}
-                  className={`block h-px bg-white/15 ${idx % 4 === 0 ? 'w-5 sm:w-7 bg-white/45' : 'w-2.5 sm:w-4'}`}
+                  className={`block h-px bg-black/25 ${idx % 4 === 0 ? 'w-5 sm:w-7 bg-black/60' : 'w-2.5 sm:w-4'}`}
                 />
               ))}
               <motion.div
                 style={{ height: progressHeight }}
-                className="absolute right-[-1.5px] top-0 w-[3px] bg-[var(--accent)] shadow-[0_0_14px_rgba(124,244,202,0.8)]"
+                className="absolute right-[-1.5px] top-0 w-[3px] bg-[#07070a]"
               />
             </div>
 
             {WORKFLOW_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="py-8 sm:py-10 border-b border-white/10 space-y-2"
+                className="py-8 sm:py-10 border-b border-black/15 space-y-2"
               >
-                <div className="flex items-center gap-2.5 font-mono-tech text-xs font-bold text-[var(--accent)]">
-                  <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+                <div className="flex items-center gap-2.5 font-mono-tech text-xs font-bold text-black">
+                  <span className="w-2 h-2 rounded-full bg-[#07070a]" />
                   <span>{item.step}</span>
                 </div>
-                <h3 className="kyma-h3 text-white m-0">{item.title}</h3>
-                <p className="text-base text-[var(--muted-dark)] font-medium max-w-2xl m-0">
+                <h3 className="kyma-h3 text-black m-0">{item.title}</h3>
+                <p className="text-base text-[var(--muted-light)] font-medium max-w-2xl m-0">
                   {item.summary}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-16 pt-12 border-t border-white/10 grid md:grid-cols-3 gap-6">
+          <div className="mt-16 pt-12 border-t border-black/15 grid md:grid-cols-3 gap-6">
             {SCRUTINY_PILLARS.map((pillar, idx) => {
               const Icon = pillarIcons[idx] || Shield
               return (
                 <div
                   key={pillar.title}
-                  className="p-6 studio-card flex flex-col gap-3"
+                  className="p-6 studio-card-light flex flex-col gap-3"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#07070a] border border-white/15 text-[var(--accent)] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[#07070a] text-[var(--accent)] flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h4 className="font-display font-extrabold text-lg uppercase tracking-tight text-white m-0">
+                  <h4 className="font-display font-extrabold text-lg uppercase tracking-tight text-black m-0">
                     {pillar.title}
                   </h4>
-                  <p className="text-sm text-[var(--muted-dark)] leading-relaxed m-0">
+                  <p className="text-sm text-[var(--muted-light)] leading-relaxed m-0">
                     {pillar.body}
                   </p>
                 </div>
