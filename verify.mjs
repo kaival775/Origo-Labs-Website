@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict'
+import {existsSync,readFileSync} from 'node:fs'
+
+const html=readFileSync('dist/index.html','utf8')
+assert.equal(html.match(/<h1>/g)?.length,1)
+assert.match(html,/Indra by Origo Labs/)
+assert.match(html,/Windows release &amp; checksums/)
+const [app,faq]=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
+assert.equal(app['@type'],'SoftwareApplication')
+assert.ok(html.includes(app.downloadUrl))
+assert.equal(faq.mainEntity.length,html.match(/<summary>/g).length)
+for(const {name,acceptedAnswer} of faq.mainEntity){
+  assert.ok(html.includes(name) && html.includes(acceptedAnswer.text))
+}
+for(const [,id] of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+id+'"'),id)
+for(const [,file] of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g))assert.ok(existsSync('dist/'+file),file)
+if(app.url){
+  assert.ok(html.includes('rel="canonical" href="'+app.url+'"'))
+  assert.ok(readFileSync('dist/sitemap.xml','utf8').includes(app.url.replaceAll('&','&amp;')))
+}
+console.log('Static content, structured data, local assets and navigation passed.')
+
