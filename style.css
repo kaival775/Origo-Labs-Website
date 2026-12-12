@@ -3,20 +3,20 @@
 @source "./src";
 
 :root {
-  --bg-dark: #050505;
-  --bg-deep: #0b0b0a;
-  --surface-dark: #141413;
-  --surface-dark-2: #1c1e19;
+  --bg-dark: #060608;
+  --bg-deep: #0b0b0f;
+  --surface-dark: #111116;
+  --surface-dark-2: #18181f;
   --bg-cream: #f4f4e8;
   --ink-dark: #050505;
-  --ink-light: #f4f4e8;
+  --ink-light: #f4f4ef;
   --accent: #7cf4ca;
-  --accent-bright: #a6f9dc;
-  --ember: #f0b88a;
-  --muted-dark: #b4b4aa;
-  --muted-light: #64645e;
-  --grid-line: rgba(156, 156, 156, 0.15);
-  --pad: max(4vw, (100vw - 1440px) / 2);
+  --accent-blue: #4f8eff;
+  --ember: #f0a868;
+  --muted-dark: #9ca0ab;
+  --muted-light: #62625c;
+  --grid-line: rgba(255, 255, 255, 0.07);
+  --pad: max(4vw, (100vw - 1380px) / 2);
   --ease-expo: cubic-bezier(0.2, 0.75, 0.16, 1);
   background: var(--bg-dark);
   color: var(--ink-light);
@@ -29,7 +29,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -45,14 +45,13 @@ body:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* Subtle paper/film grain overlay matching Kyma surface texture */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.03;
+  opacity: 0.025;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -73,15 +72,10 @@ body::after {
 .font-mono-tech {
   font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   text-transform: uppercase;
-  letter-spacing: -0.04em;
-}
-
-.font-ui {
-  font-family: "Manrope", "TASA Orbiter", system-ui, sans-serif;
+  letter-spacing: -0.03em;
 }
 
 @layer components {
-  /* Kyma architectural 4-column persistent vertical hairline grid */
   .arch-grid {
     position: relative;
   }
@@ -106,36 +100,23 @@ body::after {
     z-index: 2;
   }
 
-  /* 45-degree diagonal hairline hatching for Kyma dividers and checkerboard tiles */
   .bg-hatch-dark {
     background-image: repeating-linear-gradient(
       -45deg,
-      rgba(156, 156, 156, 0.14) 0px,
-      rgba(156, 156, 156, 0.14) 1px,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
       transparent 1px,
-      transparent 9px
+      transparent 10px
     );
   }
 
-  .bg-hatch-light {
-    background-image: repeating-linear-gradient(
-      -45deg,
-      rgba(5, 5, 5, 0.1) 0px,
-      rgba(5, 5, 5, 0.1) 1px,
-      transparent 1px,
-      transparent 9px
-    );
-  }
-
-  /* Typography scale mirroring Kyma's exact type ramp */
   .kyma-h1,
   .hero-h1-wrap h1 {
     font-family: "TASA Orbiter", sans-serif;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: -0.042em;
-    line-height: 0.93;
-    font-size: clamp(2.65rem, 5.85vw, 5.15rem);
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    font-size: clamp(2.55rem, 5vw, 4.45rem);
     color: var(--ink-light);
     margin: 0;
   }
@@ -146,7 +127,7 @@ body::after {
     text-transform: uppercase;
     letter-spacing: -0.035em;
     line-height: 0.98;
-    font-size: clamp(2.15rem, 4.2vw, 3.85rem);
+    font-size: clamp(2rem, 3.9vw, 3.55rem);
   }
 
   .kyma-h3 {
@@ -154,8 +135,8 @@ body::after {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: -0.03em;
-    line-height: 1.05;
-    font-size: clamp(1.45rem, 2.3vw, 2.35rem);
+    line-height: 1.08;
+    font-size: clamp(1.3rem, 2vw, 2rem);
   }
 
   .kyma-statement {
@@ -164,29 +145,28 @@ body::after {
     text-transform: uppercase;
     letter-spacing: -0.03em;
     line-height: 1.05;
-    font-size: clamp(1.65rem, 3.1vw, 2.75rem);
+    font-size: clamp(1.6rem, 2.9vw, 2.55rem);
   }
 
-  /* Signature Kyma full-width CTA bar with bottom accent glow */
   .kyma-cta {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 60px;
-    padding: 0 1.25rem;
+    gap: 1.25rem;
+    min-height: 54px;
+    padding: 0 1.2rem;
     background: var(--surface-dark);
     color: var(--ink-light);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-bottom: 2px solid var(--accent);
-    box-shadow: 0 12px 30px -14px rgba(124, 244, 202, 0.35);
+    border-radius: 12px;
+    box-shadow: 0 12px 30px -14px rgba(124, 244, 202, 0.3);
     font-family: "Roboto Mono", monospace;
     font-weight: 700;
-    font-size: 0.875rem;
-    letter-spacing: -0.02em;
+    font-size: 0.8125rem;
     text-transform: uppercase;
-    transition: background-color 0.25s var(--ease-expo), color 0.25s var(--ease-expo), transform 0.25s var(--ease-expo), box-shadow 0.25s var(--ease-expo);
+    transition: background-color 0.25s var(--ease-expo), color 0.25s var(--ease-expo), box-shadow 0.25s var(--ease-expo), border-color 0.25s var(--ease-expo);
     cursor: pointer;
   }
 
@@ -209,13 +189,63 @@ body::after {
   }
 }
 
-/* Custom range slider for the Interactive Scope & Verification Estimator */
+/* Luminous 3D Orb & Beam Animations (inspired by user's design references) */
+@keyframes orb-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.015);
+  }
+}
+
+@keyframes orb-shimmer {
+  0%, 100% {
+    filter: hue-rotate(0deg) saturate(1);
+  }
+  50% {
+    filter: hue-rotate(8deg) saturate(1.12);
+  }
+}
+
+@keyframes beam-travel {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -240;
+    opacity: 0;
+  }
+}
+
+.orb-sphere {
+  animation: orb-float 6.5s ease-in-out infinite, orb-shimmer 9s ease-in-out infinite;
+}
+
+.beam-pulse {
+  stroke-dasharray: 46 210;
+  animation: beam-travel 3.2s linear infinite;
+}
+
+.beam-pulse-slow {
+  stroke-dasharray: 38 220;
+  animation: beam-travel 4.1s linear infinite;
+}
+
+/* Custom range slider */
 input[type="range"].indra-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 6px;
-  border-radius: 0;
+  border-radius: 999px;
   outline: none;
   cursor: pointer;
 }
@@ -223,30 +253,25 @@ input[type="range"].indra-slider {
 input[type="range"].indra-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
   background: var(--accent);
   border: 2px solid var(--bg-dark);
   box-shadow: 0 0 0 1px var(--accent);
   cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-input[type="range"].indra-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
 }
 
 input[type="range"].indra-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border-radius: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
   background: var(--accent);
   border: 2px solid var(--bg-dark);
   box-shadow: 0 0 0 1px var(--accent);
   cursor: pointer;
 }
 
-/* Infinite marquee tracks */
 @keyframes marquee-left {
   from {
     transform: translateX(0);
@@ -287,7 +312,7 @@ input[type="range"].indra-slider::-moz-range-thumb {
     opacity: 1;
   }
   50%, 100% {
-    opacity: 0.18;
+    opacity: 0.2;
   }
 }
 
@@ -295,7 +320,6 @@ input[type="range"].indra-slider::-moz-range-thumb {
   animation: blink-dot 1.15s steps(1) infinite;
 }
 
-/* Native details FAQ smooth transition */
 details.faq-item summary {
   list-style: none;
   cursor: pointer;
@@ -306,7 +330,7 @@ details.faq-item summary {
   gap: 1rem;
   font-family: "TASA Orbiter", sans-serif;
   font-weight: 700;
-  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
   color: var(--ink-dark);
   transition: color 0.2s ease;
 }
@@ -323,7 +347,6 @@ details.faq-item[open] .faq-chevron {
   transform: rotate(90deg);
 }
 
-/* Skip link */
 .skip-link {
   position: fixed;
   left: 1rem;
@@ -342,7 +365,6 @@ details.faq-item[open] .faq-chevron {
   top: 1rem;
 }
 
-/* Modals */
 dialog.indra-dialog {
   margin: auto;
   max-width: min(960px, 94vw);
@@ -350,13 +372,14 @@ dialog.indra-dialog {
   width: 100%;
   background: var(--bg-dark);
   color: var(--ink-light);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
   padding: 0;
   overflow-y: auto;
 }
 
 dialog.indra-dialog::backdrop {
-  background: rgba(5, 5, 5, 0.88);
+  background: rgba(5, 5, 8, 0.88);
   backdrop-filter: blur(8px);
 }
 
@@ -370,6 +393,9 @@ dialog.indra-dialog::backdrop {
   html {
     scroll-behavior: auto;
   }
+  .orb-sphere,
+  .beam-pulse,
+  .beam-pulse-slow,
   .animate-marquee-left,
   .animate-marquee-right,
   .animate-blink-dot {

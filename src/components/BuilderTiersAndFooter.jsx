@@ -85,7 +85,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
           {/* 3-Column Kyma Team Cards */}
           <div className="grid md:grid-cols-3 gap-6 mb-12">
             {BRAND.team.map((member) => (
-              <div key={member.id} className="bg-white border border-black/20 flex flex-col justify-between">
+              <div key={member.id} className="bg-white rounded-2xl overflow-hidden border border-black/20 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between px-4 py-2.5 bg-[#050505] text-white font-mono-tech text-[11px] border-b-2 border-[var(--accent)]">
                     <span>{member.id}</span>
@@ -213,10 +213,10 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
             {activeTiers.map((tier) => (
               <div
                 key={tier.name}
-                className={`flex flex-col justify-between p-6 sm:p-8 border ${
+                className={`flex flex-col justify-between p-6 sm:p-8 rounded-2xl border ${
                   tier.featured
                     ? 'bg-[var(--surface-dark)] border-[var(--accent)]'
-                    : 'bg-[#0b0b0a] border-white/15'
+                    : 'bg-[#0b0b10] border-white/10'
                 }`}
               >
                 <div>
@@ -433,7 +433,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
               </ol>
             </div>
 
-            <div id="pilot-form" className="lg:col-span-7 bg-[#0b0b0a] border border-white/15 p-6 sm:p-8">
+            <div id="pilot-form" className="lg:col-span-7 rounded-2xl bg-[#0b0b10] border border-white/15 p-6 sm:p-8">
               <div className="pb-4 mb-6 border-b border-white/10">
                 <div className="font-mono-tech text-xs text-[var(--accent)]">[START A WORKFLOW PILOT]</div>
                 <h3 className="font-display font-extrabold text-xl sm:text-2xl uppercase text-white mt-1 mb-0">

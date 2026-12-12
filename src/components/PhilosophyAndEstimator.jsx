@@ -25,7 +25,7 @@ export function PhilosophyAndEstimator() {
   const sectionBg = useTransform(
     scrollYProgress,
     [0, 0.22, 0.78, 1],
-    ['#f4f4e8', '#050505', '#050505', '#f4f4e8']
+    ['#f4f4e8', '#060608', '#060608', '#f4f4e8']
   )
   const sectionText = useTransform(
     scrollYProgress,
@@ -210,7 +210,7 @@ export function PhilosophyAndEstimator() {
             </p>
           </div>
 
-          <div className="bg-[var(--bg-dark)] text-[var(--ink-light)] border border-black p-6 sm:p-10 shadow-2xl">
+          <div className="bg-[var(--bg-dark)] text-[var(--ink-light)] rounded-3xl border border-black p-6 sm:p-10 shadow-2xl">
             <div className="grid lg:grid-cols-12 gap-10">
               {/* Sliders & Toggles */}
               <div className="lg:col-span-7 space-y-7">

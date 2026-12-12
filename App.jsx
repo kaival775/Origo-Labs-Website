@@ -3,6 +3,7 @@ import Lenis from 'lenis'
 import { BRAND, QUESTIONS } from './src/data/indraData'
 import { Navbar } from './src/components/Navbar'
 import { HeroSection } from './src/components/HeroSection'
+import { ExecutorFlowSection } from './src/components/ExecutorFlowSection'
 import { PhilosophyAndEstimator } from './src/components/PhilosophyAndEstimator'
 import { WorkbenchAndWorkflow } from './src/components/WorkbenchAndWorkflow'
 import { ProofAndVerification } from './src/components/ProofAndVerification'
@@ -26,7 +27,7 @@ export default function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const lenis = new Lenis({
-      duration: 1.08,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
@@ -48,14 +49,16 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#workbench">
+      <a className="skip-link" href="#architecture">
         Skip to content
       </a>
 
       <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
       <main id="main">
-        <HeroSection onOpenDemo={() => setDemoOpen(true)} onOpenImage={openImage} />
+        <HeroSection onOpenDemo={() => setDemoOpen(true)} />
+
+        <ExecutorFlowSection />
 
         <PhilosophyAndEstimator />
 

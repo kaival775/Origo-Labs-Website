@@ -83,16 +83,16 @@ export const LINKS = {
 
 export const NAV_SECTIONS = [
   { id: 'overview', index: '01', label: 'Overview' },
-  { id: 'philosophy', index: '02', label: 'Estimator' },
-  { id: 'workbench', index: '03', label: 'Workbench' },
-  { id: 'workflow', index: '04', label: 'Process' },
-  { id: 'recorded-run', index: '05', label: 'Case Proof' },
-  { id: 'verification', index: '06', label: 'Checksums' },
-  { id: 'integrations', index: '07', label: 'Integrations' },
-  { id: 'builder', index: '08', label: 'Founders' },
-  { id: 'tiers', index: '09', label: 'Access' },
-  { id: 'questions', index: '10', label: 'FAQ' },
-  { id: 'notes', index: '11', label: 'Notes' },
+  { id: 'architecture', index: '02', label: 'Architecture' },
+  { id: 'philosophy', index: '03', label: 'Estimator' },
+  { id: 'workbench', index: '04', label: 'Workbench' },
+  { id: 'workflow', index: '05', label: 'Process' },
+  { id: 'recorded-run', index: '06', label: 'Case Proof' },
+  { id: 'verification', index: '07', label: 'Checksums' },
+  { id: 'integrations', index: '08', label: 'Integrations' },
+  { id: 'builder', index: '09', label: 'Founders' },
+  { id: 'tiers', index: '10', label: 'Access' },
+  { id: 'questions', index: '11', label: 'FAQ' },
   { id: 'download', index: '12', label: 'Get Indra' },
 ]
 

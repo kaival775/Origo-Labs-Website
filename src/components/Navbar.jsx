@@ -14,7 +14,6 @@ export function Navbar({ menuOpen, setMenuOpen }) {
           timeZone: 'Asia/Kolkata',
           hour: '2-digit',
           minute: '2-digit',
-          second: '2-digit',
           hour12: false,
         }).format(new Date())
         setClock(`${formatted} IST`)
@@ -23,7 +22,7 @@ export function Navbar({ menuOpen, setMenuOpen }) {
       }
     }
     updateClock()
-    const id = window.setInterval(updateClock, 1000)
+    const id = window.setInterval(updateClock, 15000)
     return () => window.clearInterval(id)
   }, [])
 
@@ -38,33 +37,37 @@ export function Navbar({ menuOpen, setMenuOpen }) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 bg-[#050505]/90 backdrop-blur-md border-b border-white/10">
-        <div className="flex items-center justify-between h-[72px] px-[var(--pad)]">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-[#060608]/85 backdrop-blur-xl border-b border-white/[0.08]">
+        <div className="flex items-center justify-between h-[72px] px-[var(--pad)] max-w-[1600px] mx-auto">
           <a
             href="#overview"
             className="inline-flex items-center gap-2.5 text-white no-underline group"
             aria-label="Indra by Origo Labs home"
           >
             <IndraLogoMark className="w-7 h-7 text-[var(--accent)] transition-transform duration-500 group-hover:rotate-45" />
-            <span className="font-display font-extrabold text-xl tracking-[-0.06em] uppercase flex items-start">
-              INDRA<sup className="text-[10px] ml-0.5 font-mono-tech text-[var(--accent)]">®</sup>
+            <span className="font-display font-extrabold text-lg tracking-[-0.04em] uppercase flex items-center gap-1.5">
+              <span>INDRA</span>
+              <span className="hidden sm:inline font-mono-tech text-[10px] text-[var(--muted-dark)] font-medium">
+                / ORIGO LABS
+              </span>
             </span>
           </a>
 
-          <div className="hidden lg:flex items-center gap-3 font-mono-tech text-[11px] text-[var(--muted-dark)] tracking-tight">
-            <span className="text-white">LOCAL-FIRST AI WORKSTATION</span>
-            <span className="opacity-40">·</span>
-            <span>ORIGO LABS</span>
-            <span className="opacity-40">·</span>
+          <nav className="hidden lg:flex items-center gap-7 font-mono-tech text-[11px] text-[var(--muted-dark)]" aria-label="Primary">
+            <a href="#architecture" className="hover:text-white transition-colors">Architecture</a>
+            <a href="#workbench" className="hover:text-white transition-colors">Workbench</a>
+            <a href="#verification" className="hover:text-white transition-colors">Verify</a>
+            <a href="#builder" className="hover:text-white transition-colors">Founders</a>
+            <span className="text-white/20">|</span>
             <span className="tabular-nums text-[var(--accent)]">{clock}</span>
-          </div>
+          </nav>
 
           <div className="flex items-center gap-2.5">
             <a
               href="#download"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-[42px] bg-[var(--surface-dark)] border border-white/20 text-[var(--accent)] font-mono-tech text-[11px] font-bold hover:bg-[var(--accent)] hover:text-[#050505] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-[38px] rounded-full bg-white text-[#060608] font-mono-tech text-[11px] font-bold hover:bg-[var(--accent)] transition-colors"
             >
-              <span>{BRAND.tag}</span>
+              <span>Get {BRAND.tag}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
@@ -73,12 +76,11 @@ export function Navbar({ menuOpen, setMenuOpen }) {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-controls="site-menu-overlay"
-              className="inline-flex items-center gap-3 px-4 h-[42px] bg-[#050505] text-[#f4f4e8] border border-white/25 border-b-2 border-b-[var(--accent)] font-mono-tech text-xs font-bold hover:bg-[var(--accent)] hover:text-[#050505] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-3.5 h-[38px] rounded-full bg-[var(--surface-dark)] text-white border border-white/15 font-mono-tech text-[11px] font-bold hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
             >
-              <span className="flex flex-col gap-[3.5px] w-4" aria-hidden="true">
+              <span className="flex flex-col gap-[3px] w-3.5" aria-hidden="true">
                 <span className="h-[1.5px] w-full bg-current" />
-                <span className="h-[1.5px] w-full bg-current" />
-                <span className="h-[1.5px] w-3 bg-current" />
+                <span className="h-[1.5px] w-2.5 bg-current" />
               </span>
               <span>MENU</span>
             </button>
@@ -93,10 +95,10 @@ export function Navbar({ menuOpen, setMenuOpen }) {
             role="dialog"
             aria-modal="true"
             aria-label="Full navigation menu"
-            initial={{ opacity: 0, y: '-4%' }}
+            initial={{ opacity: 0, y: '-3%' }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: '-4%' }}
-            transition={{ duration: 0.34, ease: [0.2, 0.75, 0.16, 1] }}
+            exit={{ opacity: 0, y: '-3%' }}
+            transition={{ duration: 0.3, ease: [0.2, 0.75, 0.16, 1] }}
             className="fixed inset-0 z-50 bg-[var(--bg-cream)] text-[var(--ink-dark)] overflow-y-auto"
           >
             <div className="arch-grid min-h-screen px-[var(--pad)] py-5 flex flex-col justify-between">
@@ -107,7 +109,7 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                   className="inline-flex items-center gap-2.5 text-[var(--ink-dark)] no-underline"
                 >
                   <IndraLogoMark className="w-7 h-7" />
-                  <span className="font-display font-extrabold text-xl tracking-[-0.06em] uppercase">
+                  <span className="font-display font-extrabold text-xl tracking-[-0.05em] uppercase">
                     INDRA · ORIGO LABS
                   </span>
                 </a>
@@ -115,7 +117,7 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center gap-2 px-4 h-[42px] bg-[#050505] text-[#f4f4e8] font-mono-tech text-xs font-bold hover:bg-[var(--accent)] hover:text-[#050505] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 h-[40px] rounded-full bg-[#050505] text-[#f4f4e8] font-mono-tech text-xs font-bold hover:bg-[var(--accent)] hover:text-[#050505] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                   <span>CLOSE</span>
@@ -129,9 +131,9 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                       key={item.id}
                       href={`#${item.id}`}
                       onClick={() => setMenuOpen(false)}
-                      initial={{ opacity: 0, x: -12 }}
+                      initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.025, duration: 0.28 }}
+                      transition={{ delay: idx * 0.02, duration: 0.25 }}
                       className="group flex items-baseline justify-between py-3.5 border-b border-black/15 hover:border-black transition-colors"
                     >
                       <span className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-[-0.03em] group-hover:translate-x-1.5 transition-transform">
@@ -161,7 +163,7 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                       </a>
                       <a
                         href={`mailto:${BRAND.founder.email}`}
-                        className="inline-block w-fit px-2 py-1 bg-[var(--accent)] text-[#050505] font-mono-tech text-sm font-bold"
+                        className="inline-block w-fit px-2.5 py-1 rounded bg-[#050505] text-[var(--accent)] font-mono-tech text-sm font-bold"
                       >
                         {BRAND.founder.email}
                       </a>
@@ -169,7 +171,7 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                   </div>
 
                   <div>
-                    <div className="font-mono-tech text-xs text-[var(--muted-light)] mb-3">[REPOSITORY & DOCS]</div>
+                    <div className="font-mono-tech text-xs text-[var(--muted-light)] mb-3">[REPOSITORY &amp; DOCS]</div>
                     <div className="grid grid-cols-2 gap-2.5 font-mono-tech text-xs">
                       {[
                         ['GitHub Source', BRAND.repo],
@@ -184,7 +186,7 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                           href={href}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center justify-between p-2.5 border border-black/15 hover:bg-[#050505] hover:text-[#f4f4e8] transition-colors"
+                          className="flex items-center justify-between p-2.5 rounded-lg border border-black/15 hover:bg-[#050505] hover:text-[#f4f4e8] transition-colors"
                         >
                           <span>{label}</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
