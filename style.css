@@ -525,3 +525,26 @@ dialog.indra-dialog::backdrop {
   main [data-reveal]:focus-within { transition: none }
 }
 main#main { overflow-x: clip }
+/* Native cursor assets keep the hotspot in sync without a pointer event loop. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  body { cursor: url('/cursor.svg') 3 3, auto }
+  body :is(a[href], button:enabled, summary, .cursor-pointer, [role="button"], input[type="checkbox"]) {
+    cursor: url('/cursor-link.svg') 16 16, pointer;
+  }
+  body :is(input, textarea, select):disabled, body button:disabled { cursor: not-allowed }
+
+  @supports selector(::-webkit-scrollbar) {
+    html::-webkit-scrollbar { width: 14px; height: 14px }
+    html::-webkit-scrollbar-track { background: var(--bg-deep) }
+    html::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--accent-bright), var(--accent)) padding-box;
+      border: 3px solid var(--bg-deep);
+      border-radius: 999px;
+    }
+    html::-webkit-scrollbar-thumb:hover { background: var(--accent-bright) }
+    html::-webkit-scrollbar-thumb:active { background: #c3c6ff }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html { scrollbar-color: var(--accent) var(--bg-deep) }
+  }
+}
