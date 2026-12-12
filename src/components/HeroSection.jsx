@@ -136,11 +136,12 @@ export function HeroSection({ onOpenDemo }) {
         <div className="max-w-[1380px] w-full mx-auto">
           {/* Centered Monumental Typography Header */}
           <div className="text-center max-w-4xl mx-auto space-y-6 mb-12 sm:mb-14">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111116]/90 border border-white/15 font-mono-tech text-[11px] text-[var(--muted-dark)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-blink-dot" />
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-dark)] border border-white/12 font-mono-tech text-[11px] font-bold text-[var(--muted-dark)]">
+              <span className="text-[var(--accent)]">[01]</span>
               <span className="text-white">{BRAND.fullName}</span>
               <span className="text-white/25">·</span>
               <span className="text-[var(--accent)]">{BRAND.tag}</span>
+              <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-blink-dot" />
             </div>
 
             <motion.div
@@ -151,9 +152,7 @@ export function HeroSection({ onOpenDemo }) {
             >
               <h1>
                 THE LOCAL HARNESS FOR{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7cf4ca] via-[#8eb8ff] to-[#f0a868]">
-                  VERIFIABLE
-                </span>{' '}
+                <span className="text-[var(--accent)]">VERIFIABLE</span>{' '}
                 AI WORK.
               </h1>
             </motion.div>
@@ -394,23 +393,23 @@ export function HeroSection({ onOpenDemo }) {
         </div>
       </section>
 
-      {/* Clean Cream Ecosystem Strip */}
-      <div className="arch-grid bg-[var(--bg-cream)] text-[var(--ink-dark)] border-b border-black/15">
+      {/* Unified Dark Studio Runtime Strip */}
+      <div className="arch-grid bg-[#09090d] text-[var(--ink-light)] border-b border-white/[0.08]">
         <div className="px-[var(--pad)] relative z-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 border-l border-black/15">
+          <div className="max-w-[1380px] mx-auto grid grid-cols-2 lg:grid-cols-4 border-l border-white/[0.08]">
             {ECOSYSTEM_PARTNERS.slice(0, 4).map((partner) => (
               <div
                 key={partner.id}
-                className="border-r border-t lg:border-t-0 border-black/15 p-5 sm:p-6 flex items-center gap-4 min-h-[86px] bg-[var(--bg-cream)] hover:bg-black/[0.03] transition-colors"
+                className="border-r border-t lg:border-t-0 border-white/[0.08] p-5 sm:p-6 flex items-center gap-4 min-h-[84px] hover:bg-white/[0.02] transition-colors"
               >
-                <div className="w-10 h-10 shrink-0 rounded-lg border border-black/15 bg-white flex items-center justify-center text-[var(--ink-dark)]">
+                <div className="w-10 h-10 shrink-0 rounded-xl border border-white/12 bg-[var(--surface-dark)] flex items-center justify-center text-[var(--accent)]">
                   <EcosystemIcon id={partner.id} className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-display font-extrabold text-sm sm:text-base uppercase tracking-tight truncate">
+                  <div className="font-display font-extrabold text-sm sm:text-base uppercase tracking-tight text-white truncate">
                     {partner.name}
                   </div>
-                  <div className="font-mono-tech text-[10px] text-[var(--muted-light)] truncate">
+                  <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] truncate">
                     {partner.role}
                   </div>
                 </div>

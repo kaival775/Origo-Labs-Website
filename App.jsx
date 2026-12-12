@@ -60,9 +60,9 @@ export default function App() {
 
         <ExecutorFlowSection />
 
-        <PhilosophyAndEstimator />
-
         <WorkbenchAndWorkflow onOpenImage={openImage} />
+
+        <PhilosophyAndEstimator />
 
         <ProofAndVerification
           onOpenImage={openImage}

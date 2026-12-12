@@ -3,19 +3,17 @@
 @source "./src";
 
 :root {
-  --bg-dark: #060608;
-  --bg-deep: #0b0b0f;
-  --surface-dark: #111116;
-  --surface-dark-2: #18181f;
-  --bg-cream: #f4f4e8;
-  --ink-dark: #050505;
-  --ink-light: #f4f4ef;
+  --bg-dark: #07070a;
+  --bg-deep: #0b0b10;
+  --surface-dark: #0e0e14;
+  --surface-dark-2: #15151e;
+  --ink-dark: #07070a;
+  --ink-light: #f4f4f6;
   --accent: #7cf4ca;
-  --accent-blue: #4f8eff;
+  --accent-blue: #5b9bff;
   --ember: #f0a868;
   --muted-dark: #9ca0ab;
-  --muted-light: #62625c;
-  --grid-line: rgba(255, 255, 255, 0.07);
+  --grid-line: rgba(255, 255, 255, 0.055);
   --pad: max(4vw, (100vw - 1380px) / 2);
   --ease-expo: cubic-bezier(0.2, 0.75, 0.16, 1);
   background: var(--bg-dark);
@@ -51,7 +49,7 @@ body::after {
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.025;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -103,8 +101,8 @@ body::after {
   .bg-hatch-dark {
     background-image: repeating-linear-gradient(
       -45deg,
-      rgba(255, 255, 255, 0.06) 0px,
-      rgba(255, 255, 255, 0.06) 1px,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
       transparent 1px,
       transparent 10px
     );
@@ -114,9 +112,10 @@ body::after {
   .hero-h1-wrap h1 {
     font-family: "TASA Orbiter", sans-serif;
     font-weight: 800;
+    text-transform: uppercase;
     letter-spacing: -0.04em;
-    line-height: 0.98;
-    font-size: clamp(2.55rem, 5vw, 4.45rem);
+    line-height: 0.96;
+    font-size: clamp(2.45rem, 5vw, 4.45rem);
     color: var(--ink-light);
     margin: 0;
   }
@@ -127,7 +126,7 @@ body::after {
     text-transform: uppercase;
     letter-spacing: -0.035em;
     line-height: 0.98;
-    font-size: clamp(2rem, 3.9vw, 3.55rem);
+    font-size: clamp(2rem, 3.85vw, 3.45rem);
   }
 
   .kyma-h3 {
@@ -136,7 +135,7 @@ body::after {
     text-transform: uppercase;
     letter-spacing: -0.03em;
     line-height: 1.08;
-    font-size: clamp(1.3rem, 2vw, 2rem);
+    font-size: clamp(1.25rem, 1.9vw, 1.85rem);
   }
 
   .kyma-statement {
@@ -144,10 +143,23 @@ body::after {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: -0.03em;
-    line-height: 1.05;
-    font-size: clamp(1.6rem, 2.9vw, 2.55rem);
+    line-height: 1.06;
+    font-size: clamp(1.55rem, 2.8vw, 2.45rem);
   }
 
+  /* Unified Dark Studio Card */
+  .studio-card {
+    background: var(--surface-dark);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    transition: border-color 0.22s ease, background-color 0.22s ease;
+  }
+
+  .studio-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Unified Action Bar matching Hero pill/rounded studio geometry */
   .kyma-cta {
     position: relative;
     display: flex;
@@ -159,52 +171,20 @@ body::after {
     background: var(--surface-dark);
     color: var(--ink-light);
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-bottom: 2px solid var(--accent);
-    border-radius: 12px;
-    box-shadow: 0 12px 30px -14px rgba(124, 244, 202, 0.3);
+    border-radius: 9999px;
     font-family: "Roboto Mono", monospace;
     font-weight: 700;
     font-size: 0.8125rem;
     text-transform: uppercase;
-    transition: background-color 0.25s var(--ease-expo), color 0.25s var(--ease-expo), box-shadow 0.25s var(--ease-expo), border-color 0.25s var(--ease-expo);
+    transition: background-color 0.25s var(--ease-expo), color 0.25s var(--ease-expo), border-color 0.25s var(--ease-expo), box-shadow 0.25s var(--ease-expo);
     cursor: pointer;
   }
 
   .kyma-cta:hover {
     background: var(--accent);
     color: var(--ink-dark);
-    box-shadow: 0 14px 36px -10px rgba(124, 244, 202, 0.55);
-  }
-
-  .kyma-cta-light {
-    background: var(--ink-dark);
-    color: var(--bg-cream);
-    border-color: rgba(5, 5, 5, 0.25);
-    border-bottom: 2px solid var(--accent);
-  }
-
-  .kyma-cta-light:hover {
-    background: var(--accent);
-    color: var(--ink-dark);
-  }
-}
-
-/* Luminous 3D Orb & Beam Animations (inspired by user's design references) */
-@keyframes orb-float {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-  }
-  50% {
-    transform: translateY(-6px) scale(1.015);
-  }
-}
-
-@keyframes orb-shimmer {
-  0%, 100% {
-    filter: hue-rotate(0deg) saturate(1);
-  }
-  50% {
-    filter: hue-rotate(8deg) saturate(1.12);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px -10px rgba(124, 244, 202, 0.45);
   }
 }
 
@@ -225,21 +205,11 @@ body::after {
   }
 }
 
-.orb-sphere {
-  animation: orb-float 6.5s ease-in-out infinite, orb-shimmer 9s ease-in-out infinite;
-}
-
-.beam-pulse {
-  stroke-dasharray: 46 210;
-  animation: beam-travel 3.2s linear infinite;
-}
-
 .beam-pulse-slow {
   stroke-dasharray: 38 220;
-  animation: beam-travel 4.1s linear infinite;
+  animation: beam-travel 4s linear infinite;
 }
 
-/* Custom range slider */
 input[type="range"].indra-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -320,6 +290,7 @@ input[type="range"].indra-slider::-moz-range-thumb {
   animation: blink-dot 1.15s steps(1) infinite;
 }
 
+/* Unified Dark Studio FAQ Accordion */
 details.faq-item summary {
   list-style: none;
   cursor: pointer;
@@ -330,13 +301,13 @@ details.faq-item summary {
   gap: 1rem;
   font-family: "TASA Orbiter", sans-serif;
   font-weight: 700;
-  font-size: clamp(1rem, 1.3vw, 1.2rem);
-  color: var(--ink-dark);
+  font-size: clamp(1rem, 1.28vw, 1.18rem);
+  color: var(--ink-light);
   transition: color 0.2s ease;
 }
 
 details.faq-item summary:hover {
-  color: #2f2f2b;
+  color: var(--accent);
 }
 
 details.faq-item summary::-webkit-details-marker {
@@ -345,6 +316,8 @@ details.faq-item summary::-webkit-details-marker {
 
 details.faq-item[open] .faq-chevron {
   transform: rotate(90deg);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .skip-link {
@@ -372,7 +345,7 @@ dialog.indra-dialog {
   width: 100%;
   background: var(--bg-dark);
   color: var(--ink-light);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 16px;
   padding: 0;
   overflow-y: auto;
@@ -393,8 +366,6 @@ dialog.indra-dialog::backdrop {
   html {
     scroll-behavior: auto;
   }
-  .orb-sphere,
-  .beam-pulse,
   .beam-pulse-slow,
   .animate-marquee-left,
   .animate-marquee-right,

@@ -99,16 +99,16 @@ export function Navbar({ menuOpen, setMenuOpen }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: '-3%' }}
             transition={{ duration: 0.3, ease: [0.2, 0.75, 0.16, 1] }}
-            className="fixed inset-0 z-50 bg-[var(--bg-cream)] text-[var(--ink-dark)] overflow-y-auto"
+            className="fixed inset-0 z-50 bg-[var(--bg-dark)] text-[var(--ink-light)] overflow-y-auto"
           >
             <div className="arch-grid min-h-screen px-[var(--pad)] py-5 flex flex-col justify-between">
-              <div className="relative z-10 flex items-center justify-between border-b border-black/15 pb-4">
+              <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-4">
                 <a
                   href="#overview"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center gap-2.5 text-[var(--ink-dark)] no-underline"
+                  className="inline-flex items-center gap-2.5 text-white no-underline"
                 >
-                  <IndraLogoMark className="w-7 h-7" />
+                  <IndraLogoMark className="w-7 h-7 text-[var(--accent)]" />
                   <span className="font-display font-extrabold text-xl tracking-[-0.05em] uppercase">
                     INDRA · ORIGO LABS
                   </span>
@@ -117,7 +117,7 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center gap-2 px-4 h-[40px] rounded-full bg-[#050505] text-[#f4f4e8] font-mono-tech text-xs font-bold hover:bg-[var(--accent)] hover:text-[#050505] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 h-[40px] rounded-full bg-white text-[#07070a] font-mono-tech text-xs font-bold hover:bg-[var(--accent)] transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                   <span>CLOSE</span>
@@ -134,36 +134,36 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.02, duration: 0.25 }}
-                      className="group flex items-baseline justify-between py-3.5 border-b border-black/15 hover:border-black transition-colors"
+                      className="group flex items-baseline justify-between py-3.5 border-b border-white/10 hover:border-[var(--accent)] transition-colors"
                     >
-                      <span className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-[-0.03em] group-hover:translate-x-1.5 transition-transform">
+                      <span className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-[-0.03em] text-white group-hover:text-[var(--accent)] group-hover:translate-x-1.5 transition-all">
                         {item.label}
                       </span>
-                      <span className="font-mono-tech text-xs text-[var(--muted-light)] group-hover:text-black">
+                      <span className="font-mono-tech text-xs text-[var(--muted-dark)] group-hover:text-[var(--accent)]">
                         [{item.index}]
                       </span>
                     </motion.a>
                   ))}
                 </nav>
 
-                <div className="lg:col-span-5 flex flex-col gap-8 lg:pl-8 lg:border-l border-black/15">
+                <div className="lg:col-span-5 flex flex-col gap-8 lg:pl-8 lg:border-l border-white/10">
                   <div>
-                    <div className="font-mono-tech text-xs text-[var(--muted-light)] mb-2">[LEADERSHIP · ORIGO LABS]</div>
-                    <ul className="space-y-1.5 list-none p-0 m-0 mb-4 text-sm text-black">
-                      <li><strong>Mihir Khatri</strong> — Founder &amp; CEO</li>
-                      <li><strong>Kaivalya Sonawane</strong> — Co-Founder &amp; CTO</li>
-                      <li><strong>Divya Pandey</strong> — Co-Founder &amp; CFO</li>
+                    <div className="font-mono-tech text-xs text-[var(--muted-dark)] mb-2">[LEADERSHIP · ORIGO LABS]</div>
+                    <ul className="space-y-1.5 list-none p-0 m-0 mb-4 text-sm text-[var(--muted-dark)]">
+                      <li><strong className="text-white">Mihir Khatri</strong> — Founder &amp; CEO</li>
+                      <li><strong className="text-white">Kaivalya Sonawane</strong> — Co-Founder &amp; CTO</li>
+                      <li><strong className="text-white">Divya Pandey</strong> — Co-Founder &amp; CFO</li>
                     </ul>
                     <div className="flex flex-col gap-2">
                       <a
                         href={`tel:${BRAND.founder.phone.replace(/\s+/g, '')}`}
-                        className="font-mono-tech text-base underline underline-offset-4 hover:text-black/70"
+                        className="font-mono-tech text-base text-white underline underline-offset-4 hover:text-[var(--accent)]"
                       >
                         {BRAND.founder.phone}
                       </a>
                       <a
                         href={`mailto:${BRAND.founder.email}`}
-                        className="inline-block w-fit px-2.5 py-1 rounded bg-[#050505] text-[var(--accent)] font-mono-tech text-sm font-bold"
+                        className="inline-block w-fit px-3 py-1 rounded-full bg-[var(--accent)] text-[#07070a] font-mono-tech text-xs font-bold"
                       >
                         {BRAND.founder.email}
                       </a>
@@ -171,7 +171,7 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                   </div>
 
                   <div>
-                    <div className="font-mono-tech text-xs text-[var(--muted-light)] mb-3">[REPOSITORY &amp; DOCS]</div>
+                    <div className="font-mono-tech text-xs text-[var(--muted-dark)] mb-3">[REPOSITORY &amp; DOCS]</div>
                     <div className="grid grid-cols-2 gap-2.5 font-mono-tech text-xs">
                       {[
                         ['GitHub Source', BRAND.repo],
@@ -186,7 +186,7 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                           href={href}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center justify-between p-2.5 rounded-lg border border-black/15 hover:bg-[#050505] hover:text-[#f4f4e8] transition-colors"
+                          className="flex items-center justify-between p-2.5 rounded-xl bg-[var(--surface-dark)] border border-white/10 text-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
                         >
                           <span>{label}</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -197,7 +197,7 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                 </div>
               </div>
 
-              <div className="relative z-10 border-t border-black/15 pt-4 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] text-[var(--muted-light)]">
+              <div className="relative z-10 border-t border-white/10 pt-4 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] text-[var(--muted-dark)]">
                 <span>WINDOWS x64 CANDIDATE · {BRAND.tag} · MIT LICENSE</span>
                 <span>LOCAL-FIRST · LOOPBACK DEFAULT · APPROVAL-FIRST</span>
               </div>

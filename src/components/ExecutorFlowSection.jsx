@@ -102,7 +102,7 @@ export function ExecutorFlowSection() {
   return (
     <section
       id="architecture"
-      className="arch-grid arch-section bg-[#08080b] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
+      className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
     >
       <div className="max-w-[1380px] mx-auto">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
@@ -113,7 +113,7 @@ export function ExecutorFlowSection() {
             <h2 className="kyma-h2 text-white m-0">
               ONE HARNESS BETWEEN{' '}
               <span className="text-[var(--accent)]">YOUR FILES</span> AND{' '}
-              <span className="text-[#4f8eff]">ANY MODEL.</span>
+              <span className="text-white/60">ANY MODEL.</span>
             </h2>
           </div>
           <p className="lg:col-span-5 text-sm sm:text-base text-[var(--muted-dark)] m-0">
@@ -121,8 +121,8 @@ export function ExecutorFlowSection() {
           </p>
         </div>
 
-        {/* Interactive Hub-and-Spoke "Executor" Flow Canvas (Reference Image 1) */}
-        <div className="rounded-3xl border border-white/10 bg-[#0b0b10] p-5 sm:p-8 lg:p-10 shadow-[0_30px_90px_rgba(0,0,0,0.55)]">
+        {/* Interactive Hub-and-Spoke "Executor" Flow Canvas */}
+        <div className="studio-card p-5 sm:p-8 lg:p-10 shadow-[0_30px_90px_rgba(0,0,0,0.55)]">
           {/* Desktop 3-Column Bezier Flow Stage */}
           <div className="hidden lg:grid grid-cols-12 items-center relative min-h-[400px]">
             {/* Animated SVG Bezier Curves connecting Left -> Center -> Right */}

@@ -30,7 +30,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="mb-6">
-            <SectionLabel index="05">RECORDED RUN / ATLAS CHECKOUT</SectionLabel>
+            <SectionLabel index="06">RECORDED RUN / ATLAS CHECKOUT</SectionLabel>
           </div>
 
           <div className="rounded-3xl border border-white/10 bg-[#0d0d12] p-6 sm:p-10 mb-8">
@@ -129,7 +129,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-8">
               <div className="mb-5">
-                <SectionLabel index="06">VERIFY EVERYTHING</SectionLabel>
+                <SectionLabel index="07">VERIFY EVERYTHING</SectionLabel>
               </div>
               <h2 className="kyma-h2 text-white m-0">
                 PUBLISHED <span className="text-[var(--accent)]">SHA-256 DIGESTS</span> &amp; OPEN LIMITS.
@@ -214,7 +214,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
               <div className="mb-5">
-                <SectionLabel index="07">INTEGRATIONS</SectionLabel>
+                <SectionLabel index="08">INTEGRATIONS</SectionLabel>
               </div>
               <h2 className="kyma-h2 text-white m-0">
                 ZERO LOCK-IN ACROSS <span className="text-[var(--accent)]">MODELS &amp; RUNTIMES.</span>

@@ -69,13 +69,12 @@ export function ScrambleText({ text, className = '' }) {
   )
 }
 
-export function SectionLabel({ index, children, light = false }) {
+export function SectionLabel({ index, children }) {
+  const labelText = Array.isArray(children) ? children.join('') : String(children ?? '')
   return (
-    <div className={`font-mono-tech text-xs sm:text-sm font-bold tracking-tight flex items-center gap-2 ${light ? 'text-[var(--ink-dark)]' : 'text-[var(--ink-light)]'}`}>
-      <span className={light ? 'bg-[var(--ink-dark)] text-[var(--accent)] px-1.5 py-0.5' : 'text-[var(--accent)]'}>
-        [{index}]
-      </span>
-      <ScrambleText text={String(children).toUpperCase()} />
+    <div className="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-[var(--surface-dark)] border border-white/12 font-mono-tech text-[11px] font-bold tracking-tight text-[var(--muted-dark)]">
+      <span className="text-[var(--accent)]">[{index}]</span>
+      <ScrambleText text={labelText.toUpperCase()} className="text-white" />
       <span className="text-[var(--accent)] animate-blink-dot" aria-hidden="true">_</span>
     </div>
   )
@@ -108,15 +107,14 @@ export function PixelArrow({ className = 'w-5 h-5', direction = 'right' }) {
   )
 }
 
-export function FullWidthCta({ href, onClick, children, variant = 'dark', prefix = null, target, rel }) {
-  const cls = `kyma-cta group w-full ${variant === 'light' ? 'kyma-cta-light' : ''}`
+export function FullWidthCta({ href, onClick, children, prefix = null, target, rel }) {
   const inner = (
     <>
       <span className="flex items-center gap-3">
         {prefix && <span className="text-[var(--accent)] group-hover:text-[var(--ink-dark)]">{prefix}</span>}
         <span>{children}</span>
       </span>
-      <span className="w-8 h-8 flex items-center justify-center bg-[var(--accent)] text-[var(--ink-dark)] transition-transform duration-300 group-hover:scale-105">
+      <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--accent)] text-[var(--ink-dark)] transition-transform duration-300 group-hover:scale-105">
         <PixelArrow className="w-4 h-4" />
       </span>
     </>
@@ -124,14 +122,14 @@ export function FullWidthCta({ href, onClick, children, variant = 'dark', prefix
 
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className={cls}>
+      <button type="button" onClick={onClick} className="kyma-cta group w-full">
         {inner}
       </button>
     )
   }
 
   return (
-    <a href={href} target={target} rel={rel} className={cls}>
+    <a href={href} target={target} rel={rel} className="kyma-cta group w-full">
       {inner}
     </a>
   )
@@ -146,7 +144,7 @@ function RevealWord({ word, progress, range, highlight, baseColor, activeColor }
   )
 }
 
-export function ScrollRevealStatement({ text, highlights = [], dark = false, className = '' }) {
+export function ScrollRevealStatement({ text, highlights = [], className = '' }) {
   const containerRef = useRef(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -154,8 +152,8 @@ export function ScrollRevealStatement({ text, highlights = [], dark = false, cla
   })
 
   const words = text.split(' ')
-  const baseColor = dark ? '#3c5553' : '#9aa198'
-  const activeColor = dark ? '#f5f5eb' : '#050505'
+  const baseColor = '#464a56'
+  const activeColor = '#f4f4f6'
 
   return (
     <div ref={containerRef} className={className}>
@@ -173,7 +171,7 @@ export function ScrollRevealStatement({ text, highlights = [], dark = false, cla
               range={[start, end]}
               highlight={isHighlight}
               baseColor={baseColor}
-              activeColor={isHighlight && dark ? '#7cf4ca' : activeColor}
+              activeColor={isHighlight ? '#7cf4ca' : activeColor}
             />
           )
         })}
