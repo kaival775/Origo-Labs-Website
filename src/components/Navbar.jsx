@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, X } from 'lucide-react'
 import { BRAND, LINKS, NAV_SECTIONS } from '../data/indraData'
 import { IndraLogoMark } from './Primitives'
 
-export function Navbar({ menuOpen, setMenuOpen }) {
+export function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const reducedMotion = useReducedMotion()
   const [clock, setClock] = useState('IST · INDIA')
 
   useEffect(() => {
@@ -95,10 +97,15 @@ export function Navbar({ menuOpen, setMenuOpen }) {
             role="dialog"
             aria-modal="true"
             aria-label="Full navigation menu"
-            initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-            animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
-            exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            initial={reducedMotion ? false : { transform: 'translate3d(0,-100%,0)' }}
+            animate={{ transform: 'translate3d(0,0%,0)' }}
+            exit={{
+              transform: 'translate3d(0,-100%,0)',
+              transition: { duration: reducedMotion ? 0 : 0.56, ease: [0.35, 0.12, 0.32, 1] },
+            }}
+            style={{ willChange: 'transform', overscrollBehavior: 'contain' }}
+            transition={{ duration: reducedMotion ? 0 : 0.42, ease: [0.22, 1, 0.36, 1] }}
+            data-lenis-prevent=""
             className="fixed inset-0 z-50 bg-[var(--bg-dark)] text-[var(--ink-light)] overflow-y-auto"
           >
             <div className="arch-grid min-h-screen px-[var(--pad)] py-5 flex flex-col justify-between">
@@ -131,9 +138,9 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                       key={item.id}
                       href={`#${item.id}`}
                       onClick={() => setMenuOpen(false)}
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.08 + idx * 0.025, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                      transition={reducedMotion ? { duration: 0 } : { delay: 0.08 + idx * 0.025, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       className="group flex items-baseline justify-between py-3.5 border-b border-white/10 hover:border-[var(--accent)] transition-colors"
                     >
                       <span className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-[-0.03em] text-white group-hover:text-[var(--accent-bright)] group-hover:translate-x-1.5 transition-all">

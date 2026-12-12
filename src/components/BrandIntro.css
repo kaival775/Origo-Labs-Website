@@ -1,0 +1,158 @@
+@media screen {
+  html[data-intro] .brand-intro {
+    --beat: 1.32s;
+    --diameter: 140px;
+    --dock-scale: .2;
+    --centre: 45%;
+    --dock-x: calc(max(0px, 50% - 800px) + var(--pad) + 14px);
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    /* Only reveal the inline-hidden intro when its fixed overlay styles are available. */
+    display: block !important;
+    overflow: hidden;
+    isolation: isolate;
+    color: #f4f5ff;
+    animation: intro-finish calc(var(--beat) * 2.8) both;
+  }
+  .intro-sky {
+    will-change:opacity;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% var(--centre), #37369a 0%, #161635 19%, var(--bg-dark) 54%);
+    animation: intro-dissolve calc(var(--beat) * .62) calc(var(--beat) * 2.1) both;
+  }
+  .intro-sky::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background: radial-gradient(#a7aaff44 .75px,transparent 1px) center / 24px 24px;
+    opacity:.45;
+  }
+  .intro-orbits,.intro-flare {
+    position:absolute;
+    left:50%;
+    top:var(--centre);
+    translate:-50% -50%;
+  }
+  .intro-orbits {
+    will-change:transform,opacity;
+    width:min(96vmin,640px);
+    aspect-ratio:1;
+    animation:intro-collapse calc(var(--beat) * 1.75) cubic-bezier(.42,0,.25,1) both;
+  }
+  .intro-mark {
+    position:absolute;
+    inset:0;
+    transform-origin:50% var(--centre);
+    color:#eef0ff;
+    animation:intro-dock calc(var(--beat) * .79) calc(var(--beat) * 1.98) cubic-bezier(.56,.04,.18,1) both;
+  }
+  .intro-glyph {
+    position:absolute;
+    left:50%;
+    top:var(--centre);
+    translate:-50% -50%;
+    width:var(--diameter);
+    will-change:transform;
+    animation:intro-lock calc(var(--beat) * 1.05) cubic-bezier(.44,0,.22,1) both;
+  }
+  .intro-glyph circle,.intro-glyph path {
+    transform-origin:center;
+    animation:intro-draw calc(var(--beat) * .88) ease-in-out both;
+  }
+  .intro-glyph circle:nth-child(2) {animation-delay:calc(var(--beat) * .08)}
+  .intro-glyph path {animation-delay:calc(var(--beat) * .23)}
+  .intro-flare {
+    background:linear-gradient(90deg,transparent,#777aff,#fff,#777aff,transparent);
+    width:min(92vw,920px);
+    height:2px;
+    box-shadow:0 0 26px #999cff;
+    animation:intro-pulse calc(var(--beat) * .6) calc(var(--beat) * .75) both;
+  }
+  .intro-name {
+    position:absolute;
+    top:calc(var(--centre) + var(--diameter) / 2 + 16px);
+    width:100%;
+    text-align:center;
+    font:800 clamp(38px,6vmin,68px)/1 "TASA Orbiter",Arial,sans-serif;
+    letter-spacing:-.055em;
+    animation:intro-dissolve calc(var(--beat) * .32) calc(var(--beat) * 1.82) both;
+  }
+  .intro-name div {overflow:hidden}
+  .intro-name span,.intro-name small {
+    display:inline-block;
+    animation:intro-type calc(var(--beat) * .44) calc(var(--beat) * (.53 + var(--step) * .044)) var(--ease-expo) both;
+  }
+  .intro-name small {
+    --step:5;
+    display:block;
+    margin-top:12px;
+    font:600 11px/1.3 "Roboto Mono",monospace;
+    letter-spacing:.24em;
+    color:#bec3ff;
+  }
+  .intro-skip {
+    position:absolute;
+    bottom:max(18px,env(safe-area-inset-bottom));
+    right:var(--pad);
+    padding:14px;
+    cursor:pointer;
+    font:600 11px monospace;
+    text-transform:uppercase;
+    color:#cbcdf3;
+    animation:intro-dissolve calc(var(--beat) * .2) calc(var(--beat) * 1.85) both;
+  }
+  @media(max-width:767px),(max-height:530px){
+    html[data-intro] .brand-intro {--beat:1.12s;--centre:40%;--diameter:112px;--dock-scale:.25}
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-intro="preparing"] .brand-intro,
+  html[data-intro="preparing"] .brand-intro * {
+    animation-play-state:paused;
+  }
+  .intro-guide {
+    position:absolute;
+    top:var(--centre);
+    left:50%;
+    translate:-50% -50%;
+    width:var(--diameter);
+    aspect-ratio:1;
+    opacity:.25;
+    animation:intro-dissolve 1.4s ease-in-out both;
+  }
+}
+/* Keep the identity visible without moving the logo when OS effects are off. */
+@media (prefers-reduced-motion:reduce) {
+  html[data-intro] .brand-intro {
+    animation: intro-finish 1.4s steps(1,end) both;
+  }
+  .brand-intro * { animation:none !important }
+  .intro-orbits,.intro-flare,.intro-guide { display:none }
+}
+@keyframes intro-draw {from{opacity:.02;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@keyframes intro-lock {from{transform:rotate(-100deg) scale(.4)}to{transform:rotate(0deg) scale(1)}}
+@keyframes intro-collapse {
+  0%{transform:rotate(-52deg) scale(1.1);opacity:.04}
+  14%{opacity:.08}
+  36%{opacity:.9}
+  68%{opacity:.55}
+  100%{transform:rotate(56deg) scale(.3);opacity:0}
+}
+@keyframes intro-pulse {
+  0%{opacity:0;scale:.04 1}
+  38%{opacity:.85}
+  100%{opacity:0;scale:1 1}
+}
+@keyframes intro-type {from{translate:0 110%;opacity:0}}
+@keyframes intro-dissolve {to{opacity:0}}
+@keyframes intro-dock {
+  to {
+    transform:translate3d(calc(var(--dock-x) - 50%),calc(36px - var(--centre)),0) scale(var(--dock-scale));
+  }
+}
+@keyframes intro-finish {
+  0%,96% {opacity:1}
+  100% {opacity:0;visibility:hidden}
+}

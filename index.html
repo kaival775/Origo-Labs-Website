@@ -3,6 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Play on fresh visits and reloads, including URLs with a section fragment.
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      const root = document.documentElement
+      root.dataset.intro = 'preparing'
+      // Keep the mark visible through initial layout and shader compilation.
+      // Start the animation clock only once the browser can present frames.
+      let previous = 0, stableSince = 0, frame
+      function startIntro() {
+        if (root.dataset.intro === 'preparing') root.dataset.intro = 'on'
+        cancelAnimationFrame(frame)
+        clearTimeout(fallback)
+      }
+      function checkFrame(now) {
+        // Four callbacks can arrive in just 33 ms on a 120 Hz display,
+        // before the compositor has finished uploading the opening layers.
+        if (!previous || now - previous > 38) stableSince = now
+        previous = now
+        if (now - stableSince >= 145) startIntro()
+        else frame = requestAnimationFrame(checkFrame)
+      }
+      let fallback
+      document.addEventListener('DOMContentLoaded', () => {
+        if (root.dataset.intro !== 'preparing') return
+        fallback = setTimeout(startIntro, 2200)
+        frame = requestAnimationFrame(checkFrame)
+      }, {once:true})
+      // Let visitors skip even while the React bundle is still downloading.
+      const introEvents = new AbortController()
+      function endIntro() {
+        cancelAnimationFrame(frame)
+        clearTimeout(fallback)
+        delete document.documentElement.dataset.intro
+        introEvents.abort()
+        window.dispatchEvent(new Event('indra:intro-end'))
+      }
+      const options = {signal: introEvents.signal, passive: true}
+      // Native scroll restoration and initial anchor jumps are not skip gestures.
+      for (const name of ['wheel','touchmove','keydown','pagehide']) {
+        window.addEventListener(name, endIntro, options)
+      }
+      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', endIntro, options)
+      window.addEventListener('animationend', event => {
+        if (event.animationName === 'intro-finish') endIntro()
+      }, options)
+      window.addEventListener('click', event => {
+        if (event.target.closest('.brand-intro')) endIntro()
+      }, options)
+    }
+  </script>
   <title>Indra by Origo Labs | Local-first AI workstation for Windows</title>
   <meta name="description" content="Search project documents, check sources and approve file changes with Indra, an open-source AI workstation for Windows by Origo Labs. Choose a local or hosted model.">
   <meta name="theme-color" content="#09090b">
@@ -20,6 +70,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Roboto+Mono:ital,wght@0,500;0,600;0,700;1,700&family=TASA+Orbiter:wght@400..800&display=swap">
   </noscript>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./src/components/BrandIntro.css">
 </head>
 <body>
   <div id="root"></div>

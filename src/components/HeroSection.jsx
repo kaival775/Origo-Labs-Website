@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { IndraCore } from './IndraCore'
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
@@ -116,6 +117,11 @@ export function HeroSection({ onOpenDemo }) {
   const [approvedDemo, setApprovedDemo] = useState(false)
 
   const scenario = HERO_SCENARIOS[scenarioIdx]
+  const waiting = scenario.id === 'repair' && !approvedDemo
+  function selectScenario(index) {
+    setScenarioIdx(index)
+    setApprovedDemo(false)
+  }
 
   return (
     <>
@@ -134,8 +140,8 @@ export function HeroSection({ onOpenDemo }) {
         />
 
         <div className="max-w-[1380px] w-full mx-auto">
-          {/* Centered Monumental Typography Header */}
-          <div className="text-center max-w-4xl mx-auto space-y-6 mb-12 sm:mb-14">
+          <div className="core-stage">
+          <div className="core-copy">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-dark)] border border-white/12 font-mono-tech text-[11px] font-bold text-[var(--muted-dark)]">
               <span className="text-[var(--accent-bright)]">[01]</span>
               <span className="text-white">{BRAND.fullName}</span>
@@ -151,9 +157,7 @@ export function HeroSection({ onOpenDemo }) {
               className="hero-h1-wrap"
             >
               <h1>
-                THE LOCAL HARNESS FOR{' '}
-                <span className="text-[var(--accent-bright)]">VERIFIABLE</span>{' '}
-                AI WORK.
+                Your AI<br/>workstation.<br/><span className="text-[var(--accent-bright)]">Your control.</span>
               </h1>
             </motion.div>
 
@@ -163,20 +167,20 @@ export function HeroSection({ onOpenDemo }) {
               transition={{ duration: 0.55, delay: 0.08, ease: [0.2, 0.75, 0.16, 1] }}
               className="text-base sm:text-xl text-[var(--muted-dark)] leading-relaxed max-w-2xl mx-auto m-0"
             >
-              Grant a narrow project folder, retrieve documents offline with 23 MB MiniLM, and inspect every tool approval and signed test result before anything ships.
+              Search your project files, check sources and approve changes before they run. Use Indra on Windows with a local or hosted AI model.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.14, ease: [0.2, 0.75, 0.16, 1] }}
-              className="flex flex-wrap items-center justify-center gap-3.5 pt-1"
+              className="core-actions"
             >
               <a
                 href="#download"
                 className="inline-flex items-center gap-2.5 px-6 h-12 rounded-full bg-white text-[#09090b] font-mono-tech text-xs font-bold hover:bg-[var(--accent)] hover:text-white transition-colors"
               >
-                <span>DOWNLOAD {BRAND.tag}</span>
+                <span>Get for Windows</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -186,7 +190,7 @@ export function HeroSection({ onOpenDemo }) {
                 className="inline-flex items-center gap-2.5 px-5 h-12 rounded-full bg-[var(--surface-dark)] text-white border border-white/15 font-mono-tech text-xs font-bold hover:border-[var(--accent-bright)] hover:text-[var(--accent-bright)] transition-colors cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current text-[var(--accent-bright)]" />
-                <span>WATCH 3-MIN REAL DEMO</span>
+                <span>Watch demo</span>
               </button>
 
               <a
@@ -198,12 +202,13 @@ export function HeroSection({ onOpenDemo }) {
             </motion.div>
           </div>
 
-          {/* Centerpiece: Interactive Live Indra Workstation Window (Zero Static Video Screenshots) */}
+            <IndraCore active={scenarioIdx} select={selectScenario} />
+          </div>
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.18, ease: [0.2, 0.75, 0.16, 1] }}
-            className="relative max-w-5xl mx-auto"
+            id="hero-workbench" className="relative max-w-5xl mx-auto"
           >
             {/* Outer subtle halo behind window */}
             <div
@@ -226,7 +231,7 @@ export function HeroSection({ onOpenDemo }) {
                   </div>
                   <div className="flex items-center gap-2 font-mono-tech text-[11px] text-white">
                     <IndraLogoMark className="w-4 h-4 text-[var(--accent-bright)]" />
-                    <span>INDRA WORKBENCH</span>
+                    <span>Indra Workbench / Simulation</span>
                   </div>
                 </div>
 
@@ -238,10 +243,7 @@ export function HeroSection({ onOpenDemo }) {
                       type="button"
                       role="tab"
                       aria-selected={scenarioIdx === idx}
-                      onClick={() => {
-                        setScenarioIdx(idx)
-                        setApprovedDemo(false)
-                      }}
+                      onClick={() => selectScenario(idx)}
                       className={`px-2.5 py-1 rounded-md font-mono-tech text-[10px] border transition-colors cursor-pointer ${
                         scenarioIdx === idx
                           ? 'bg-[var(--accent)] text-white border-[var(--accent)] font-bold'
@@ -315,13 +317,18 @@ export function HeroSection({ onOpenDemo }) {
                       <p className="text-sm text-white font-medium m-0">{scenario.prompt}</p>
                     </div>
                     <span className="px-2.5 py-1 rounded-full bg-[var(--signal)]/15 border border-[var(--signal)]/30 font-mono-tech text-[10px] font-bold text-[var(--signal)] shrink-0">
-                      {scenario.badge}
+                      {waiting ? 'Review required' : scenario.badge}
                     </span>
                   </div>
 
                   {/* 3 Inspectable Step Rows */}
                   <div className="space-y-2.5">
-                    {scenario.steps.map((step, idx) => {
+                    {scenario.steps.map((original, idx) => {
+                      const step = waiting && original.kind === 'verify'
+                        ? { ...original, title: 'Verification pending', detail: 'Approve the change to simulate running the tests.', status: 'WAITING', tone: 'blue' }
+                        : approvedDemo && original.kind === 'approval'
+                          ? { ...original, title: 'Change approved', status: 'APPROVED', tone: 'mint' }
+                          : original
                       const isGate = step.kind === 'approval' && scenario.id === 'repair'
                       const badgeColor =
                         step.tone === 'mint'
@@ -344,10 +351,10 @@ export function HeroSection({ onOpenDemo }) {
                                 {step.kind === 'quarantine' && (
                                   <AlertTriangle className="w-3.5 h-3.5 text-[var(--ember)] shrink-0" />
                                 )}
-                                {step.kind === 'verify' && (
+                                {step.kind === 'verify' && !waiting && (
                                   <CheckCircle2 className="w-3.5 h-3.5 text-[var(--signal)] shrink-0" />
                                 )}
-                                <span className="truncate">{step.title}</span>
+                                <span className="break-words">{step.title}</span>
                               </div>
                               <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] mt-0.5">
                                 {step.detail}
@@ -366,7 +373,7 @@ export function HeroSection({ onOpenDemo }) {
                                     : 'bg-white text-[#09090b] hover:bg-[var(--accent)] hover:text-white'
                                 }`}
                               >
-                                {approvedDemo ? 'APPROVED ✓' : 'APPROVE STEP'}
+                                {approvedDemo ? 'RESET' : 'APPROVE STEP'}
                               </button>
                             )}
                             <span className={`px-2 py-1 rounded font-mono-tech text-[10px] font-bold ${badgeColor}`}>
@@ -384,7 +391,7 @@ export function HeroSection({ onOpenDemo }) {
                       <Terminal className="w-3.5 h-3.5 text-[var(--accent-bright)]" />
                       <span>PROVENANCE LEDGER: HASH-CHAINED · MIT LICENSE</span>
                     </span>
-                    <span className="text-white/75">310 BUNDLED TESTS PASS · 0 SCAN FINDINGS</span>
+                    <span className="text-white/75">SIMULATION · NO FILES CHANGED</span>
                   </div>
                 </div>
               </div>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import { BRAND, QUESTIONS } from './src/data/indraData'
 import { Navbar } from './src/components/Navbar'
+import { BrandIntro } from './src/components/BrandIntro'
 import { HeroSection } from './src/components/HeroSection'
 import { ExecutorFlowSection } from './src/components/ExecutorFlowSection'
 import { PhilosophyAndEstimator } from './src/components/PhilosophyAndEstimator'
@@ -16,7 +17,6 @@ export const tag = BRAND.tag
 export const questions = QUESTIONS
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
   const [demoOpen, setDemoOpen] = useState(false)
   const [manifestOpen, setManifestOpen] = useState(false)
   const [zoomImage, setZoomImage] = useState(null)
@@ -53,7 +53,8 @@ export default function App() {
         Skip to content
       </a>
 
-      <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+      <Navbar />
+      <BrandIntro />
 
       <main id="main">
         <HeroSection onOpenDemo={() => setDemoOpen(true)} />
