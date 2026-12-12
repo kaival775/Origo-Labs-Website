@@ -95,10 +95,10 @@ export function Navbar({ menuOpen, setMenuOpen }) {
             role="dialog"
             aria-modal="true"
             aria-label="Full navigation menu"
-            initial={{ opacity: 0, y: '-3%' }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: '-3%' }}
-            transition={{ duration: 0.3, ease: [0.2, 0.75, 0.16, 1] }}
+            initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+            exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-50 bg-[var(--bg-dark)] text-[var(--ink-light)] overflow-y-auto"
           >
             <div className="arch-grid min-h-screen px-[var(--pad)] py-5 flex flex-col justify-between">
@@ -131,9 +131,9 @@ export function Navbar({ menuOpen, setMenuOpen }) {
                       key={item.id}
                       href={`#${item.id}`}
                       onClick={() => setMenuOpen(false)}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.02, duration: 0.25 }}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.08 + idx * 0.025, duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       className="group flex items-baseline justify-between py-3.5 border-b border-white/10 hover:border-[var(--accent)] transition-colors"
                     >
                       <span className="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-[-0.03em] text-white group-hover:text-[var(--accent-bright)] group-hover:translate-x-1.5 transition-all">
