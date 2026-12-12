@@ -200,7 +200,7 @@ export function ExecutorFlowSection() {
         {/* Interactive Hub-and-Spoke "Executor" Flow Canvas */}
         <div className="harness-card studio-card p-5 sm:p-8 lg:p-10 shadow-[0_30px_90px_rgba(0,0,0,0.55)]">
           {/* Desktop 3-Column Bezier Flow Stage */}
-          <div ref={stageRef} className="hidden lg:grid grid-cols-12 items-center relative min-h-[380px]">
+          <div ref={stageRef} className="harness-stage grid grid-cols-12 items-center relative min-h-[380px]">
             {/* Pixel-exact SVG Bezier Curves anchored to measured DOM icon & hub centers */}
             <svg
               viewBox={`0 0 ${geometry.width} ${geometry.height}`}
@@ -262,6 +262,7 @@ export function ExecutorFlowSection() {
                     key={node.id}
                     type="button"
                     onClick={() => setSelectedId(node.id)}
+                    aria-pressed={active}
                     onMouseEnter={() => setSelectedId(node.id)}
                     className={`w-full flex items-center justify-end gap-3 text-right group cursor-pointer transition-opacity ${
                       active ? 'opacity-100' : 'opacity-75 hover:opacity-100'
@@ -321,6 +322,7 @@ export function ExecutorFlowSection() {
                     key={node.id}
                     type="button"
                     onClick={() => setSelectedId(node.id)}
+                    aria-pressed={active}
                     onMouseEnter={() => setSelectedId(node.id)}
                     className={`w-full flex items-center gap-3 text-left group cursor-pointer transition-opacity ${
                       active ? 'opacity-100' : 'opacity-75 hover:opacity-100'
@@ -356,41 +358,9 @@ export function ExecutorFlowSection() {
             </div>
           </div>
 
-          {/* Mobile Compact Flow Stack */}
-          <div className="harness-mobile lg:hidden space-y-5">
-            <div className="p-4 rounded-2xl bg-[#121218] border border-white/15 flex items-center gap-3">
-              <div className="w-11 h-11 rounded-xl bg-white text-[#09090b] flex items-center justify-center shrink-0">
-                <IndraLogoMark className="w-6 h-6" />
-              </div>
-              <div>
-                <div className="font-display font-bold text-sm text-white">Indra Harness Core</div>
-                <div className="font-mono-tech text-[10px] text-[var(--signal)]">APPROVAL-FIRST · LOOPBACK 127.0.0.1</div>
-              </div>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-3">
-              {[...INPUT_NODES, ...OUTPUT_NODES].map((node, index) => (
-                <button
-                  key={node.id}
-                  type="button"
-                  onClick={() => setSelectedId(node.id)}
-                  style={{ "--branch": index * 60 + "ms" }}
-                  className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
-                    selectedId === node.id
-                      ? 'bg-[#181822] border-[var(--accent-bright)] text-white'
-                      : 'bg-[#111116] border-white/10 text-white/80'
-                  }`}
-                >
-                  <div className="font-display font-bold text-sm">{node.label}</div>
-                  <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">{node.sub}</div>
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Interactive Selected Node Boundary Readout */}
           <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-3">
               <Cpu className="w-4 h-4 text-[var(--accent-bright)] shrink-0" />
               <span className="font-mono-tech text-xs text-white font-bold">
                 {selectedNode.label}:

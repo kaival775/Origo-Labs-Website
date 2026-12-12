@@ -683,7 +683,7 @@ main#main { overflow-x: clip }
 /* Reveal the network from its hub without moving the measured SVG endpoints. */
 @media (prefers-reduced-motion: no-preference) {
   .harness-card[data-reveal="shown"]:not(:focus-within) {
-    .harness-core, .harness-mobile > :first-child {
+    .harness-core {
       animation: harness-start .68s var(--ease-expo) backwards;
     }
     g path:first-child {
@@ -696,13 +696,12 @@ main#main { overflow-x: clip }
       animation: beam-travel 4s linear var(--pulse-delay) infinite,
                  harness-light .3s ease calc(.85s + var(--branch)) backwards;
     }
-    .col-span-3 > button, .harness-mobile button {
+    .col-span-3 > button {
       animation: harness-light .42s ease calc(.69s + var(--branch, 0ms)) backwards;
     }
     .col-span-3 > button:is(:first-child, :last-child) { --branch: 180ms }
     .col-span-3 > button:is(:nth-child(2), :nth-child(4)) { --branch: 90ms }
     .col-span-3:last-child > button { animation-delay: calc(.78s + var(--branch, 0ms)) }
-    .harness-mobile button { animation-delay: calc(.2s + var(--branch)) }
   }
   @keyframes harness-start {
     from { opacity: 0; clip-path: circle(0 at center) }
@@ -713,4 +712,34 @@ main#main { overflow-x: clip }
     to { stroke-dashoffset: 0 }
   }
   @keyframes harness-light { from { opacity: 0 } }
+}
+
+@media (width < 64rem) {
+  .harness-card { padding-inline: clamp(8px, 3vw, 24px) }
+  .harness-stage { grid-template-columns: 26% 48% 26% }
+  .harness-stage > div { grid-column: span 1; min-width: 0 }
+  .harness-stage button {
+    height: 84px;
+    flex-direction: column;
+    justify-content: start;
+    gap: 5px;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .harness-stage button > .shrink-0 { order: -1; width: 44px; height: 44px }
+  .harness-stage button .text-sm { font-size: clamp(10px, 2.8vw, 14px); line-height: 1.2 }
+  .harness-stage button .font-mono-tech { display: none }
+  .harness-core > div {
+    width: clamp(86px, 24vw, 154px);
+    height: auto;
+    padding: 14px 4px;
+    border-radius: 18px;
+  }
+  .harness-core .font-display { font-size: clamp(12px, 3vw, 16px); line-height: 1.2 }
+  .harness-core .font-mono-tech { font-size: clamp(8px, 1.7vw, 10px) }
+  .harness-core .font-mono-tech svg { display: none }
+  .harness-core .bg-white { width: 40px; height: 40px; border-radius: 12px }
+  .harness-core .bg-white svg { width: 25px; height: 25px }
+  .harness-card > :last-child > div { flex-wrap: wrap; gap: 8px }
+  .harness-card > :last-child > div > :last-child { flex-basis: 100% }
 }
