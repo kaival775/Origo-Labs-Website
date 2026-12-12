@@ -1,45 +1,121 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowRight, Play, ShieldCheck, CheckCircle2 } from 'lucide-react'
+import {
+  ArrowRight,
+  Play,
+  ShieldCheck,
+  CheckCircle2,
+  FolderLock,
+  Database,
+  Lock,
+  Terminal,
+  AlertTriangle,
+  FileCode2,
+} from 'lucide-react'
 import { BRAND, ECOSYSTEM_PARTNERS } from '../data/indraData'
 import { EcosystemIcon, IndraLogoMark } from './Primitives'
 
-const ORB_NODES = [
-  { id: 'windows', label: 'Folder Grant', detail: 'Isolated native Windows folder picker', path: 'M 40 36 C 40 105, 165 95, 198 148' },
-  { id: 'minilm', label: 'MiniLM 23MB', detail: '384-dim offline semantic embeddings', path: 'M 104 36 C 104 95, 178 95, 199 148' },
-  { id: 'docker', label: 'Docker Gate', detail: 'Scoped container, zero host fallback', path: 'M 168 36 C 168 92, 192 108, 200 148' },
-  { id: 'ollama', label: 'Ollama / llama', detail: 'Local loopback inference endpoints', path: 'M 232 36 C 232 92, 208 108, 200 148' },
-  { id: 'vllm', label: 'vLLM Ed25519', detail: 'Cryptographically signed weights', path: 'M 296 36 C 296 95, 222 95, 201 148' },
-  { id: 'baseten', label: 'Hosted API', detail: 'Explicit credentials, scoped context', path: 'M 360 36 C 360 105, 235 95, 202 148' },
-]
-
-const CORE_MODES = [
+const HERO_SCENARIOS = [
   {
-    id: 'local',
-    label: '100% Local Offline',
-    nodes: ['windows', 'minilm', 'docker', 'ollama'],
-    status: '0 BYTES EGRESS · MINILM + LOCAL /V1',
+    id: 'repair',
+    tab: '01 / Goal & Verifier',
+    badge: 'EXIT 0 · 12/12 TESTS',
+    folder: './examples/atlas-checkout',
+    model: 'baseten · muse-spark-open-1026',
+    prompt: 'Repair checkout rounding & free-shipping boundaries. Leave protected inputs intact.',
+    steps: [
+      {
+        kind: 'retrieval',
+        title: 'Offline MiniLM Retrieval (23 MB ONNX · 0 HTTP)',
+        detail: 'Matched CURRENT_REQUIREMENTS.md · threshold >= $500.00',
+        status: 'INDEXED',
+        tone: 'blue',
+      },
+      {
+        kind: 'approval',
+        title: 'One-Op Human Review Required',
+        detail: 'Edit checkout.py (+14 / -6 lines) & run python verify_demo.py in Docker',
+        status: 'GATED',
+        tone: 'amber',
+      },
+      {
+        kind: 'verify',
+        title: 'Independent Verifier Passed',
+        detail: 'Ran 12 tests in 0.001s (8 baseline + 4 regression) · Protected hashes intact',
+        status: '12/12 OK',
+        tone: 'mint',
+      },
+    ],
+  },
+  {
+    id: 'quarantine',
+    tab: '02 / Quarantine Guard',
+    badge: 'INJECTION BLOCKED',
+    folder: './team-policies/2026',
+    model: 'local · ollama/qwen-coder (127.0.0.1)',
+    prompt: 'Summarize vendor policy exceptions and list approved escalation contacts.',
+    steps: [
+      {
+        kind: 'retrieval',
+        title: 'Pre-Index Offline Rule Scanner',
+        detail: 'Scanned 42 local documents · 41 current · 1 flagged before embedding',
+        status: 'SCANNED',
+        tone: 'blue',
+      },
+      {
+        kind: 'quarantine',
+        title: 'Document Quarantined Across All Channels',
+        detail: 'legacy_override.pdf contained hidden instruction payload — excluded from RAG',
+        status: 'BLOCKED',
+        tone: 'amber',
+      },
+      {
+        kind: 'verify',
+        title: 'Signed Audit Event Recorded',
+        detail: 'SQLite DELETE-mode store updated · Quarantine event signed locally',
+        status: 'VERIFIED',
+        tone: 'mint',
+      },
+    ],
   },
   {
     id: 'vllm',
-    label: 'Signed vLLM',
-    nodes: ['windows', 'minilm', 'vllm'],
-    status: 'ED25519 MANIFEST VERIFIED · READ-ONLY MOUNT',
-  },
-  {
-    id: 'hosted',
-    label: 'Hosted Endpoint',
-    nodes: ['windows', 'minilm', 'docker', 'baseten'],
-    status: 'SCOPED EXCERPTS · ONE-OP HUMAN REVIEW',
+    tab: '03 / Signed vLLM',
+    badge: 'ED25519 VERIFIED',
+    folder: '/srv/indra/model-mount',
+    model: 'origo_runtime.verified_vllm (127.0.0.1:8100)',
+    prompt: 'Verify safetensors weights & manifest signature before starting loopback inference.',
+    steps: [
+      {
+        kind: 'retrieval',
+        title: 'Byte-Exact Manifest Check',
+        detail: 'Verified safetensors weights, config.json & tokenizer on read-only mount',
+        status: 'HASH OK',
+        tone: 'blue',
+      },
+      {
+        kind: 'approval',
+        title: 'Ed25519 Signature Validation',
+        detail: 'Pinned public key matched manifest.sig · Fail-closed on writable mounts',
+        status: 'SIGNED',
+        tone: 'amber',
+      },
+      {
+        kind: 'verify',
+        title: 'Loopback Serving Active',
+        detail: 'Hugging Face offline mode ON · Request logging OFF · Bound to 127.0.0.1',
+        status: 'SERVING',
+        tone: 'mint',
+      },
+    ],
   },
 ]
 
 export function HeroSection({ onOpenDemo }) {
-  const [activeMode, setActiveMode] = useState('local')
-  const [hoveredNode, setHoveredNode] = useState(null)
+  const [scenarioIdx, setScenarioIdx] = useState(0)
+  const [approvedDemo, setApprovedDemo] = useState(false)
 
-  const currentMode = CORE_MODES.find((m) => m.id === activeMode) || CORE_MODES[0]
-  const activeDetailNode = ORB_NODES.find((n) => n.id === hoveredNode)
+  const scenario = HERO_SCENARIOS[scenarioIdx]
 
   return (
     <>
@@ -47,24 +123,24 @@ export function HeroSection({ onOpenDemo }) {
         id="overview"
         className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] pt-28 sm:pt-32 pb-16 sm:pb-24 border-b border-white/[0.08] overflow-hidden"
       >
-        {/* Subtle studio atmospheric backdrop matching reference orb light */}
+        {/* Ambient Studio Lighting */}
         <div
           className="arch-bg absolute inset-0 pointer-events-none z-0"
           aria-hidden="true"
           style={{
             background:
-              'radial-gradient(circle at 74% 48%, rgba(79, 142, 255, 0.12), transparent 45%), radial-gradient(circle at 82% 58%, rgba(240, 168, 104, 0.1), transparent 40%)',
+              'radial-gradient(ellipse 65% 42% at 50% 18%, rgba(79, 142, 255, 0.14), transparent 68%), radial-gradient(ellipse 50% 40% at 50% 62%, rgba(124, 244, 202, 0.09), transparent 70%), radial-gradient(ellipse 40% 35% at 72% 56%, rgba(240, 168, 104, 0.09), transparent 65%)',
           }}
         />
 
-        <div className="max-w-[1380px] w-full mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Crisp Editorial Copy & Actions */}
-          <div className="lg:col-span-7 min-w-0 space-y-7">
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-dark)] border border-white/15 font-mono-tech text-[11px] text-[var(--muted-dark)]">
+        <div className="max-w-[1380px] w-full mx-auto">
+          {/* Centered Monumental Typography Header */}
+          <div className="text-center max-w-4xl mx-auto space-y-6 mb-12 sm:mb-14">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111116]/90 border border-white/15 font-mono-tech text-[11px] text-[var(--muted-dark)]">
               <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-blink-dot" />
               <span className="text-white">{BRAND.fullName}</span>
               <span className="text-white/25">·</span>
-              <span>{BRAND.tag}</span>
+              <span className="text-[var(--accent)]">{BRAND.tag}</span>
             </div>
 
             <motion.div
@@ -75,7 +151,7 @@ export function HeroSection({ onOpenDemo }) {
             >
               <h1>
                 THE LOCAL HARNESS FOR{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7cf4ca] via-[#a3c7ff] to-[#f0a868]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7cf4ca] via-[#8eb8ff] to-[#f0a868]">
                   VERIFIABLE
                 </span>{' '}
                 AI WORK.
@@ -83,25 +159,25 @@ export function HeroSection({ onOpenDemo }) {
             </motion.div>
 
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08, ease: [0.2, 0.75, 0.16, 1] }}
-              className="text-base sm:text-xl text-[var(--muted-dark)] leading-relaxed max-w-xl m-0"
+              className="text-base sm:text-xl text-[var(--muted-dark)] leading-relaxed max-w-2xl mx-auto m-0"
             >
-              Grant a narrow Windows project folder, index docs locally with 23 MB MiniLM, and inspect every tool approval, test log, and signed audit record before anything ships.
+              Grant a narrow project folder, retrieve documents offline with 23 MB MiniLM, and inspect every tool approval and signed test result before anything ships.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.14, ease: [0.2, 0.75, 0.16, 1] }}
-              className="flex flex-wrap items-center gap-3.5"
+              className="flex flex-wrap items-center justify-center gap-3.5 pt-1"
             >
               <a
-                href="#workbench"
+                href="#download"
                 className="inline-flex items-center gap-2.5 px-6 h-12 rounded-full bg-white text-[#060608] font-mono-tech text-xs font-bold hover:bg-[var(--accent)] transition-colors"
               >
-                <span>EXPLORE LIVE WORKBENCH</span>
+                <span>DOWNLOAD {BRAND.tag}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
 
@@ -113,202 +189,208 @@ export function HeroSection({ onOpenDemo }) {
                 <Play className="w-3.5 h-3.5 fill-current text-[var(--accent)]" />
                 <span>WATCH 3-MIN REAL DEMO</span>
               </button>
+
+              <a
+                href="#architecture"
+                className="inline-flex items-center gap-1.5 px-4 h-12 font-mono-tech text-xs text-[var(--muted-dark)] hover:text-white transition-colors"
+              >
+                <span>ARCHITECTURE ↓</span>
+              </a>
             </motion.div>
-
-            {/* Interactive Core Mode Switcher */}
-            <div className="pt-4 border-t border-white/[0.08] space-y-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono-tech text-[10px] text-[var(--muted-dark)] mr-1">
-                  POSTURE:
-                </span>
-                {CORE_MODES.map((m) => (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setActiveMode(m.id)}
-                    aria-pressed={activeMode === m.id}
-                    className={`px-3 py-1.5 rounded-full font-mono-tech text-[10px] border transition-colors cursor-pointer ${
-                      activeMode === m.id
-                        ? 'bg-white/15 text-white border-[var(--accent)]'
-                        : 'bg-transparent text-[var(--muted-dark)] border-white/10 hover:text-white'
-                    }`}
-                  >
-                    {m.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-4 font-mono-tech text-[11px] text-[var(--muted-dark)]">
-                <span className="inline-flex items-center gap-1.5 text-[var(--accent)]">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>{currentMode.status}</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-white/80">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#4f8eff]" />
-                  <span>310 TESTS PASSING</span>
-                </span>
-              </div>
-            </div>
           </div>
 
-          {/* Right Column: Interactive Luminous 3D Core Orb & Neural Conduits (Reference Image 2) */}
-          <div className="lg:col-span-5 min-w-0">
-            <div className="relative rounded-3xl border border-white/10 bg-[#08080b] p-4 sm:p-6 overflow-hidden shadow-[0_30px_90px_rgba(0,0,0,0.65)]">
-              {/* Soft dual ambient halo behind the orb */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                aria-hidden="true"
-                style={{
-                  background:
-                    'radial-gradient(circle at 42% 58%, rgba(79,142,255,0.22), transparent 52%), radial-gradient(circle at 64% 62%, rgba(240,168,104,0.22), transparent 48%)',
-                }}
-              />
+          {/* Centerpiece: Interactive Live Indra Workstation Window (Zero Static Video Screenshots) */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.18, ease: [0.2, 0.75, 0.16, 1] }}
+            className="relative max-w-5xl mx-auto"
+          >
+            {/* Outer subtle halo behind window */}
+            <div
+              className="absolute -inset-3 rounded-[28px] opacity-55 blur-2xl pointer-events-none"
+              aria-hidden="true"
+              style={{
+                background:
+                  'radial-gradient(circle at 25% 30%, rgba(79,142,255,0.22), transparent 55%), radial-gradient(circle at 75% 70%, rgba(124,244,202,0.18), transparent 55%)',
+              }}
+            />
 
-              {/* Top 6 interactive input/model squircles */}
-              <div className="relative z-10 grid grid-cols-6 gap-1.5 sm:gap-2 mb-2 min-w-0">
-                {ORB_NODES.map((node) => {
-                  const isHighlighted =
-                    hoveredNode === node.id || currentMode.nodes.includes(node.id)
-                  return (
+            <div className="relative rounded-2xl border border-white/15 bg-[#0a0a0f]/95 backdrop-blur-xl overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.75)]">
+              {/* Native Desktop Window Chrome */}
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-[#111118] border-b border-white/10">
+                <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-1.5" aria-hidden="true">
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)]" />
+                  </div>
+                  <div className="flex items-center gap-2 font-mono-tech text-[11px] text-white">
+                    <IndraLogoMark className="w-4 h-4 text-[var(--accent)]" />
+                    <span>INDRA WORKBENCH</span>
+                  </div>
+                </div>
+
+                {/* Scenario Switcher Tabs */}
+                <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Interactive workstation scenarios">
+                  {HERO_SCENARIOS.map((item, idx) => (
                     <button
-                      key={node.id}
+                      key={item.id}
                       type="button"
-                      onMouseEnter={() => setHoveredNode(node.id)}
-                      onMouseLeave={() => setHoveredNode(null)}
-                      onFocus={() => setHoveredNode(node.id)}
-                      onBlur={() => setHoveredNode(null)}
-                      aria-label={`${node.label}: ${node.detail}`}
-                      className={`w-full min-w-0 aspect-square rounded-xl flex items-center justify-center border transition-all cursor-pointer ${
-                        isHighlighted
-                          ? 'bg-white text-[#060608] border-white shadow-[0_0_24px_rgba(79,142,255,0.45)] scale-105'
-                          : 'bg-[#14141a] text-white/60 border-white/15 hover:text-white hover:border-white/35'
+                      role="tab"
+                      aria-selected={scenarioIdx === idx}
+                      onClick={() => {
+                        setScenarioIdx(idx)
+                        setApprovedDemo(false)
+                      }}
+                      className={`px-2.5 py-1 rounded-md font-mono-tech text-[10px] border transition-colors cursor-pointer ${
+                        scenarioIdx === idx
+                          ? 'bg-[var(--accent)] text-[#050505] border-[var(--accent)] font-bold'
+                          : 'bg-white/5 text-[var(--muted-dark)] border-white/10 hover:text-white'
                       }`}
                     >
-                      <EcosystemIcon id={node.id} className="w-4 h-4 sm:w-5 sm:h-5" />
+                      {item.tab}
                     </button>
-                  )
-                })}
+                  ))}
+                </div>
               </div>
 
-              {/* Curved Neural Conduit SVG flowing into the Luminous Core Orb */}
-              <div className="relative z-10 flex flex-col items-center min-w-0">
-                <svg
-                  viewBox="0 0 400 325"
-                  className="w-full h-auto overflow-hidden"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <radialGradient id="indraOrbGrad" cx="38%" cy="35%" r="68%">
-                      <stop offset="0%" stopColor="#6ea8ff" />
-                      <stop offset="42%" stopColor="#35588c" />
-                      <stop offset="76%" stopColor="#c98448" />
-                      <stop offset="100%" stopColor="#1b1412" />
-                    </radialGradient>
-                    <filter id="orbBlurGlow" x="-35%" y="-35%" width="170%" height="170%">
-                      <feGaussianBlur stdDeviation="14" />
-                    </filter>
-                    <linearGradient id="beamActiveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#7cf4ca" />
-                      <stop offset="55%" stopColor="#4f8eff" />
-                      <stop offset="100%" stopColor="#ffffff" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Base fiber paths + animated travelling pulse beams */}
-                  {ORB_NODES.map((node, idx) => {
-                    const isActive =
-                      hoveredNode === node.id || currentMode.nodes.includes(node.id)
-                    return (
-                      <g key={node.id}>
-                        <path
-                          d={node.path}
-                          fill="none"
-                          stroke={isActive ? 'rgba(130, 175, 255, 0.45)' : 'rgba(255, 255, 255, 0.1)'}
-                          strokeWidth={isActive ? 1.5 : 1}
-                        />
-                        {isActive && (
-                          <path
-                            d={node.path}
-                            fill="none"
-                            stroke="url(#beamActiveGrad)"
-                            strokeWidth="2.2"
-                            strokeLinecap="round"
-                            className="beam-pulse"
-                            style={{ animationDelay: `${idx * 0.45}s` }}
-                          />
-                        )}
-                      </g>
-                    )
-                  })}
-
-                  {/* Outer atmospheric glow behind orb */}
-                  <circle
-                    cx="200"
-                    cy="218"
-                    r="82"
-                    fill="url(#indraOrbGrad)"
-                    opacity="0.55"
-                    filter="url(#orbBlurGlow)"
-                  />
-
-                  {/* Frosted 3D Core Sphere */}
-                  <g className="orb-sphere" style={{ transformOrigin: '200px 218px' }}>
-                    <circle
-                      cx="200"
-                      cy="218"
-                      r="74"
-                      fill="url(#indraOrbGrad)"
-                      stroke="rgba(255,255,255,0.22)"
-                      strokeWidth="1"
-                    />
-                    <ellipse
-                      cx="178"
-                      cy="192"
-                      rx="30"
-                      ry="18"
-                      fill="rgba(255,255,255,0.16)"
-                      transform="rotate(-24 178 192)"
-                    />
-                    {/* Crisp Indra emblem watermark inside the core */}
-                    <g opacity="0.52" stroke="#ffffff" transform="translate(182 200) scale(0.75)">
-                      <circle cx="24" cy="24" r="21" fill="none" strokeWidth="1.6" />
-                      <path d="M24 5 40 32H8L24 5Zm0 38L8 16h32L24 43Z" fill="none" strokeWidth="1.5" />
-                    </g>
-                  </g>
-
-                  {/* Bottom vertical verification output conduit */}
-                  <line
-                    x1="200"
-                    y1="292"
-                    x2="200"
-                    y2="325"
-                    stroke="rgba(124, 244, 202, 0.55)"
-                    strokeWidth="1.5"
-                  />
-                </svg>
-
-                {/* Live status chip below bottom conduit */}
-                <div className="w-full mt-1 px-4 py-3 rounded-xl bg-[#111116] border border-white/10 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <IndraLogoMark className="w-5 h-5 text-[var(--accent)] shrink-0" />
-                    <div className="min-w-0">
-                      <div className="font-mono-tech text-[11px] font-bold text-white truncate">
-                        {activeDetailNode ? activeDetailNode.label : 'INDRA CORE HARNESS'}
-                      </div>
-                      <div className="text-[11px] text-[var(--muted-dark)] truncate">
-                        {activeDetailNode
-                          ? activeDetailNode.detail
-                          : 'Hover any input node above to inspect boundary'}
-                      </div>
+              {/* Workstation Interior Split */}
+              <div className="grid md:grid-cols-12">
+                {/* Left Scope Sidebar */}
+                <div className="md:col-span-4 min-w-0 border-b md:border-b-0 md:border-r border-white/10 bg-[#0d0d13] p-4 sm:p-5 space-y-5">
+                  <div>
+                    <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] mb-2 flex items-center gap-1.5">
+                      <FolderLock className="w-3.5 h-3.5 text-[var(--accent)]" />
+                      <span>GRANTED PROJECT SCOPE</span>
+                    </div>
+                    <div className="p-2.5 rounded-lg bg-[#07070b] border border-white/10 font-mono-tech text-[11px] text-white truncate">
+                      {scenario.folder}
                     </div>
                   </div>
-                  <span className="font-mono-tech text-[10px] px-2 py-1 rounded bg-[var(--accent)]/15 text-[var(--accent)] shrink-0">
-                    127.0.0.1
-                  </span>
+
+                  <div className="space-y-1.5">
+                    <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">
+                      ACTIVE BOUNDARIES
+                    </div>
+                    {[
+                      { icon: Database, label: 'MiniLM ONNX (23 MB)', val: 'LOCAL' },
+                      { icon: Lock, label: 'Loopback Backend', val: '127.0.0.1' },
+                      { icon: ShieldCheck, label: 'Host-Shell Fallback', val: 'DISABLED' },
+                    ].map((row) => {
+                      const Icon = row.icon
+                      return (
+                        <div
+                          key={row.label}
+                          className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-white/[0.03] border border-white/[0.06] font-mono-tech text-[10px]"
+                        >
+                          <span className="flex items-center gap-1.5 text-white/85 truncate">
+                            <Icon className="w-3 h-3 text-[#4f8eff] shrink-0" />
+                            <span className="truncate">{row.label}</span>
+                          </span>
+                          <span className="text-[var(--accent)] shrink-0">{row.val}</span>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  <div className="pt-2 border-t border-white/10">
+                    <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] mb-1">
+                      ACTIVE MODEL ROUTE
+                    </div>
+                    <div className="font-mono-tech text-[11px] text-white truncate">
+                      {scenario.model}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Live Execution & Verification Stream */}
+                <div className="md:col-span-8 min-w-0 p-4 sm:p-6 space-y-4">
+                  {/* Prompt Bar */}
+                  <div className="p-3.5 rounded-xl bg-[#12121a] border border-white/10 flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-1 min-w-0 flex-1">
+                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] flex items-center gap-1.5">
+                        <FileCode2 className="w-3 h-3 text-[var(--accent)]" />
+                        <span>SCOPED GOAL CONTRACT</span>
+                      </div>
+                      <p className="text-sm text-white font-medium m-0">{scenario.prompt}</p>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-[var(--accent)]/15 border border-[var(--accent)]/30 font-mono-tech text-[10px] font-bold text-[var(--accent)] shrink-0">
+                      {scenario.badge}
+                    </span>
+                  </div>
+
+                  {/* 3 Inspectable Step Rows */}
+                  <div className="space-y-2.5">
+                    {scenario.steps.map((step, idx) => {
+                      const isGate = step.kind === 'approval' && scenario.id === 'repair'
+                      const badgeColor =
+                        step.tone === 'mint'
+                          ? 'bg-[var(--accent)]/20 text-[var(--accent)]'
+                          : step.tone === 'amber'
+                          ? 'bg-[var(--ember)]/20 text-[var(--ember)]'
+                          : 'bg-[#4f8eff]/20 text-[#8ab4ff]'
+
+                      return (
+                        <div
+                          key={step.title}
+                          className="p-3.5 rounded-xl bg-[#07070b] border border-white/10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3"
+                        >
+                          <div className="flex items-start gap-3 min-w-0">
+                            <span className="w-6 h-6 rounded-md bg-white/5 border border-white/10 flex items-center justify-center font-mono-tech text-[10px] text-[var(--muted-dark)] shrink-0 mt-0.5">
+                              0{idx + 1}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="text-sm font-semibold text-white flex items-center gap-2">
+                                {step.kind === 'quarantine' && (
+                                  <AlertTriangle className="w-3.5 h-3.5 text-[var(--ember)] shrink-0" />
+                                )}
+                                {step.kind === 'verify' && (
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                                )}
+                                <span className="truncate">{step.title}</span>
+                              </div>
+                              <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] mt-0.5">
+                                {step.detail}
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-2 shrink-0">
+                            {isGate && (
+                              <button
+                                type="button"
+                                onClick={() => setApprovedDemo((v) => !v)}
+                                className={`px-2.5 py-1 rounded font-mono-tech text-[10px] font-bold transition-colors cursor-pointer ${
+                                  approvedDemo
+                                    ? 'bg-[var(--accent)] text-[#050505]'
+                                    : 'bg-white text-[#050505] hover:bg-[var(--accent)]'
+                                }`}
+                              >
+                                {approvedDemo ? 'APPROVED ✓' : 'APPROVE STEP'}
+                              </button>
+                            )}
+                            <span className={`px-2 py-1 rounded font-mono-tech text-[10px] font-bold ${badgeColor}`}>
+                              {step.status}
+                            </span>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+
+                  {/* Bottom Console Telemetry */}
+                  <div className="pt-2 flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[10px] text-[var(--muted-dark)]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" />
+                      <span>PROVENANCE LEDGER: HASH-CHAINED · MIT LICENSE</span>
+                    </span>
+                    <span className="text-white/75">310 BUNDLED TESTS PASS · 0 SCAN FINDINGS</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
