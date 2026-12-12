@@ -75,15 +75,15 @@ export function SectionLabel({ index, children, light = false }) {
     <div
       className={`inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full font-mono-tech text-[11px] font-bold tracking-tight border ${
         light
-          ? 'bg-white border-black/15 text-[var(--muted-light)]'
+          ? 'bg-white border-zinc-300 text-[var(--muted-light)]'
           : 'bg-[var(--surface-dark)] border-white/12 text-[var(--muted-dark)]'
       }`}
     >
-      <span className={light ? 'bg-[#07070a] text-[var(--accent)] px-1.5 py-0.5 rounded-full text-[10px]' : 'text-[var(--accent)]'}>
+      <span className={light ? 'bg-[var(--accent-strong)] text-white px-2 py-0.5 rounded-full text-[10px]' : 'text-[var(--accent-bright)]'}>
         [{index}]
       </span>
-      <ScrambleText text={labelText.toUpperCase()} className={light ? 'text-[#07070a]' : 'text-white'} />
-      <span className="text-[var(--accent)] animate-blink-dot" aria-hidden="true">_</span>
+      <ScrambleText text={labelText.toUpperCase()} className={light ? 'text-[var(--ink-dark)]' : 'text-white'} />
+      <span className={`animate-blink-dot ${light ? 'text-[var(--accent-strong)]' : 'text-[var(--accent-bright)]'}`} aria-hidden="true">_</span>
     </div>
   )
 }
@@ -120,10 +120,10 @@ export function FullWidthCta({ href, onClick, children, variant = 'dark', prefix
   const inner = (
     <>
       <span className="flex items-center gap-3">
-        {prefix && <span className="text-[var(--accent)] group-hover:text-[var(--ink-dark)]">{prefix}</span>}
+        {prefix && <span className="text-[var(--accent-bright)] group-hover:text-white">{prefix}</span>}
         <span>{children}</span>
       </span>
-      <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--accent)] text-[var(--ink-dark)] transition-transform duration-300 group-hover:scale-105">
+      <span className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--accent)] text-white transition-transform duration-300 group-hover:scale-105 group-hover:bg-white group-hover:text-[#09090b]">
         <PixelArrow className="w-4 h-4" />
       </span>
     </>
@@ -161,8 +161,8 @@ export function ScrollRevealStatement({ text, highlights = [], light = false, cl
   })
 
   const words = text.split(' ')
-  const baseColor = light ? '#a5a79e' : '#464a56'
-  const activeColor = light ? '#07070a' : '#f4f4f6'
+  const baseColor = light ? '#a1a1aa' : '#52525b'
+  const activeColor = light ? '#09090b' : '#fafafa'
 
   return (
     <div ref={containerRef} className={className}>
@@ -180,7 +180,7 @@ export function ScrollRevealStatement({ text, highlights = [], light = false, cl
               range={[start, end]}
               highlight={isHighlight}
               baseColor={baseColor}
-              activeColor={isHighlight && !light ? '#7cf4ca' : activeColor}
+              activeColor={isHighlight ? (light ? '#4338ca' : '#9aa0ff') : activeColor}
             />
           )
         })}

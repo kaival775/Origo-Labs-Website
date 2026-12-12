@@ -30,8 +30,8 @@ export function DemoModal({ open, onClose }) {
       className="indra-dialog"
     >
       <div className="flex items-center justify-between px-5 py-3.5 bg-[var(--surface-dark)] border-b border-white/15">
-        <span className="font-mono-tech text-xs text-[var(--accent)]">
-          REAL RECORDED FOOTAGE · VOICE UI CLIP & FULL DEMO LINKS
+        <span className="font-mono-tech text-xs text-[var(--accent-bright)]">
+          REAL RECORDED FOOTAGE · VOICE UI CLIP &amp; FULL DEMO LINKS
         </span>
         <button
           type="button"
@@ -68,7 +68,7 @@ export function DemoModal({ open, onClose }) {
               href={LINKS.film}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 bg-[var(--accent)] text-[#050505] font-mono-tech text-xs font-bold"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--accent)] text-white font-mono-tech text-xs font-bold hover:bg-[var(--accent-strong)]"
             >
               <span>WATCH 3-MIN DEMO MP4</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -163,7 +163,7 @@ export function ManifestModal({ open, onClose }) {
       className="indra-dialog"
     >
       <div className="flex items-center justify-between px-5 py-3.5 bg-[var(--surface-dark)] border-b border-white/15">
-        <span className="font-mono-tech text-xs text-[var(--accent)]">
+        <span className="font-mono-tech text-xs text-[var(--accent-bright)]">
           PROVENANCE / RELEASE-VALIDATION.JSON · {BRAND.tag}
         </span>
         <button
@@ -179,7 +179,7 @@ export function ManifestModal({ open, onClose }) {
         <div className="grid sm:grid-cols-2 gap-3">
           {VERIFIED_CHECKS.map((chk) => (
             <div key={chk.scope} className="p-3.5 bg-[var(--surface-dark)] border border-white/10">
-              <div className="font-mono-tech text-[11px] text-[var(--accent)]">{chk.scope}</div>
+              <div className="font-mono-tech text-[11px] text-[var(--signal)]">{chk.scope}</div>
               <div className="font-display font-bold text-sm text-white mt-1">{chk.result}</div>
               <div className="text-xs text-[var(--muted-dark)] mt-1">{chk.note}</div>
             </div>
@@ -190,7 +190,7 @@ export function ManifestModal({ open, onClose }) {
           <div className="text-[var(--muted-dark)]"># Published release checksums ({BRAND.tag})</div>
           {CHECKSUM_RECORDS.map((r) => (
             <div key={r.file} className="text-white/90 whitespace-nowrap">
-              <span className="text-[var(--accent)]">{r.sha256}</span>  {r.file}
+              <span className="text-[var(--accent-bright)]">{r.sha256}</span>  {r.file}
             </div>
           ))}
         </div>
@@ -203,7 +203,7 @@ export function ManifestModal({ open, onClose }) {
             href={LINKS.validation}
             target="_blank"
             rel="noreferrer"
-            className="px-4 py-2 bg-[var(--accent)] text-[#050505] font-mono-tech text-xs font-bold inline-flex items-center gap-1"
+            className="px-4 py-2 rounded-full bg-[var(--accent)] text-white font-mono-tech text-xs font-bold inline-flex items-center gap-1"
           >
             <span>VIEW VALIDATION.MD ON GITHUB</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -234,7 +234,7 @@ export function NoteModal({ note, onClose }) {
       {note && (
         <>
           <div className="flex items-center justify-between px-5 py-3.5 bg-[var(--surface-dark)] border-b border-white/15">
-            <span className="font-mono-tech text-xs text-[var(--accent)]">
+            <span className="font-mono-tech text-xs text-[var(--accent-bright)]">
               {note.date} · {note.category}
             </span>
             <button
@@ -267,7 +267,7 @@ export function NoteModal({ note, onClose }) {
                 href={note.sourceLink}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2.5 bg-[var(--accent)] text-[#050505] font-mono-tech text-xs font-bold inline-flex items-center gap-1.5"
+                className="px-4 py-2.5 rounded-full bg-[var(--accent)] text-white font-mono-tech text-xs font-bold inline-flex items-center gap-1.5"
               >
                 <span>OPEN FULL SOURCE DOCUMENT</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

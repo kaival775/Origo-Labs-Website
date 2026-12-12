@@ -129,7 +129,7 @@ export function HeroSection({ onOpenDemo }) {
           aria-hidden="true"
           style={{
             background:
-              'radial-gradient(ellipse 65% 42% at 50% 18%, rgba(79, 142, 255, 0.14), transparent 68%), radial-gradient(ellipse 50% 40% at 50% 62%, rgba(124, 244, 202, 0.09), transparent 70%), radial-gradient(ellipse 40% 35% at 72% 56%, rgba(240, 168, 104, 0.09), transparent 65%)',
+              'radial-gradient(ellipse 60% 40% at 50% 18%, rgba(108, 114, 255, 0.16), transparent 68%), radial-gradient(ellipse 46% 36% at 72% 58%, rgba(245, 158, 11, 0.08), transparent 65%), radial-gradient(ellipse 46% 36% at 28% 60%, rgba(52, 211, 153, 0.06), transparent 65%)',
           }}
         />
 
@@ -137,11 +137,11 @@ export function HeroSection({ onOpenDemo }) {
           {/* Centered Monumental Typography Header */}
           <div className="text-center max-w-4xl mx-auto space-y-6 mb-12 sm:mb-14">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-dark)] border border-white/12 font-mono-tech text-[11px] font-bold text-[var(--muted-dark)]">
-              <span className="text-[var(--accent)]">[01]</span>
+              <span className="text-[var(--accent-bright)]">[01]</span>
               <span className="text-white">{BRAND.fullName}</span>
               <span className="text-white/25">·</span>
-              <span className="text-[var(--accent)]">{BRAND.tag}</span>
-              <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-blink-dot" />
+              <span className="text-[var(--accent-bright)]">{BRAND.tag}</span>
+              <span className="w-2 h-2 rounded-full bg-[var(--signal)] animate-blink-dot" />
             </div>
 
             <motion.div
@@ -152,7 +152,7 @@ export function HeroSection({ onOpenDemo }) {
             >
               <h1>
                 THE LOCAL HARNESS FOR{' '}
-                <span className="text-[var(--accent)]">VERIFIABLE</span>{' '}
+                <span className="text-[var(--accent-bright)]">VERIFIABLE</span>{' '}
                 AI WORK.
               </h1>
             </motion.div>
@@ -174,7 +174,7 @@ export function HeroSection({ onOpenDemo }) {
             >
               <a
                 href="#download"
-                className="inline-flex items-center gap-2.5 px-6 h-12 rounded-full bg-white text-[#060608] font-mono-tech text-xs font-bold hover:bg-[var(--accent)] transition-colors"
+                className="inline-flex items-center gap-2.5 px-6 h-12 rounded-full bg-white text-[#09090b] font-mono-tech text-xs font-bold hover:bg-[var(--accent)] hover:text-white transition-colors"
               >
                 <span>DOWNLOAD {BRAND.tag}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -183,9 +183,9 @@ export function HeroSection({ onOpenDemo }) {
               <button
                 type="button"
                 onClick={onOpenDemo}
-                className="inline-flex items-center gap-2.5 px-5 h-12 rounded-full bg-[var(--surface-dark)] text-white border border-white/15 font-mono-tech text-xs font-bold hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-5 h-12 rounded-full bg-[var(--surface-dark)] text-white border border-white/15 font-mono-tech text-xs font-bold hover:border-[var(--accent-bright)] hover:text-[var(--accent-bright)] transition-colors cursor-pointer"
               >
-                <Play className="w-3.5 h-3.5 fill-current text-[var(--accent)]" />
+                <Play className="w-3.5 h-3.5 fill-current text-[var(--accent-bright)]" />
                 <span>WATCH 3-MIN REAL DEMO</span>
               </button>
 
@@ -211,21 +211,21 @@ export function HeroSection({ onOpenDemo }) {
               aria-hidden="true"
               style={{
                 background:
-                  'radial-gradient(circle at 25% 30%, rgba(79,142,255,0.22), transparent 55%), radial-gradient(circle at 75% 70%, rgba(124,244,202,0.18), transparent 55%)',
+                  'radial-gradient(circle at 25% 30%, rgba(108,114,255,0.22), transparent 55%), radial-gradient(circle at 75% 70%, rgba(245,158,11,0.12), transparent 55%)',
               }}
             />
 
-            <div className="relative rounded-2xl border border-white/15 bg-[#0a0a0f]/95 backdrop-blur-xl overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.75)]">
+            <div className="relative rounded-2xl border border-white/15 bg-[#0c0c11]/95 backdrop-blur-xl overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.75)]">
               {/* Native Desktop Window Chrome */}
-              <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-[#111118] border-b border-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3 bg-[#13131a] border-b border-white/10">
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
                     <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
                     <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent)]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--signal)]" />
                   </div>
                   <div className="flex items-center gap-2 font-mono-tech text-[11px] text-white">
-                    <IndraLogoMark className="w-4 h-4 text-[var(--accent)]" />
+                    <IndraLogoMark className="w-4 h-4 text-[var(--accent-bright)]" />
                     <span>INDRA WORKBENCH</span>
                   </div>
                 </div>
@@ -244,7 +244,7 @@ export function HeroSection({ onOpenDemo }) {
                       }}
                       className={`px-2.5 py-1 rounded-md font-mono-tech text-[10px] border transition-colors cursor-pointer ${
                         scenarioIdx === idx
-                          ? 'bg-[var(--accent)] text-[#050505] border-[var(--accent)] font-bold'
+                          ? 'bg-[var(--accent)] text-white border-[var(--accent)] font-bold'
                           : 'bg-white/5 text-[var(--muted-dark)] border-white/10 hover:text-white'
                       }`}
                     >
@@ -260,10 +260,10 @@ export function HeroSection({ onOpenDemo }) {
                 <div className="md:col-span-4 min-w-0 border-b md:border-b-0 md:border-r border-white/10 bg-[#0d0d13] p-4 sm:p-5 space-y-5">
                   <div>
                     <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] mb-2 flex items-center gap-1.5">
-                      <FolderLock className="w-3.5 h-3.5 text-[var(--accent)]" />
+                      <FolderLock className="w-3.5 h-3.5 text-[var(--accent-bright)]" />
                       <span>GRANTED PROJECT SCOPE</span>
                     </div>
-                    <div className="p-2.5 rounded-lg bg-[#07070b] border border-white/10 font-mono-tech text-[11px] text-white truncate">
+                    <div className="p-2.5 rounded-lg bg-[#09090d] border border-white/10 font-mono-tech text-[11px] text-white truncate">
                       {scenario.folder}
                     </div>
                   </div>
@@ -284,10 +284,10 @@ export function HeroSection({ onOpenDemo }) {
                           className="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-white/[0.03] border border-white/[0.06] font-mono-tech text-[10px]"
                         >
                           <span className="flex items-center gap-1.5 text-white/85 truncate">
-                            <Icon className="w-3 h-3 text-[#4f8eff] shrink-0" />
+                            <Icon className="w-3 h-3 text-[var(--accent-bright)] shrink-0" />
                             <span className="truncate">{row.label}</span>
                           </span>
-                          <span className="text-[var(--accent)] shrink-0">{row.val}</span>
+                          <span className="text-[var(--signal)] shrink-0">{row.val}</span>
                         </div>
                       )
                     })}
@@ -306,15 +306,15 @@ export function HeroSection({ onOpenDemo }) {
                 {/* Right Live Execution & Verification Stream */}
                 <div className="md:col-span-8 min-w-0 p-4 sm:p-6 space-y-4">
                   {/* Prompt Bar */}
-                  <div className="p-3.5 rounded-xl bg-[#12121a] border border-white/10 flex flex-wrap items-start justify-between gap-3">
+                  <div className="p-3.5 rounded-xl bg-[#13131b] border border-white/10 flex flex-wrap items-start justify-between gap-3">
                     <div className="space-y-1 min-w-0 flex-1">
                       <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] flex items-center gap-1.5">
-                        <FileCode2 className="w-3 h-3 text-[var(--accent)]" />
+                        <FileCode2 className="w-3 h-3 text-[var(--accent-bright)]" />
                         <span>SCOPED GOAL CONTRACT</span>
                       </div>
                       <p className="text-sm text-white font-medium m-0">{scenario.prompt}</p>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full bg-[var(--accent)]/15 border border-[var(--accent)]/30 font-mono-tech text-[10px] font-bold text-[var(--accent)] shrink-0">
+                    <span className="px-2.5 py-1 rounded-full bg-[var(--signal)]/15 border border-[var(--signal)]/30 font-mono-tech text-[10px] font-bold text-[var(--signal)] shrink-0">
                       {scenario.badge}
                     </span>
                   </div>
@@ -325,15 +325,15 @@ export function HeroSection({ onOpenDemo }) {
                       const isGate = step.kind === 'approval' && scenario.id === 'repair'
                       const badgeColor =
                         step.tone === 'mint'
-                          ? 'bg-[var(--accent)]/20 text-[var(--accent)]'
+                          ? 'bg-[var(--signal)]/20 text-[var(--signal)]'
                           : step.tone === 'amber'
                           ? 'bg-[var(--ember)]/20 text-[var(--ember)]'
-                          : 'bg-[#4f8eff]/20 text-[#8ab4ff]'
+                          : 'bg-[var(--accent)]/20 text-[var(--accent-bright)]'
 
                       return (
                         <div
                           key={step.title}
-                          className="p-3.5 rounded-xl bg-[#07070b] border border-white/10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3"
+                          className="p-3.5 rounded-xl bg-[#09090d] border border-white/10 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3"
                         >
                           <div className="flex items-start gap-3 min-w-0">
                             <span className="w-6 h-6 rounded-md bg-white/5 border border-white/10 flex items-center justify-center font-mono-tech text-[10px] text-[var(--muted-dark)] shrink-0 mt-0.5">
@@ -345,7 +345,7 @@ export function HeroSection({ onOpenDemo }) {
                                   <AlertTriangle className="w-3.5 h-3.5 text-[var(--ember)] shrink-0" />
                                 )}
                                 {step.kind === 'verify' && (
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--signal)] shrink-0" />
                                 )}
                                 <span className="truncate">{step.title}</span>
                               </div>
@@ -362,8 +362,8 @@ export function HeroSection({ onOpenDemo }) {
                                 onClick={() => setApprovedDemo((v) => !v)}
                                 className={`px-2.5 py-1 rounded font-mono-tech text-[10px] font-bold transition-colors cursor-pointer ${
                                   approvedDemo
-                                    ? 'bg-[var(--accent)] text-[#050505]'
-                                    : 'bg-white text-[#050505] hover:bg-[var(--accent)]'
+                                    ? 'bg-[var(--signal)] text-[#09090b]'
+                                    : 'bg-white text-[#09090b] hover:bg-[var(--accent)] hover:text-white'
                                 }`}
                               >
                                 {approvedDemo ? 'APPROVED ✓' : 'APPROVE STEP'}
@@ -381,7 +381,7 @@ export function HeroSection({ onOpenDemo }) {
                   {/* Bottom Console Telemetry */}
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[10px] text-[var(--muted-dark)]">
                     <span className="inline-flex items-center gap-1.5">
-                      <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" />
+                      <Terminal className="w-3.5 h-3.5 text-[var(--accent-bright)]" />
                       <span>PROVENANCE LEDGER: HASH-CHAINED · MIT LICENSE</span>
                     </span>
                     <span className="text-white/75">310 BUNDLED TESTS PASS · 0 SCAN FINDINGS</span>
@@ -393,23 +393,23 @@ export function HeroSection({ onOpenDemo }) {
         </div>
       </section>
 
-      {/* Subtle Charcoal Runtime Strip continuing Chapter 1 smoothly */}
-      <div className="arch-grid bg-[#09090e] text-[var(--ink-light)] border-b border-white/[0.06]">
+      {/* Alternating Clean Porcelain Runtime Strip */}
+      <div className="arch-grid bg-[var(--bg-cream)] text-[var(--ink-dark)] border-b border-zinc-200">
         <div className="px-[var(--pad)] relative z-10">
-          <div className="max-w-[1380px] mx-auto grid grid-cols-2 lg:grid-cols-4 border-l border-white/[0.06]">
+          <div className="max-w-[1380px] mx-auto grid grid-cols-2 lg:grid-cols-4 border-l border-zinc-200">
             {ECOSYSTEM_PARTNERS.slice(0, 4).map((partner) => (
               <div
                 key={partner.id}
-                className="border-r border-t lg:border-t-0 border-white/[0.06] p-5 sm:p-6 flex items-center gap-4 min-h-[82px] hover:bg-white/[0.02] transition-colors"
+                className="border-r border-t lg:border-t-0 border-zinc-200 p-5 sm:p-6 flex items-center gap-4 min-h-[84px] hover:bg-white transition-colors"
               >
-                <div className="w-10 h-10 shrink-0 rounded-xl border border-white/12 bg-[var(--surface-dark)] flex items-center justify-center text-[var(--accent)]">
+                <div className="w-10 h-10 shrink-0 rounded-xl border border-zinc-200 bg-white flex items-center justify-center text-[var(--accent-strong)] shadow-xs">
                   <EcosystemIcon id={partner.id} className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="font-display font-extrabold text-sm sm:text-base uppercase tracking-tight text-white truncate">
+                  <div className="font-display font-extrabold text-sm sm:text-base uppercase tracking-tight text-[#09090b] truncate">
                     {partner.name}
                   </div>
-                  <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] truncate">
+                  <div className="font-mono-tech text-[10px] text-[var(--muted-light)] truncate">
                     {partner.role}
                   </div>
                 </div>

@@ -9,7 +9,7 @@ const INPUT_NODES = [
     sub: 'Scoped path grant',
     rule: 'Native Electron folder bridge · never full drive or credentials',
     Icon: FolderLock,
-    color: 'text-[#7cf4ca]',
+    color: 'text-[#34d399]',
     y: 44,
   },
   {
@@ -18,7 +18,7 @@ const INPUT_NODES = [
     sub: '23 MB MiniLM ONNX',
     rule: '384-dim offline embeddings + pre-index quarantine scanner',
     Icon: Database,
-    color: 'text-[#4f8eff]',
+    color: 'text-[#818cf8]',
     y: 122,
   },
   {
@@ -36,7 +36,7 @@ const INPUT_NODES = [
     sub: 'SQLite hash chain',
     rule: 'DELETE-mode SQLite safety + signed desktop event records',
     Icon: ShieldCheck,
-    color: 'text-[#f0a868]',
+    color: 'text-[#f59e0b]',
     y: 278,
   },
   {
@@ -102,7 +102,7 @@ export function ExecutorFlowSection() {
   return (
     <section
       id="architecture"
-      className="arch-grid arch-section bg-[#09090e] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.06]"
+      className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
     >
       <div className="max-w-[1380px] mx-auto">
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
@@ -112,7 +112,7 @@ export function ExecutorFlowSection() {
             </div>
             <h2 className="kyma-h2 text-white m-0">
               ONE HARNESS BETWEEN{' '}
-              <span className="text-[var(--accent)]">YOUR FILES</span> AND{' '}
+              <span className="text-[var(--accent-bright)]">YOUR FILES</span> AND{' '}
               <span className="text-white/60">ANY MODEL.</span>
             </h2>
           </div>
@@ -140,13 +140,13 @@ export function ExecutorFlowSection() {
                     <path
                       d={pathD}
                       fill="none"
-                      stroke={isSelected ? '#7cf4ca' : 'rgba(255,255,255,0.12)'}
+                      stroke={isSelected ? '#9aa0ff' : 'rgba(255,255,255,0.12)'}
                       strokeWidth={isSelected ? 2 : 1.1}
                     />
                     <path
                       d={pathD}
                       fill="none"
-                      stroke={isSelected ? '#7cf4ca' : '#4f8eff'}
+                      stroke={isSelected ? '#9aa0ff' : '#6c72ff'}
                       strokeOpacity={isSelected ? 1 : 0.45}
                       strokeWidth={isSelected ? 2.4 : 1.4}
                       className="beam-pulse-slow"
@@ -164,14 +164,14 @@ export function ExecutorFlowSection() {
                     <path
                       d={pathD}
                       fill="none"
-                      stroke={isSelected ? '#7cf4ca' : 'rgba(255,255,255,0.12)'}
+                      stroke={isSelected ? '#34d399' : 'rgba(255,255,255,0.12)'}
                       strokeWidth={isSelected ? 2 : 1.1}
                     />
                     <path
                       d={pathD}
                       fill="none"
-                      stroke={isSelected ? '#7cf4ca' : '#f0a868'}
-                      strokeOpacity={isSelected ? 1 : 0.45}
+                      stroke={isSelected ? '#34d399' : '#f59e0b'}
+                      strokeOpacity={isSelected ? 1 : 0.4}
                       strokeWidth={isSelected ? 2.4 : 1.4}
                       className="beam-pulse-slow"
                       style={{ animationDelay: `${idx * 0.55 + 0.35}s` }}
@@ -220,14 +220,14 @@ export function ExecutorFlowSection() {
 
             {/* Center Node: INDRA HARNESS Core Squircle */}
             <div className="col-span-6 flex justify-center relative z-10">
-              <div className="w-44 h-44 rounded-3xl bg-[#121218] border border-white/20 shadow-[0_0_60px_rgba(79,142,255,0.18)] flex flex-col items-center justify-center p-5 text-center relative">
-                <div className="w-14 h-14 rounded-2xl bg-white text-[#060608] flex items-center justify-center mb-3 shadow-lg">
+              <div className="w-44 h-44 rounded-3xl bg-[#121218] border border-white/20 shadow-[0_0_60px_rgba(108,114,255,0.22)] flex flex-col items-center justify-center p-5 text-center relative">
+                <div className="w-14 h-14 rounded-2xl bg-white text-[#09090b] flex items-center justify-center mb-3 shadow-lg">
                   <IndraLogoMark className="w-8 h-8" />
                 </div>
                 <div className="font-display font-extrabold text-base tracking-tight text-white">
                   Indra Harness
                 </div>
-                <div className="font-mono-tech text-[9px] text-[var(--accent)] mt-1 flex items-center gap-1">
+                <div className="font-mono-tech text-[9px] text-[var(--signal)] mt-1 flex items-center gap-1">
                   <Lock className="w-2.5 h-2.5" />
                   <span>APPROVAL-FIRST</span>
                 </div>
@@ -252,14 +252,14 @@ export function ExecutorFlowSection() {
                     <div
                       className={`w-12 h-12 rounded-xl flex items-center justify-center border shrink-0 transition-all ${
                         active
-                          ? 'bg-[#1a1a24] border-[var(--accent)] shadow-[0_0_24px_rgba(124,244,202,0.25)]'
+                          ? 'bg-[#1a1a24] border-[var(--accent-bright)] shadow-[0_0_24px_rgba(108,114,255,0.28)]'
                           : 'bg-[#121218] border-white/10 group-hover:border-white/30'
                       }`}
                     >
                       {node.eco ? (
                         <EcosystemIcon id={node.eco} className="w-5 h-5 text-white" />
                       ) : (
-                        <Icon className="w-5 h-5 text-[var(--accent)]" />
+                        <Icon className="w-5 h-5 text-[var(--signal)]" />
                       )}
                     </div>
                     <div>
@@ -310,13 +310,13 @@ export function ExecutorFlowSection() {
           {/* Interactive Selected Node Boundary Readout */}
           <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Cpu className="w-4 h-4 text-[var(--accent)] shrink-0" />
+              <Cpu className="w-4 h-4 text-[var(--accent-bright)] shrink-0" />
               <span className="font-mono-tech text-xs text-white font-bold">
                 {selectedNode.label}:
               </span>
               <span className="text-sm text-[var(--muted-dark)]">{selectedNode.rule}</span>
             </div>
-            <span className="font-mono-tech text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[var(--accent)]">
+            <span className="font-mono-tech text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[var(--signal)]">
               NO HOST-SHELL FALLBACK
             </span>
           </div>

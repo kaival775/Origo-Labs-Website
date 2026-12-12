@@ -50,27 +50,37 @@ const ROUTING_PROFILES = [
   },
 ]
 
-export function WorkbenchSection({ onOpenImage }) {
+export function WorkbenchAndWorkflow({ onOpenImage }) {
   const [approvalStatus, setApprovalStatus] = useState('pending') // 'pending' | 'approved' | 'rejected'
   const [retrievalIdx, setRetrievalIdx] = useState(0)
   const [routingIdx, setRoutingIdx] = useState(0)
 
+  const timelineRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 0.75', 'end 0.65'],
+  })
+  const progressHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
+
   const activeDoc = RETRIEVAL_CHIPS[retrievalIdx]
   const activeRoute = ROUTING_PROFILES[routingIdx]
+  const pillarIcons = [Shield, Eye, FileCheck2]
 
   return (
+    <>
+      {/* [03] INTERACTIVE WORKBENCH BENTO (Live product UI instead of raw video screenshots) */}
       <section
         id="workbench"
-        className="arch-grid arch-section bg-[var(--bg-deep)] text-[var(--ink-light)] py-20 sm:py-28"
+        className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
               <div className="mb-4">
-                <SectionLabel index="03">INSIDE THE WORKBENCH</SectionLabel>
+                <SectionLabel index="04">INSIDE THE WORKBENCH</SectionLabel>
               </div>
               <h2 className="kyma-h2 text-white m-0">
-                BUILT FOR <span className="text-[var(--accent)]">LIVE INSPECTION.</span>
+                BUILT FOR <span className="text-[var(--accent-bright)]">LIVE INSPECTION.</span>
               </h2>
             </div>
             <p className="lg:col-span-5 text-sm sm:text-base text-[var(--muted-dark)] m-0">
@@ -83,7 +93,7 @@ export function WorkbenchSection({ onOpenImage }) {
             <div className="lg:col-span-6 studio-card p-6 flex flex-col justify-between gap-6">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="font-mono-tech text-[11px] text-[var(--accent)]">
+                  <span className="font-mono-tech text-[11px] text-[var(--accent-bright)]">
                     01 / ONE-OP HUMAN REVIEW
                   </span>
                   <button
@@ -109,7 +119,7 @@ export function WorkbenchSection({ onOpenImage }) {
                   <span
                     className={`px-2 py-0.5 rounded ${
                       approvalStatus === 'approved'
-                        ? 'bg-[var(--accent)]/20 text-[var(--accent)]'
+                        ? 'bg-[var(--signal)]/20 text-[var(--signal)]'
                         : approvalStatus === 'rejected'
                         ? 'bg-red-500/20 text-red-300'
                         : 'bg-[var(--ember)]/20 text-[var(--ember)]'
@@ -125,7 +135,7 @@ export function WorkbenchSection({ onOpenImage }) {
                   <button
                     type="button"
                     onClick={() => setApprovalStatus('approved')}
-                    className="px-3.5 py-1.5 rounded-lg bg-[var(--accent)] text-[#050505] font-mono-tech text-[11px] font-bold hover:opacity-90 cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-lg bg-[var(--signal)] text-[#09090b] font-mono-tech text-[11px] font-bold hover:opacity-90 cursor-pointer"
                   >
                     APPROVE ONCE
                   </button>
@@ -153,7 +163,7 @@ export function WorkbenchSection({ onOpenImage }) {
             <div className="lg:col-span-6 studio-card p-6 flex flex-col justify-between gap-6">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="font-mono-tech text-[11px] text-[#4f8eff]">
+                  <span className="font-mono-tech text-[11px] text-[var(--accent-bright)]">
                     02 / OFFLINE 384D MINILM
                   </span>
                   <button
@@ -197,7 +207,7 @@ export function WorkbenchSection({ onOpenImage }) {
                     <span className="text-white">{activeDoc.source}</span>
                     <span
                       className={`inline-flex items-center gap-1 ${
-                        activeDoc.status === 'CURRENT' ? 'text-[var(--accent)]' : 'text-[var(--ember)]'
+                        activeDoc.status === 'CURRENT' ? 'text-[var(--signal)]' : 'text-[var(--ember)]'
                       }`}
                     >
                       {activeDoc.status === 'CURRENT' ? (
@@ -246,7 +256,7 @@ export function WorkbenchSection({ onOpenImage }) {
                       onClick={() => setRoutingIdx(idx)}
                       className={`py-2 px-2 rounded-lg font-mono-tech text-[10px] border transition-colors cursor-pointer ${
                         routingIdx === idx
-                          ? 'bg-[var(--accent)] text-[#050505] border-[var(--accent)] font-bold'
+                          ? 'bg-[var(--accent)] text-white border-[var(--accent)] font-bold'
                           : 'bg-white/5 text-[var(--muted-dark)] border-white/10 hover:text-white'
                       }`}
                     >
@@ -256,7 +266,7 @@ export function WorkbenchSection({ onOpenImage }) {
                 </div>
                 <div className="p-3 rounded-lg bg-[#111118] border border-white/10 font-mono-tech text-[11px] space-y-1">
                   <div className="flex items-center gap-1.5 text-white">
-                    <Lock className="w-3 h-3 text-[var(--accent)] shrink-0" />
+                    <Lock className="w-3 h-3 text-[var(--accent-bright)] shrink-0" />
                     <span className="truncate">{activeRoute.endpoint}</span>
                   </div>
                   <div className="text-[10px] text-[var(--muted-dark)]">{activeRoute.detail}</div>
@@ -268,7 +278,7 @@ export function WorkbenchSection({ onOpenImage }) {
             <div className="lg:col-span-7 studio-card p-6 flex flex-col justify-between gap-6">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="font-mono-tech text-[11px] text-[var(--accent)]">
+                  <span className="font-mono-tech text-[11px] text-[var(--signal)]">
                     04 / ARTIFACT &amp; VERIFIER PROOF
                   </span>
                   <div className="flex items-center gap-3">
@@ -283,7 +293,7 @@ export function WorkbenchSection({ onOpenImage }) {
                     <button
                       type="button"
                       onClick={() => onOpenImage('real-tests.webp', 'Recorded Checkout Test Output')}
-                      className="font-mono-tech text-[10px] text-[var(--accent)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                      className="font-mono-tech text-[10px] text-[var(--signal)] hover:underline inline-flex items-center gap-1 cursor-pointer"
                     >
                       <span>RECORDED FRAME</span>
                       <ArrowUpRight className="w-3 h-3" />
@@ -300,13 +310,13 @@ export function WorkbenchSection({ onOpenImage }) {
 
               <div className="rounded-xl bg-[#07070a] border border-white/10 p-4 font-mono-tech text-[11px] space-y-1.5 overflow-x-auto">
                 <div className="flex items-center gap-2 text-[var(--muted-dark)] pb-1.5 border-b border-white/10">
-                  <Terminal className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  <Terminal className="w-3.5 h-3.5 text-[var(--signal)]" />
                   <span>python verify_demo.py — examples/recorded-run</span>
                 </div>
-                <div className="text-white/80">test_exact_500_free_shipping ... <span className="text-[var(--accent)]">ok</span></div>
-                <div className="text-white/80">test_fractional_cent_half_up ... <span className="text-[var(--accent)]">ok</span></div>
-                <div className="text-white/80">test_shipping_boundary_just_below ... <span className="text-[var(--accent)]">ok</span></div>
-                <div className="pt-1.5 border-t border-white/10 flex justify-between text-[var(--accent)] font-bold">
+                <div className="text-white/80">test_exact_500_free_shipping ... <span className="text-[var(--signal)]">ok</span></div>
+                <div className="text-white/80">test_fractional_cent_half_up ... <span className="text-[var(--signal)]">ok</span></div>
+                <div className="text-white/80">test_shipping_boundary_just_below ... <span className="text-[var(--signal)]">ok</span></div>
+                <div className="pt-1.5 border-t border-white/10 flex justify-between text-[var(--signal)] font-bold">
                   <span>Ran 12 tests in 0.001s</span>
                   <span>EXIT 0 · OK</span>
                 </div>
@@ -315,22 +325,11 @@ export function WorkbenchSection({ onOpenImage }) {
           </div>
         </div>
       </section>
-  )
-}
 
-export function WorkflowSection() {
-  const timelineRef = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 0.75', 'end 0.65'],
-  })
-  const progressHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
-  const pillarIcons = [Shield, Eye, FileCheck2]
-
-  return (
+      {/* [05] HOW IT WORKS — Warm Cream Vertical Tick-Ruler Timeline with Unified Rounded Cards */}
       <section
         id="workflow"
-        className="arch-grid arch-section bg-[var(--bg-stone)] text-[var(--ink-dark)] py-20 sm:py-28"
+        className="arch-grid arch-section bg-[var(--bg-cream)] text-[var(--ink-dark)] py-20 sm:py-28 border-b border-black/15"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="mb-6">
@@ -341,9 +340,9 @@ export function WorkflowSection() {
 
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-16">
             <div className="lg:col-span-8">
-              <h2 className="kyma-h2 text-black m-0">
+              <h2 className="kyma-h2 text-[#09090b] m-0">
                 FROM FOLDER GRANT TO{' '}
-                <span className="bg-[#07070a] text-[var(--accent)] px-2 rounded-lg">SIGNED HANDOFF.</span>
+                <span className="text-[var(--accent-strong)]">SIGNED HANDOFF.</span>
               </h2>
             </div>
             <p className="lg:col-span-4 text-sm sm:text-base text-[var(--muted-light)] font-medium m-0">
@@ -364,20 +363,20 @@ export function WorkflowSection() {
               ))}
               <motion.div
                 style={{ height: progressHeight }}
-                className="absolute right-[-1.5px] top-0 w-[3px] bg-[#07070a]"
+                className="absolute right-[-1.5px] top-0 w-[3px] bg-[var(--accent-strong)]"
               />
             </div>
 
             {WORKFLOW_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="py-8 sm:py-10 border-b border-black/15 space-y-2"
+                className="py-8 sm:py-10 border-b border-zinc-200 space-y-2"
               >
-                <div className="flex items-center gap-2.5 font-mono-tech text-xs font-bold text-black">
-                  <span className="w-2 h-2 rounded-full bg-[#07070a]" />
+                <div className="flex items-center gap-2.5 font-mono-tech text-xs font-bold text-[var(--accent-strong)]">
+                  <span className="w-2 h-2 rounded-full bg-[var(--accent-strong)]" />
                   <span>{item.step}</span>
                 </div>
-                <h3 className="kyma-h3 text-black m-0">{item.title}</h3>
+                <h3 className="kyma-h3 text-[#09090b] m-0">{item.title}</h3>
                 <p className="text-base text-[var(--muted-light)] font-medium max-w-2xl m-0">
                   {item.summary}
                 </p>
@@ -385,7 +384,7 @@ export function WorkflowSection() {
             ))}
           </div>
 
-          <div className="mt-16 pt-12 border-t border-black/15 grid md:grid-cols-3 gap-6">
+          <div className="mt-16 pt-12 border-t border-zinc-200 grid md:grid-cols-3 gap-6">
             {SCRUTINY_PILLARS.map((pillar, idx) => {
               const Icon = pillarIcons[idx] || Shield
               return (
@@ -393,7 +392,7 @@ export function WorkflowSection() {
                   key={pillar.title}
                   className="p-6 studio-card-light flex flex-col gap-3"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#07070a] text-[var(--accent)] flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--accent-strong)] text-white flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h4 className="font-display font-extrabold text-lg uppercase tracking-tight text-black m-0">
@@ -408,5 +407,6 @@ export function WorkflowSection() {
           </div>
         </div>
       </section>
+    </>
   )
 }

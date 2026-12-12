@@ -23,27 +23,25 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
 
   return (
     <>
-      <div className="blend-cream-to-dark" aria-hidden="true" />
-
-      {/* [06] FEATURED RECORDED RUN — Chapter 3 Dark Opening */}
+      {/* [05] FEATURED RECORDED RUN — Interactive Proof Card (raw captures open on demand) */}
       <section
         id="recorded-run"
-        className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.06]"
+        className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="mb-6">
             <SectionLabel index="06">RECORDED RUN / ATLAS CHECKOUT</SectionLabel>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-[#0d0d12] p-6 sm:p-10 mb-8">
+          <div className="rounded-2xl border border-white/10 bg-[var(--surface-dark)] p-6 sm:p-10 mb-8">
             <div className="grid lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-7 space-y-5">
-                <div className="font-mono-tech text-xs text-[var(--accent)]">
+                <div className="font-mono-tech text-xs text-[var(--accent-bright)]">
                   NOV 02, 2026 · REPRODUCIBLE CHECKOUT BENCHMARK
                 </div>
                 <h2 className="kyma-h2 text-white m-0">
                   3 FAILING TESTS →{' '}
-                  <span className="text-[var(--accent)]">12 PASSING</span>{' '}
+                  <span className="text-[var(--signal)]">12 PASSING</span>{' '}
                   IN 0.001s.
                 </h2>
                 <p className="text-base text-[var(--muted-dark)] leading-relaxed max-w-xl m-0">
@@ -57,7 +55,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
                     onClick={() =>
                       onOpenImage('real-tests.webp', 'Recorded run output: 12 passing tests in 0.001s')
                     }
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 font-mono-tech text-xs text-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 font-mono-tech text-xs text-white hover:border-[var(--accent-bright)] hover:text-[var(--accent-bright)] transition-colors cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>VIEW RECORDED TEST LOG</span>
@@ -67,7 +65,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
                     onClick={() =>
                       onOpenImage('real-model.webp', 'Recorded Model Settings: baseten · meta-models/muse-spark-open-1026')
                     }
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 font-mono-tech text-xs text-white hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 border border-white/15 font-mono-tech text-xs text-white hover:border-[var(--accent-bright)] hover:text-[var(--accent-bright)] transition-colors cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>VIEW MODEL ATTRIBUTION</span>
@@ -75,7 +73,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-[#07070a] rounded-2xl border border-white/10 p-6 space-y-5">
+              <div className="lg:col-span-5 bg-[#09090d] rounded-2xl border border-white/10 p-6 space-y-5">
                 <div className="space-y-3 font-mono-tech text-xs border-b border-white/10 pb-5">
                   <div className="flex justify-between gap-4">
                     <span className="text-[var(--muted-dark)]">MODEL</span>
@@ -87,13 +85,13 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
                   </div>
                   <div className="flex justify-between gap-4">
                     <span className="text-[var(--muted-dark)]">VERIFIER</span>
-                    <span className="text-[var(--accent)]">verify_demo.py · EXIT 0</span>
+                    <span className="text-[var(--signal)]">verify_demo.py · EXIT 0</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <div className="font-display font-extrabold text-4xl text-[var(--accent)]">
+                    <div className="font-display font-extrabold text-4xl text-[var(--signal)]">
                       <ScrambleText text="12/12" />
                     </div>
                     <div className="font-mono-tech text-[11px] text-[var(--muted-dark)] mt-1">
@@ -122,10 +120,10 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
         </div>
       </section>
 
-      {/* [07] AUTHENTICITY, CHECKSUMS & OPEN LIMITS */}
+      {/* [06] AUTHENTICITY, CHECKSUMS & OPEN LIMITS */}
       <section
         id="verification"
-        className="arch-grid arch-section bg-[#09090e] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.06]"
+        className="arch-grid arch-section bg-[var(--bg-deep)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
@@ -134,14 +132,14 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
                 <SectionLabel index="07">VERIFY EVERYTHING</SectionLabel>
               </div>
               <h2 className="kyma-h2 text-white m-0">
-                PUBLISHED <span className="text-[var(--accent)]">SHA-256 DIGESTS</span> &amp; OPEN LIMITS.
+                PUBLISHED <span className="text-[var(--accent-bright)]">SHA-256 DIGESTS</span> &amp; OPEN LIMITS.
               </h2>
             </div>
             <div className="lg:col-span-4 flex lg:justify-end">
               <button
                 type="button"
                 onClick={onOpenManifest}
-                className="px-4 py-3 rounded-xl bg-[var(--surface-dark)] border border-white/15 border-b-2 border-b-[var(--accent)] font-mono-tech text-xs text-white hover:bg-[var(--accent)] hover:text-[#050505] transition-colors cursor-pointer"
+                className="px-4 py-3 rounded-full bg-[var(--surface-dark)] border border-white/15 font-mono-tech text-xs text-white hover:bg-[var(--accent)] hover:border-[var(--accent)] transition-colors cursor-pointer"
               >
                 OPEN FULL VALIDATION JSON ↗
               </button>
@@ -150,13 +148,13 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
 
           <div className="grid lg:grid-cols-12 gap-6 mb-10">
             <div className="lg:col-span-7 rounded-2xl bg-[var(--surface-dark)] border border-white/10 p-6 space-y-4">
-              <div className="font-mono-tech text-xs text-[var(--accent)] flex items-center gap-2 pb-3 border-b border-white/10">
+              <div className="font-mono-tech text-xs text-[var(--signal)] flex items-center gap-2 pb-3 border-b border-white/10">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>OBSERVED PASSING CHECKS ({BRAND.tag})</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 {VERIFIED_CHECKS.map((chk) => (
-                  <div key={chk.scope} className="p-3.5 rounded-xl bg-[#07070a] border border-white/10">
+                  <div key={chk.scope} className="p-3.5 rounded-xl bg-[#09090d] border border-white/10">
                     <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">{chk.scope}</div>
                     <div className="font-display font-bold text-sm text-white mt-1">{chk.result}</div>
                   </div>
@@ -188,16 +186,16 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
                   <div>
                     <div className="font-mono-tech text-xs font-bold text-white break-all">{rec.file}</div>
                     <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] mt-1">{rec.size}</div>
-                    <div className="font-mono-tech text-[10px] text-[var(--accent)]/85 mt-3 break-all">
+                    <div className="font-mono-tech text-[10px] text-[var(--accent-bright)] mt-3 break-all">
                       {rec.sha256.slice(0, 20)}…{rec.sha256.slice(-8)}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleCopy(rec.sha256, rec.file)}
-                    className="w-full py-2 px-3 rounded-lg bg-[#07070a] border border-white/15 font-mono-tech text-[10px] text-white hover:border-[var(--accent)] hover:text-[var(--accent)] flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-2 px-3 rounded-lg bg-[#09090d] border border-white/15 font-mono-tech text-[10px] text-white hover:border-[var(--accent-bright)] hover:text-[var(--accent-bright)] flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    {isCopied ? <Check className="w-3.5 h-3.5 text-[var(--accent)]" /> : <Copy className="w-3.5 h-3.5" />}
+                    {isCopied ? <Check className="w-3.5 h-3.5 text-[var(--signal)]" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{isCopied ? 'COPIED SHA-256' : 'COPY SHA-256'}</span>
                   </button>
                 </div>
@@ -207,10 +205,10 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
         </div>
       </section>
 
-      {/* [08] INTEGRATIONS CHECKERBOARD */}
+      {/* [07] INTEGRATIONS CHECKERBOARD */}
       <section
         id="integrations"
-        className="arch-grid arch-section bg-[var(--bg-deep)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.06]"
+        className="arch-grid arch-section bg-[var(--bg-dark)] text-[var(--ink-light)] py-20 sm:py-28 border-b border-white/[0.08]"
       >
         <div className="max-w-[1380px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
@@ -219,7 +217,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
                 <SectionLabel index="08">INTEGRATIONS</SectionLabel>
               </div>
               <h2 className="kyma-h2 text-white m-0">
-                ZERO LOCK-IN ACROSS <span className="text-[var(--accent)]">MODELS &amp; RUNTIMES.</span>
+                ZERO LOCK-IN ACROSS <span className="text-[var(--accent-bright)]">MODELS &amp; RUNTIMES.</span>
               </h2>
             </div>
             <p className="lg:col-span-5 text-sm sm:text-base text-[var(--muted-dark)] font-medium m-0">
@@ -236,10 +234,10 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
                 <div
                   key={item.id}
                   className={`border-r border-b border-white/10 aspect-[4/3] sm:aspect-square p-6 flex flex-col items-center justify-center gap-3 text-center transition-colors group ${
-                    isHatched ? 'bg-hatch-dark bg-[#08080b]' : 'bg-[var(--bg-dark)]'
+                    isHatched ? 'bg-hatch-dark bg-[var(--bg-deep)]' : 'bg-[var(--bg-dark)]'
                   } hover:bg-[var(--surface-dark)]`}
                 >
-                  <div className="text-white/80 group-hover:text-[var(--accent)] group-hover:scale-110 transition-all duration-300">
+                  <div className="text-white/80 group-hover:text-[var(--accent-bright)] group-hover:scale-110 transition-all duration-300">
                     <EcosystemIcon id={item.id} className="w-8 h-8 sm:w-9 sm:h-9" />
                   </div>
                   <span className="font-mono-tech text-[11px] text-[var(--muted-dark)] group-hover:text-white">
@@ -253,7 +251,7 @@ export function ProofAndVerification({ onOpenImage, onOpenManifest }) {
               href={`${LINKS.guide}providers.md`}
               target="_blank"
               rel="noreferrer"
-              className="border-r border-b border-white/10 aspect-[4/3] sm:aspect-square p-6 flex flex-col items-center justify-center gap-2 text-center bg-[var(--accent)] text-[#050505] hover:bg-white transition-colors group"
+              className="border-r border-b border-white/10 aspect-[4/3] sm:aspect-square p-6 flex flex-col items-center justify-center gap-2 text-center bg-[var(--accent)] text-white hover:bg-[var(--accent-strong)] transition-colors group"
             >
               <span className="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">+MIT OPEN</span>
               <span className="font-mono-tech text-[11px] font-bold flex items-center gap-1">
