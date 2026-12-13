@@ -78,3 +78,35 @@
   .proof-compare td::before { display:block; font-weight:bold; color:white; margin-bottom:6px; content:'Cloud-only CLI' }
   .proof-compare td:last-child::before { content:'Indra'; color:var(--accent-bright) }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  #recorded-run :is(details,tr)[data-reveal] {
+    --zoom:1;
+    --rise:16px;
+  }
+  .proof-notes summary svg { transition:transform .36s cubic-bezier(.22,1,.36,1) }
+  .proof-notes summary { transition:color .25s }
+  .proof-notes summary:hover, .proof-notes details[open] summary {color:var(--accent-bright)}
+  @supports (interpolate-size:allow-keywords) {
+    .proof-notes details {interpolate-size:allow-keywords}
+    .proof-notes details::details-content {
+      height:0;
+      opacity:0;
+      overflow:clip;
+      transition:height .4s cubic-bezier(.22,1,.36,1),opacity .3s,content-visibility .4s allow-discrete;
+    }
+    .proof-notes details[open]::details-content {height:auto;opacity:1}
+  }
+  .proof-grid [data-reveal="shown"] .proof-meter i {
+    transform-origin:left;
+    animation:proof-fill .85s .1s cubic-bezier(.22,1,.36,1) backwards;
+  }
+  .proof-compare td {transition:background-color .3s}
+  .proof-compare tr:hover td {background-color:#848fff20}
+  @media (min-width:900px) {
+    #recorded-run .proof-editions article[data-reveal] {--shift:26px;--tilt:1deg}
+    .proof-editions article:last-child[data-reveal="shown"] {transition-delay:.1s}
+    #recorded-run .proof-compare tr[data-reveal="shown"] {transition-delay:calc(var(--row) * 55ms)}
+  }
+}
+@keyframes proof-fill {from {transform:scaleX(0)}}

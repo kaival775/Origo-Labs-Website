@@ -1,3 +1,4 @@
+import { ContinuityPanel } from './ContinuityPanel'
 import React, { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import {
@@ -65,7 +66,7 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
               </h2>
             </div>
             <p className="lg:col-span-5 text-sm sm:text-base text-[var(--muted-dark)] m-0">
-              Try Indra’s four core safety and retrieval controls right here — or open the raw desktop captures inside any card.
+              Try the review controls, explore document permissions and open the desktop captures.
             </p>
           </div>
 
@@ -286,6 +287,7 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
               </div>
             </div>
           </div>
+          <ContinuityPanel />
         </div>
       </section>
 

@@ -188,7 +188,7 @@ export function HeroSection({ onOpenDemo }) {
               transition={{ duration: 0.55, delay: 0.08, ease: [0.2, 0.75, 0.16, 1] }}
               className="text-base sm:text-xl text-[var(--muted-dark)] leading-relaxed max-w-2xl mx-auto m-0"
             >
-              Indra runs locally on Windows. Bring your own model, stop repeated tool failures before they waste tokens, approve actions in Telegram and check each run with SHA-256 receipts.
+              Run agents locally on Windows. Switch models mid-task, control which documents they can read and review each run with SHA-256 receipts. Indra stops repeated failures before they waste tokens.
             </motion.p>
 
             <motion.div

@@ -72,10 +72,11 @@ export function Navbar() {
             </span>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7 font-mono-tech text-[11px] text-[var(--muted-dark)]" aria-label="Primary">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-7 font-mono-tech text-[11px] text-[var(--muted-dark)]" aria-label="Primary">
             <PrimaryLink href="#architecture">Architecture</PrimaryLink>
             <PrimaryLink href="#workbench">Workbench</PrimaryLink>
             <PrimaryLink href="#recorded-run">Proof</PrimaryLink>
+            <PrimaryLink href="./blog/">Blog</PrimaryLink>
             <PrimaryLink href="#builder">Founders</PrimaryLink>
             <PrimaryLink href="#pilot-form">Contact us</PrimaryLink>
             <span className="text-white/20">|</span>
@@ -148,7 +149,7 @@ export function Navbar() {
                     {NAV_SECTIONS.map((item, idx) => (
                       <motion.a
                         key={item.id}
-                        href={`#${item.id}`}
+                        href={item.href || `#${item.id}`}
                         onClick={() => setMenuOpen(false)}
                         initial={reducedMotion ? false : { opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}

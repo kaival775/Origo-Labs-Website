@@ -20,7 +20,7 @@ import {
   SectionLabel,
 } from './Primitives'
 
-export function BuilderTiersAndFooter({ onOpenNote }) {
+export function BuilderTiersAndFooter() {
   const [tierMode, setTierMode] = useState('openSource')
   const activeTiers = DEPLOYMENT_TIERS[tierMode]
 
@@ -243,17 +243,15 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
             <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
               <div>
                 <h3 className="kyma-h2 text-[#09090b] m-0">
-                  RELEASE &amp; <span className="text-[var(--accent-strong)]">AUDIT BRIEFS.</span>
+                  ENGINEERING <span className="text-[var(--accent-strong)]">BLOG.</span>
                 </h3>
               </div>
 
               <a
-                href={BRAND.handbookUrl}
-                target="_blank"
-                rel="noreferrer"
+                href="./blog/"
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#09090b] text-white font-mono-tech text-xs font-bold hover:bg-[var(--accent-strong)] transition-colors"
               >
-                <span>HANDBOOK</span>
+                <span>ALL POSTS</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
@@ -284,14 +282,12 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
                   </div>
 
                   <div className="px-6 pb-6">
-                    <button
-                      type="button"
-                      onClick={() => onOpenNote(note)}
+                    <a href={"./blog/" + note.id + "/"}
                       className="w-full py-3 px-4 rounded-xl border border-zinc-300 bg-[var(--bg-cream)] text-[#09090b] font-mono-tech text-xs font-bold flex items-center justify-between hover:bg-[var(--accent-strong)] hover:text-white hover:border-[var(--accent-strong)] transition-colors cursor-pointer"
                     >
-                      <span>READ BRIEF</span>
+                      <span>READ ARTICLE</span>
                       <PixelArrow className="w-4 h-4" />
-                    </button>
+                    </a>
                   </div>
                 </article>
               ))}

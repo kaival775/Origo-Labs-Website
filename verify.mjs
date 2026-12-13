@@ -39,3 +39,27 @@ for (const value of ['1,686,255','217,354','$1.23','1.90M','b721f1028159','keep=
   assert.ok(report.includes(value), 'Missing proof content ' + value)
 }
 console.log('Static content, proof records, structured data, local assets and navigation passed.')
+
+const blog = readFileSync('dist/blog/index.html','utf8')
+const links = new Set([...blog.matchAll(/href="\.\.\/(blog\/[^"]*)"/g)].map(m=>m[1]))
+assert.ok(links.has('blog/'))
+for (const slug of ['session-continuity','document-access']) {
+  assert.ok(links.has('blog/'+slug+'/'))
+  assert.ok(html.includes('href="./blog/'+slug+'/"'))
+}
+assert.match(html,/59(?:<!-- -->)? passed/)
+assert.match(html,/Preview folder permission/)
+assert.ok(links.has('blog/topic/reliability/'))
+assert.ok(html.includes('href="./blog/"'))
+for (const path of links) {
+  const page = readFileSync('dist/'+path+'index.html','utf8')
+  const data = JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])
+  assert.ok(data.headline && data.description)
+  if(data['@type']==='BlogPosting') assert.ok(page.includes('<article>'))
+  if(app.url) {
+    assert.equal(data.url,new URL(path,app.url).href)
+    assert.ok(readFileSync('dist/sitemap.xml','utf8').includes(data.url.replaceAll('&','&amp;')))
+  }
+  for(const [,file] of page.matchAll(/(?:src|href)="(\.\.\/[^"#]+)/g)) assert.ok(existsSync('dist/'+path+file),file)
+}
+console.log(links.size+' blog pages checked.')

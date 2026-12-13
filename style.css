@@ -2,6 +2,7 @@
 @import "./src/components/ActionButtons.css";
 @import "./src/components/MenuToggle.css";
 @import "./src/components/ProofReport.css";
+@import "./src/components/Blog.css";
 @source "./App.jsx";
 @source "./src";
 
@@ -908,3 +909,5 @@ main#main { overflow-x: clip }
   .integration-links { padding:6px 12px }
   .integration-links a { font-size:12px }
 }
+
+@keyframes context-in { from { opacity: 0; transform: translateY(7px) } }

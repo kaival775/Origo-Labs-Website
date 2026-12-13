@@ -10,7 +10,7 @@ import { PhilosophyAndEstimator } from './src/components/PhilosophyAndEstimator'
 import { WorkbenchAndWorkflow } from './src/components/WorkbenchAndWorkflow'
 import { ProofAndVerification } from './src/components/ProofAndVerification'
 import { BuilderTiersAndFooter } from './src/components/BuilderTiersAndFooter'
-import { DemoModal, ImageZoomModal, NoteModal } from './src/components/Modals'
+import { DemoModal, ImageZoomModal } from './src/components/Modals'
 
 // Exported for SSR build.mjs structured data (SoftwareApplication + FAQPage)
 export const repo = BRAND.repo
@@ -21,7 +21,6 @@ export default function App() {
   useEffect(observePanels, [])
   const [demoOpen, setDemoOpen] = useState(false)
   const [zoomImage, setZoomImage] = useState(null)
-  const [activeNote, setActiveNote] = useState(null)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -68,12 +67,13 @@ export default function App() {
 
         <ProofAndVerification />
 
-        <BuilderTiersAndFooter onOpenNote={(note) => setActiveNote(note)} />
+        <BuilderTiersAndFooter />
       </main>
 
       <DemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
       <ImageZoomModal imageState={zoomImage} onClose={() => setZoomImage(null)} />
-      <NoteModal note={activeNote} onClose={() => setActiveNote(null)} />
     </>
   )
 }
+
+export { Blog, pages } from './src/components/Blog'

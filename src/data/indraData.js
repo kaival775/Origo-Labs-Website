@@ -93,6 +93,7 @@ export const NAV_SECTIONS = [
   { id: 'questions', index: '10', label: 'FAQ' },
   { id: 'download', index: '11', label: 'Get Indra' },
   { id: 'pilot-form', index: '12', label: 'Contact us' },
+  { id: 'blog', index: '13', label: 'Blog', href: './blog/' },
 ]
 
 export const HERO_SCREENSHOTS = [
@@ -349,6 +350,14 @@ export const QUESTIONS = [
     'An open-source AI workstation for Windows x64 built by Mihir Khatri, Kaivalya Sonawane, and Divya Pandey. Index local docs, connect local or hosted models, approve actions, and inspect test results.',
   ],
   [
+    'Can I resume an Indra conversation after restarting?',
+    'The latest source restores saved history for the same conversation when the dashboard sends none. Switching models clears incompatible reasoning and repairs incomplete tool exchanges.',
+  ],
+  [
+    'Can I limit what local document search returns?',
+    'Yes. The local workstation API supports folder rules for readable passages, metadata only or no result. Session-specific temporary documents are excluded from other sessions.',
+  ],
+  [
     'Why is the Windows installer unsigned and how do I verify it?',
     'v1.8.0-rc.1 is an open-source release candidate while code signing and second-PC testing proceed. Compare your download against SHA256SUMS.txt before running.',
   ],
@@ -358,7 +367,7 @@ export const QUESTIONS = [
   ],
   [
     'Do my documents or secrets leave my computer?',
-    'Indexing stays on your PC. Only excerpts sent to a hosted model API leave your machine. Credentials stay in your local profile and never ship in Git.',
+    'Indexing stays on your PC. Hosted models receive the prompts, conversation history and excerpts you send. Connected services may also receive data for their tasks.',
   ],
   [
     'How does Indra prevent silent file damage or host-shell bypasses?',

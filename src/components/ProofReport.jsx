@@ -36,7 +36,7 @@ export function ProofReport() {
         <h2 className="kyma-h2 mt-6">Performance <span className="text-[var(--accent-bright)]">snapshot.</span></h2>
         <p className="proof-context">Origo Labs reported these measurements across several runs and test suites. Timing and costs depend on the hardware, provider and workload.</p>
         <div className="proof-grid">
-          <article>
+          <article className="scroll-panel">
             <small>Latency · EVIDENCE.md</small>
             <h3>80–90 ms</h3>
             <p>Local tool dispatch · 0.08–0.09s</p>
@@ -45,7 +45,7 @@ export function ProofReport() {
             <p>The 0.54s OpenRouter probe included 48 ms for DNS and 124 ms to connect. That’s 6× the 90 ms dispatch time. The probes measure different operations.</p>
             <p>FastAPI on Workstation v1.7.2 served a local HTTP 200 response in about 4 ms.</p>
           </article>
-          <article>
+          <article className="scroll-panel">
             <small>Cloud spend · state.db</small>
             <h3>{cost}</h3>
             <p>{tokens} tokens across {s.models} routed models</p>
@@ -56,16 +56,17 @@ export function ProofReport() {
             </dl>
             <p>This is the total logged spend. Your cost depends on model pricing and usage.</p>
           </article>
-          <article>
-            <small>Reliability · pytest</small>
+          <article className="scroll-panel">
+            <small>Source tests · Dec 12, 2026</small>
             <h3>{s.passed} passed</h3>
-            <p>{s.skipped} skipped in the targeted suite</p>
+            <p>{s.skipped} skipped out of {s.passed + s.skipped} targeted tests</p>
+            <a className="inline-flex gap-1 items-center text-sm text-[var(--accent-bright)] mt-3" href={BRAND.repo + "/blob/2089c531788af07728f46d8a34771fe5abed732a/EVIDENCE.md"}>View test output <ArrowUpRight size={14}/></a>
             <h4 className="mt-6 font-semibold">Most used tools · state.db</h4>
             {s.tools.map(([tool, count]) => <Meter key={tool} label={tool} value={count} max={s.tools[0][1]} />)}
           </article>
         </div>
         <div className="proof-notes">
-          <div>
+          <div className="scroll-panel">
             <h3>The self-healing harness</h3>
             <p>See how Indra stops broken tool loops, recovers a partial write and rejects changes that fail its checks.</p>
             <a href={LINKS.video} target="_blank" rel="noreferrer"><Play size={16} /> Watch the 3-minute demo</a>
@@ -73,33 +74,33 @@ export function ProofReport() {
           </div>
           <div>
             {records.map(({ title, source, items }) => (
-              <details key={title}>
+              <details className="scroll-panel" key={title}>
                 <summary><span>{title}<small>{source}</small></span><ChevronDown size={18} /></summary>
                 {items.map(([name, text]) => <p key={name}><strong>{name}</strong> {text}</p>)}
               </details>
             ))}
           </div>
         </div>
-        <h3 className="proof-title">Cloud coding CLIs and Indra</h3>
+        <h3 className="proof-title scroll-panel">Cloud coding CLIs and Indra</h3>
         <p className="proof-context">A typical cloud-only workflow compared with Indra’s local-first approach. Individual CLI features vary.</p>
         <table className="proof-compare">
           <thead><tr><th>Capability</th><th>Cloud-only CLI</th><th>Indra harness</th></tr></thead>
-          <tbody>{comparison.map(([name, cloud, local]) => (
-            <tr key={name}><th scope="row">{name}</th><td>{cloud}</td><td>{local}</td></tr>
+          <tbody>{comparison.map(([name, cloud, local], index) => (
+            <tr style={{ "--row": index }} className="scroll-panel" key={name}><th scope="row">{name}</th><td>{cloud}</td><td>{local}</td></tr>
           ))}</tbody>
         </table>
         <div className="proof-editions">
-          <article>
+          <article className="scroll-panel">
             <small>Available · MIT · {BRAND.tag}</small>
             <h3>Local Workstation</h3>
             <p>Free for Windows x64. Bring your own model, run parallel tasks, schedule jobs and connect Telegram or Slack.</p>
-            <p>Includes circuit breakers, the bench.py upgrade gate and SHA-256 execution receipts. Cloud providers may charge for usage.</p>
+            <p>The latest source adds saved-session recovery and local document access rules. Cloud providers may charge for usage.</p>
             <a href="#download">Get Indra <ArrowUpRight size={16} /></a>
           </article>
-          <article>
+          <article className="scroll-panel">
             <small>Planned · Commercial tier</small>
             <h3>Corporate Harness</h3>
-            <p><strong>Organization controls</strong> A central registry, role-based access, execution without viewing underlying data and cross-client approvals.</p>
+            <p><strong>Organization controls</strong> A central organization registry, managed roles across workstations and cross-client approvals.</p>
             <p><strong>Managed plugins</strong> MCP and Docker bridges for ERP, Tally, SQL and Jira.</p>
             <p><strong>Policy tools</strong> Organization-tuned local Qwen models, policy routing, local PII redaction, prompt-injection quarantine and checks for suspicious emails and deepfakes.</p>
             <a href="#pilot-form" onClick={() => window.dispatchEvent(new Event('indra:design-partner'))}>Become a design partner <ArrowUpRight size={16} /></a>

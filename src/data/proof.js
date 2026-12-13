@@ -1,7 +1,7 @@
 // Aggregated figures supplied by Origo Labs. No runtime database or log files ship to the browser.
 export const snapshot = {
   sessions: 43, messages: 838, rows: 44, input: 1686255, output: 217354,
-  spend: 1.23, models: 10, passed: 41, skipped: 1,
+  spend: 1.23, models: 10, passed: 59, skipped: 1,
   dispatch: [80, 90], cloud: 540,
   tools: [['terminal', 136], ['execute_code', 69], ['vision_analyze', 50], ['read_file', 30], ['write_file', 24]],
 }
@@ -13,7 +13,7 @@ export const records = [
     items: [
       ['Payload guard', 'Indra checks tool arguments before dispatch. If an argument is missing or too long, it reports the schema difference, character overage and how to split the call. The ledger recorded two payload_dropped events.'],
       ['Circuit breaker', 'After two identical failures in a session, Indra stops retrying the same call and suggests a corrective step. The ledger recorded one circuit_open event. All 13 tests in test_phase1_reliability passed.'],
-      ['Targeted tests', 'The total includes 13 reliability tests, 10 self-upgrade tests and checks for the harness, tools and evidence. One additional test was skipped. These counts describe this suite only.'],
+      ['Targeted tests', 'The December 12 source report records 60 tests in 4.611 seconds, including one skip. The 19 new checks cover session continuity, model compatibility, file access and retrieval permissions.'],
     ],
   },
   {
@@ -29,8 +29,8 @@ export const records = [
     source: 'PHASE2_BENCH.md · b721f1028159',
     items: [
       ['149 tool-error signals', 'Indra uses recurring errors in state.db to propose changes in a sandbox. The bench.py gate checks whether a candidate meets the accuracy requirement before promotion.'],
-      ['Four candidates', 'origo-qwen35 (4B) took 3.6–8.8 seconds and passed 0 of 3 checks. origo-gemma2 (2B) took 33.6 seconds and passed 1 of 3. Two further candidates without reasoning mode also missed the threshold.'],
-      ['keep=False', 'The gate rejected the change. Indra stayed in propose-only mode. All 10 tests in test_phase2_self_upgrade passed.'],
+      ['Three read-only tasks', 'Qwen3.5-4B completed 0 of 3 tasks successfully. Hermes 3 8B and Qwen2.5 Coder 14B each completed 2 of 3 in about three seconds when warm. The cloud baseline completed all three in about two seconds.'],
+      ['keep=False', 'The gate rejected the change. Applying a proposal requires explicit approval and creates a snapshot for rollback. Indra stayed in propose-only mode. All 10 tests in test_phase2_self_upgrade passed.'],
       ['Rollback without Git', 'Before editing, Indra saves a timestamped phase1-snapshot-* copy so the previous state can be restored in one step.'],
     ],
   },
@@ -48,7 +48,7 @@ export const records = [
     title: 'Integrity after cleanup',
     source: 'CLEANUP_MANIFEST.md',
     items: [
-      ['588.9 MB reclaimed', 'The cleanup scanned 208,878 files and left dist/ intact. All 41 executed checks passed after cleanup and the local HTTP check returned 200.'],
+      ['588.9 MB reclaimed', 'The cleanup scanned 208,878 files and left dist/ intact. The earlier 41-test suite reported OK after cleanup and the local HTTP check returned 200.'],
     ],
   },
 ]
@@ -58,6 +58,7 @@ export const comparison = [
   ['Tool failures', 'Retries can consume more tokens.', 'Validate arguments and stop repeated failures before another retry.'],
   ['Recovery', 'May require a new prompt or manual fix.', 'Split oversized writes and benchmark proposed fixes before promotion.'],
   ['Evidence', 'Output and audit logs vary by tool.', 'Review EVIDENCE.md, SHA-256 digests, HTTP status, exit codes and cost receipts.'],
+  ['Session continuity', 'History support varies across providers.', 'Resume a saved conversation after restart and clean incompatible history when switching models.'],
   ['Remote control', 'Background jobs and approvals depend on the service.', 'Schedule jobs with cron, run parallel subagents and approve requests in Telegram.'],
-  ['Data boundary', 'A remote model receives the context sent to it.', 'Run locally or choose a cloud API. Organization roles and PII redaction are planned.'],
+  ['Data boundary', 'A remote model receives the context sent to it.', 'Local search supports read, metadata-only and denied paths. Hosted models receive the context you send.'],
 ]
