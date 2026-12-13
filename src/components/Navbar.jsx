@@ -75,7 +75,7 @@ export function Navbar() {
           <nav className="hidden lg:flex items-center gap-7 font-mono-tech text-[11px] text-[var(--muted-dark)]" aria-label="Primary">
             <PrimaryLink href="#architecture">Architecture</PrimaryLink>
             <PrimaryLink href="#workbench">Workbench</PrimaryLink>
-            <PrimaryLink href="#verification">Verify</PrimaryLink>
+            <PrimaryLink href="#recorded-run">Proof</PrimaryLink>
             <PrimaryLink href="#builder">Founders</PrimaryLink>
             <PrimaryLink href="#pilot-form">Contact us</PrimaryLink>
             <span className="text-white/20">|</span>
@@ -159,7 +159,7 @@ export function Navbar() {
                           {item.label}
                         </span>
                         <span className="font-mono-tech text-xs text-[var(--muted-dark)] group-hover:text-[var(--accent-bright)]">
-                          [{item.index}]
+                          {item.index}
                         </span>
                       </motion.a>
                     ))}
@@ -167,7 +167,7 @@ export function Navbar() {
 
                   <div className="lg:col-span-5 flex flex-col gap-8 lg:pl-8 lg:border-l border-white/10">
                     <div>
-                      <div className="font-mono-tech text-xs text-[var(--muted-dark)] mb-2">[LEADERSHIP · ORIGO LABS]</div>
+                      <div className="font-mono-tech text-xs text-[var(--muted-dark)] mb-2">LEADERSHIP · ORIGO LABS</div>
                       <ul className="space-y-1.5 list-none p-0 m-0 mb-4 text-sm text-[var(--muted-dark)]">
                         <li><strong className="text-white">Mihir Khatri</strong> — Founder &amp; CEO</li>
                         <li><strong className="text-white">Kaivalya Sonawane</strong> — Co-Founder &amp; CTO</li>
@@ -184,7 +184,7 @@ export function Navbar() {
                     </div>
 
                     <div>
-                      <div className="font-mono-tech text-xs text-[var(--muted-dark)] mb-3">[REPOSITORY &amp; DOCS]</div>
+                      <div className="font-mono-tech text-xs text-[var(--muted-dark)] mb-3">REPOSITORY &amp; DOCS</div>
                       <div className="grid grid-cols-2 gap-2.5 font-mono-tech text-xs">
                         {[
                           ['GitHub Source', BRAND.repo],

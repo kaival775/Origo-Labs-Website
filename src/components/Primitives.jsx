@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { Cloud, Monitor, Settings, Network, FolderLock, Smartphone } from 'lucide-react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 
 export function IndraLogoMark({ className = 'w-8 h-8' }) {
@@ -80,7 +81,7 @@ export function SectionLabel({ index, children, light = false }) {
       }`}
     >
       <span className={light ? 'bg-[var(--accent-strong)] text-white px-2 py-0.5 rounded-full text-[10px]' : 'text-[var(--accent-bright)]'}>
-        [{index}]
+        {index}
       </span>
       <ScrambleText text={labelText.toUpperCase()} className={light ? 'text-[var(--ink-dark)]' : 'text-white'} />
       <span className={`animate-blink-dot ${light ? 'text-[var(--accent-strong)]' : 'text-[var(--accent-bright)]'}`} aria-hidden="true">_</span>
@@ -191,6 +192,8 @@ export function ScrollRevealStatement({ text, highlights = [], light = false, cl
 
 export function EcosystemIcon({ id, className = 'w-7 h-7' }) {
   switch (id) {
+    case 'folder': return <FolderLock className={className} />
+    case 'phone': return <Smartphone className={className} />
     case 'python':
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -220,7 +223,7 @@ export function EcosystemIcon({ id, className = 'w-7 h-7' }) {
           <path d="M2 13h16.5c1.6 0 2.8-.7 3.5-2-1-.6-2-.6-2.8-.3-.3-1.3-1.2-2.2-1.2-2.2s-.8 1-.6 2.5H2c0 4.2 3.2 7 7.8 7 4.7 0 8.5-2.6 10.2-6" />
         </svg>
       )
-    case 'minilm':
+    case 'rag':
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           <circle cx="6" cy="7" r="2" />
@@ -231,43 +234,15 @@ export function EcosystemIcon({ id, className = 'w-7 h-7' }) {
           <path d="M7.8 8.2 10.2 10.4M7.8 15.8l2.4-2.2M13.8 10.4l2.4-2.2M13.8 13.6l2.4 2.2" />
         </svg>
       )
-    case 'ollama':
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <path d="M7 10V6l2.5 2h5L17 6v4a5 5 0 0 1 2 4v5H5v-5a5 5 0 0 1 2-4Z" />
-          <circle cx="9.5" cy="13" r="1" fill="currentColor" />
-          <circle cx="14.5" cy="13" r="1" fill="currentColor" />
-          <path d="M10.5 16h3" />
-        </svg>
-      )
-    case 'llamacpp':
+    case 'local': return <Monitor className={className} />
+    case 'cloud': return <Cloud className={className} />
+    case 'setup': return <Settings className={className} />
+    case 'embeddings': return <Network className={className} />
+    case 'server':
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           <rect x="4" y="4" width="16" height="16" rx="2" />
           <path d="M8 9l3 3-3 3M13 15h4" />
-        </svg>
-      )
-    case 'vllm':
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z" />
-          <path d="M9.5 12l2 2 3.5-4" />
-        </svg>
-      )
-    case 'baseten':
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" />
-          <path d="M12 3v18M4 7.5l8 4.5 8-4.5" />
-        </svg>
-      )
-    case 'openrouter':
-      return (
-        <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <circle cx="6" cy="12" r="2.2" />
-          <circle cx="18" cy="6" r="2.2" />
-          <circle cx="18" cy="18" r="2.2" />
-          <path d="M8.2 11.2 15.8 7M8.2 12.8l7.6 4.2" />
         </svg>
       )
     case 'sqlite':

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Mail, Send } from 'lucide-react'
 import { CONTACT_EMAIL } from '../data/indraData'
 
@@ -9,6 +9,16 @@ export function ContactForm() {
   const [status, setStatus] = useState('idle')
   const [note, setNote] = useState('')
   const accepted = status === 'accepted'
+  const interest = useRef(null)
+  useEffect(() => {
+    function choosePartnership() {
+      if (interest.current && !interest.current.closest('fieldset').disabled) {
+        interest.current.value = 'Corporate Harness design partnership'
+      }
+    }
+    window.addEventListener('indra:design-partner', choosePartnership)
+    return () => window.removeEventListener('indra:design-partner', choosePartnership)
+  }, [])
   const inFlight = useRef(false)
   const sending = status === 'sending'
 
@@ -63,7 +73,7 @@ export function ContactForm() {
   return (
     <div id="pilot-form" className="lg:col-span-7 min-w-0 studio-card p-5 sm:p-8">
       <div className="pb-4 mb-6 border-b border-white/10">
-        <div className="font-mono-tech text-xs text-[var(--accent-bright)]">[ORIGO LABS]</div>
+        <div className="font-mono-tech text-xs text-[var(--accent-bright)]">ORIGO LABS</div>
         <h3 className="font-display font-extrabold text-2xl uppercase text-white mt-1">Contact us</h3>
         <p className="text-sm text-[var(--muted-dark)] mt-2">Ask about Indra, share feedback or tell us what you’d like to automate.</p>
       </div>
@@ -86,12 +96,13 @@ export function ContactForm() {
             <input className={control} name="organization" autoComplete="organization" maxLength={150} />
           </label>
           <label className="block">Interested in
-            <select className={control} name="interest">
+            <select ref={interest} className={control} name="interest">
               <option>General inquiry</option>
               <option>Business pilot</option>
-              <option>Local Ollama / llama.cpp</option>
-              <option>Ed25519 signed vLLM</option>
-              <option>Hosted API</option>
+              <option>Corporate Harness design partnership</option>
+              <option>Connect a local model</option>
+              <option>Help setting up local AI</option>
+              <option>Connect a cloud API</option>
               <option>Product feedback</option>
             </select>
           </label>

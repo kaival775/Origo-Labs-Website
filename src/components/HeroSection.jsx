@@ -1,6 +1,7 @@
+import { HeroCompletion } from './HeroCompletion'
 import { DownloadLink, WatchDemo } from './ActionButtons'
 import React, { useEffect, useRef, useState } from 'react'
-import { HeroCompletion } from './HeroCompletion'
+import { ProofStrip } from './ProofReport'
 import { IndraCore } from './IndraCore'
 import { motion } from 'framer-motion'
 import {
@@ -13,37 +14,37 @@ import {
   AlertTriangle,
   FileCode2,
 } from 'lucide-react'
-import { BRAND, ECOSYSTEM_PARTNERS } from '../data/indraData'
-import { EcosystemIcon, IndraLogoMark } from './Primitives'
+import { BRAND } from '../data/indraData'
+import { IndraLogoMark } from './Primitives'
 
 const HERO_SCENARIOS = [
   {
     id: 'repair',
     tab: '01 / Goal & Verifier',
-    badge: 'EXIT 0 · 12/12 TESTS',
-    folder: './examples/atlas-checkout',
-    model: 'baseten · muse-spark-open-1026',
-    prompt: 'Repair checkout rounding & free-shipping boundaries. Leave protected inputs intact.',
+    badge: 'REVIEW CHECKS',
+    folder: 'Selected project folder',
+    model: 'Your cloud API',
+    prompt: 'Update the project code without changing protected files. Run the project checks.',
     steps: [
       {
         kind: 'retrieval',
-        title: 'Offline MiniLM Retrieval (23 MB ONNX · 0 HTTP)',
-        detail: 'Matched CURRENT_REQUIREMENTS.md · threshold >= $500.00',
+        title: 'Find relevant project context with RAG',
+        detail: 'Search indexed files and cite the requirements behind the proposed changes.',
         status: 'INDEXED',
         tone: 'blue',
       },
       {
         kind: 'approval',
         title: 'One-Op Human Review Required',
-        detail: 'Edit checkout.py (+14 / -6 lines) & run python verify_demo.py in Docker',
+        detail: 'Review the proposed edits and the test command before execution.',
         status: 'GATED',
         tone: 'amber',
       },
       {
         kind: 'verify',
-        title: 'Independent Verifier Passed',
-        detail: 'Ran 12 tests in 0.001s (8 baseline + 4 regression) · Protected hashes intact',
-        status: '12/12 OK',
+        title: 'Check the result',
+        detail: 'Inspect test output and confirm that protected files are unchanged.',
+        status: 'REVIEW',
         tone: 'mint',
       },
     ],
@@ -52,21 +53,21 @@ const HERO_SCENARIOS = [
     id: 'quarantine',
     tab: '02 / Quarantine Guard',
     badge: 'INJECTION BLOCKED',
-    folder: './team-policies/2026',
-    model: 'local · ollama/qwen-coder (127.0.0.1)',
+    folder: 'Selected policy documents',
+    model: 'Local model',
     prompt: 'Summarize vendor policy exceptions and list approved escalation contacts.',
     steps: [
       {
         kind: 'retrieval',
         title: 'Pre-Index Offline Rule Scanner',
-        detail: 'Scanned 42 local documents · 41 current · 1 flagged before embedding',
+        detail: 'Check documents for untrusted instructions before creating embeddings.',
         status: 'SCANNED',
         tone: 'blue',
       },
       {
         kind: 'quarantine',
         title: 'Document Quarantined Across All Channels',
-        detail: 'legacy_override.pdf contained hidden instruction payload — excluded from RAG',
+        detail: 'Exclude flagged content from search results and model context.',
         status: 'BLOCKED',
         tone: 'amber',
       },
@@ -80,34 +81,16 @@ const HERO_SCENARIOS = [
     ],
   },
   {
-    id: 'vllm',
-    tab: '03 / Signed vLLM',
-    badge: 'ED25519 VERIFIED',
-    folder: '/srv/indra/model-mount',
-    model: 'origo_runtime.verified_vllm (127.0.0.1:8100)',
-    prompt: 'Verify safetensors weights & manifest signature before starting loopback inference.',
+    id: 'setup',
+    tab: '03 / Model setup',
+    badge: 'YOUR CHOICE',
+    folder: 'Selected project folder',
+    model: 'Local model or cloud API',
+    prompt: 'Choose where your model runs and how it uses your project files.',
     steps: [
-      {
-        kind: 'retrieval',
-        title: 'Byte-Exact Manifest Check',
-        detail: 'Verified safetensors weights, config.json & tokenizer on read-only mount',
-        status: 'HASH OK',
-        tone: 'blue',
-      },
-      {
-        kind: 'approval',
-        title: 'Ed25519 Signature Validation',
-        detail: 'Pinned public key matched manifest.sig · Fail-closed on writable mounts',
-        status: 'SIGNED',
-        tone: 'amber',
-      },
-      {
-        kind: 'verify',
-        title: 'Loopback Serving Active',
-        detail: 'Hugging Face offline mode ON · Request logging OFF · Bound to 127.0.0.1',
-        status: 'SERVING',
-        tone: 'mint',
-      },
+      { kind: 'retrieval', title: 'Connect a model', detail: 'Run locally or connect a compatible cloud API with your own key.', status: 'PROVIDER', tone: 'blue' },
+      { kind: 'approval', title: 'Choose your embeddings', detail: 'Match the embedding model to your documents, languages and hardware.', status: 'RAG', tone: 'amber' },
+      { kind: 'verify', title: 'Test your setup', detail: 'Ask a question about a project file and check the cited passage.', status: 'CHECK', tone: 'mint' },
     ],
   },
 ]
@@ -181,7 +164,7 @@ export function HeroSection({ onOpenDemo }) {
           <div className="core-stage">
           <div className="core-copy">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[var(--surface-dark)] border border-white/12 font-mono-tech text-[11px] font-bold text-[var(--muted-dark)]">
-              <span className="text-[var(--accent-bright)]">[01]</span>
+              <span className="text-[var(--accent-bright)]">01</span>
               <span className="text-white">{BRAND.fullName}</span>
               <span className="text-white/25">·</span>
               <span className="text-[var(--accent-bright)]">{BRAND.tag}</span>
@@ -195,7 +178,7 @@ export function HeroSection({ onOpenDemo }) {
               className="hero-h1-wrap"
             >
               <h1>
-                Your AI<br/>workstation.<br/><HeroCompletion paused={paused} />
+                The self-healing, local-first operating harness for <span className="text-[var(--accent-bright)]">autonomous <HeroCompletion paused={paused} /></span>
               </h1>
             </motion.div>
 
@@ -205,7 +188,7 @@ export function HeroSection({ onOpenDemo }) {
               transition={{ duration: 0.55, delay: 0.08, ease: [0.2, 0.75, 0.16, 1] }}
               className="text-base sm:text-xl text-[var(--muted-dark)] leading-relaxed max-w-2xl mx-auto m-0"
             >
-              Search your project files, check sources and approve changes before they run. Use Indra on Windows with a local or hosted AI model.
+              Indra runs locally on Windows. Bring your own model, stop repeated tool failures before they waste tokens, approve actions in Telegram and check each run with SHA-256 receipts.
             </motion.p>
 
             <motion.div
@@ -228,6 +211,7 @@ export function HeroSection({ onOpenDemo }) {
 
             <IndraCore paused={paused} setPaused={setPaused} active={scenarioIdx} select={selectScenario} />
           </div>
+          <ProofStrip />
           <WorkbenchReveal>
             {/* Outer subtle halo behind window */}
             <div
@@ -294,7 +278,7 @@ export function HeroSection({ onOpenDemo }) {
                       ACTIVE BOUNDARIES
                     </div>
                     {[
-                      { icon: Database, label: 'MiniLM ONNX (23 MB)', val: 'LOCAL' },
+                      { icon: Database, label: 'RAG & embeddings', val: 'LOCAL' },
                       { icon: Lock, label: 'Loopback Backend', val: '127.0.0.1' },
                       { icon: ShieldCheck, label: 'Host-Shell Fallback', val: 'DISABLED' },
                     ].map((row) => {
@@ -419,29 +403,13 @@ export function HeroSection({ onOpenDemo }) {
         </div>
       </section>
 
-      {/* Alternating Clean Porcelain Runtime Strip */}
-      <div className="arch-grid bg-[var(--bg-cream)] text-[var(--ink-dark)] border-b border-zinc-200">
-        <div className="px-[var(--pad)] relative z-10">
-          <div className="max-w-[1380px] mx-auto grid grid-cols-2 lg:grid-cols-4 border-l border-zinc-200">
-            {ECOSYSTEM_PARTNERS.slice(0, 4).map((partner) => (
-              <div
-                key={partner.id}
-                className="border-r border-t lg:border-t-0 border-zinc-200 p-5 sm:p-6 flex items-center gap-4 min-h-[84px] hover:bg-white transition-colors"
-              >
-                <div className="w-10 h-10 shrink-0 rounded-xl border border-zinc-200 bg-white flex items-center justify-center text-[var(--accent-strong)] shadow-xs">
-                  <EcosystemIcon id={partner.id} className="w-5 h-5" />
-                </div>
-                <div className="min-w-0">
-                  <div className="font-display font-extrabold text-sm sm:text-base uppercase tracking-tight text-[#09090b] truncate">
-                    {partner.name}
-                  </div>
-                  <div className="font-mono-tech text-[10px] text-[var(--muted-light)] truncate">
-                    {partner.role}
-                  </div>
-                </div>
-              </div>
-            ))}
+      <div className="arch-grid arch-section bg-[var(--bg-cream)] text-[var(--ink-dark)] border-b border-black/10">
+        <div className="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-5 py-7">
+          <div>
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight">Use your own AI provider</h2>
+            <p className="mt-1 text-sm text-[var(--muted-light)]">Connect any compatible local model or cloud API. Prefer to run on your own hardware? We’ll set it up for you.</p>
           </div>
+          <a href="#pilot-form" className="rounded-full bg-[var(--accent-strong)] px-5 py-3 text-sm font-semibold text-white">Get local setup help</a>
         </div>
       </div>
     </>

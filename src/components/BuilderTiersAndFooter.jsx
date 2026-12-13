@@ -1,3 +1,4 @@
+import { FounderCard } from './FounderCard'
 import { BackToTop } from './ActionButtons'
 import { ContactForm } from './ContactForm'
 import React, { useState } from 'react'
@@ -34,7 +35,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
             <div className="lg:col-span-7">
               <div className="mb-4">
-                <SectionLabel index="09" light>
+                <SectionLabel index="08" light>
                   THE FOUNDERS
                 </SectionLabel>
               </div>
@@ -43,69 +44,27 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
               </h2>
             </div>
             <p className="lg:col-span-5 text-sm sm:text-base text-[var(--muted-light)] font-medium m-0">
-              Speak directly with the engineering and operations co-founders behind Indra.
+              Meet the team from SPIT Mumbai building Indra. Talk to us about your workflow, local setup or a pilot for your team.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-10">
-            {BRAND.team.map((member) => (
-              <div key={member.id} className="studio-card-light overflow-hidden flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between px-4 py-2.5 bg-[#09090b] text-white font-mono-tech text-[11px] border-b-2 border-[var(--accent)]">
-                    <span>{member.id}</span>
-                    <span className="text-[var(--accent-bright)]">{member.location}</span>
-                  </div>
-
-                  <div className="p-6 flex items-center gap-4">
-                    <div className="w-16 h-16 rounded-2xl bg-[#09090b] text-[var(--accent-bright)] border border-zinc-800 flex items-center justify-center font-display font-extrabold text-xl shrink-0">
-                      {member.monogram}
-                    </div>
-                    <div>
-                      <h3 className="font-display font-extrabold text-xl uppercase tracking-tight text-[#09090b] m-0">
-                        {member.name}
-                      </h3>
-                      <div className="font-mono-tech text-[10px] font-bold text-white bg-[var(--accent-strong)] inline-block px-2.5 py-0.5 rounded-full mt-1.5">
-                        {member.role}
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="px-6 pb-6 text-sm text-[var(--muted-light)] m-0 leading-relaxed">
-                    {member.focus}
-                  </p>
-                </div>
-
-                <div className="grid grid-flow-col auto-cols-fr border-t border-zinc-200 font-mono-tech text-[10px]">
-                  {member.links.map((lnk, idx) => (
-                    <a
-                      key={lnk.label}
-                      href={lnk.href}
-                      target={lnk.href.startsWith('#') ? undefined : '_blank'}
-                      rel={lnk.href.startsWith('#') ? undefined : 'noreferrer'}
-                      className={`py-3 text-center font-bold text-zinc-700 hover:bg-[var(--accent-strong)] hover:text-white transition-colors ${
-                        idx < member.links.length - 1 ? 'border-r border-zinc-200' : ''
-                      }`}
-                    >
-                      {lnk.label} ↗
-                    </a>
-                  ))}
-                </div>
-              </div>
+          <div className="grid lg:grid-cols-3 gap-5">
+            {BRAND.team.map((member, i) => (
+              <FounderCard key={member.id} member={member} variant={i} />
             ))}
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            {SOUL_CHARTER.map((rule) => (
-              <div key={rule.code} className="p-5 studio-card-light">
-                <span className="font-mono-tech text-[10px] bg-[var(--accent-strong)] text-white px-2.5 py-0.5 rounded-full font-bold">
-                  [{rule.code}] CHARTER
-                </span>
-                <h4 className="font-display font-extrabold text-sm uppercase text-[#09090b] mt-2.5 mb-1">
-                  {rule.title}
-                </h4>
-                <p className="text-xs text-[var(--muted-light)] m-0 leading-relaxed">{rule.body}</p>
-              </div>
-            ))}
+          <div className="my-12 sm:my-16">
+            <h3 className="font-display font-extrabold tracking-tight text-2xl mb-6">How we build Indra</h3>
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {SOUL_CHARTER.map(rule => (
+                <li key={rule.code} className="border-t border-black/15 pt-4">
+                  <span className="font-mono-tech text-xs text-[var(--accent-strong)]">{rule.code}</span>
+                  <h4 className="font-display font-bold mt-2 mb-1">{rule.title}</h4>
+                  <p className="text-sm text-[var(--muted-light)] leading-relaxed">{rule.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
 
           <div className="p-5 rounded-2xl bg-[#09090b] text-white border border-zinc-800 flex flex-wrap items-center justify-between gap-4">
@@ -143,7 +102,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
           <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
             <div>
               <div className="mb-4">
-                <SectionLabel index="10">ACCESS &amp; PILOTS</SectionLabel>
+                <SectionLabel index="09">ACCESS &amp; PILOTS</SectionLabel>
               </div>
               <h2 className="kyma-h2 text-white m-0">
                 OPEN SOURCE FIRST. <span className="text-[var(--accent-bright)]">PILOTS</span> WHEN READY.
@@ -236,7 +195,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
           <div className="grid lg:grid-cols-12 gap-10">
             <div className="lg:col-span-5">
               <div className="mb-5">
-                <SectionLabel index="11" light>
+                <SectionLabel index="10" light>
                   FAQ &amp; ENGINEERING BRIEFS
                 </SectionLabel>
               </div>
@@ -349,7 +308,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
         <div className="max-w-[1380px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-6">
-              <SectionLabel index="12">WINDOWS x64 / {BRAND.tag}</SectionLabel>
+              <SectionLabel index="11">WINDOWS x64 / {BRAND.tag}</SectionLabel>
               <h2 className="kyma-h2 text-white">
                 TRY INDRA ON <span className="text-[var(--accent-bright)]">WINDOWS.</span>
               </h2>
@@ -364,8 +323,8 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
               <ol className="space-y-2.5 pt-2 list-none p-0">
                 {[
                   ['01', 'Install & verify SHA256SUMS.txt', `${LINKS.guide}installation.md`],
-                  ['02', 'Connect Ollama, vLLM, or Baseten', `${LINKS.guide}providers.md`],
-                  ['03', 'Run Atlas Checkout walkthrough', `${LINKS.guide}judges.md`],
+                  ['02', 'Connect a local model or cloud API', `${LINKS.guide}providers.md`],
+                  ['03', 'Try the guided walkthrough', `${LINKS.guide}judges.md`],
                 ].map(([num, label, url]) => (
                   <li key={num}>
                     <a
@@ -402,7 +361,14 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
                 </span>
               </div>
               <p className="text-sm text-[var(--muted-light)] leading-relaxed max-w-sm">
-                Local-first AI workstation for Windows x64 by Mihir Khatri, Kaivalya Sonawane &amp; Divya Pandey.
+                {BRAND.tag} · MIT open source · Windows x64<br />
+                SPIT Mumbai · Mihir Khatri, Kaivalya Sonawane &amp; Divya Pandey
+              </p>
+              <p className="text-sm text-[var(--muted-light)] leading-relaxed max-w-sm">
+                Pre-adoption · 0 paid seats. <a className="underline" href="#pilot-form" onClick={() => window.dispatchEvent(new Event('indra:design-partner'))}>Join as a Corporate Harness design partner.</a>
+              </p>
+              <p className="text-xs text-[var(--muted-light)] leading-relaxed max-w-sm">
+                Hosted APIs receive the context you send. Choose local inference to keep prompts on your machine. We claim no SOC 2 or ISO certification.
               </p>
               <div className="font-mono-tech text-xs space-y-1">
                 <div>
@@ -414,7 +380,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
             </div>
 
             <div className="md:col-span-2">
-              <div className="font-mono-tech text-[11px] text-[var(--accent-strong)] mb-3">[NAVIGATION]</div>
+              <div className="font-mono-tech text-[11px] text-[var(--accent-strong)] mb-3">NAVIGATION</div>
               <ul className="space-y-2 list-none p-0 m-0 font-mono-tech text-xs">
                 <li><a href="#pilot-form" className="hover:text-[var(--accent-strong)]">Contact us</a></li>
                 {NAV_SECTIONS.slice(0, 6).map((s) => (
@@ -426,7 +392,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
             </div>
 
             <div className="md:col-span-2">
-              <div className="font-mono-tech text-[11px] text-[var(--accent-strong)] mb-3">[REPOSITORY]</div>
+              <div className="font-mono-tech text-[11px] text-[var(--accent-strong)] mb-3">REPOSITORY</div>
               <ul className="space-y-2 list-none p-0 m-0 font-mono-tech text-xs">
                 <li><a href={BRAND.repo} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">GitHub ↗</a></li>
                 <li><a href={BRAND.handbookUrl} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">Handbook ↗</a></li>
@@ -436,7 +402,7 @@ export function BuilderTiersAndFooter({ onOpenNote }) {
             </div>
 
             <div className="md:col-span-3">
-              <div className="font-mono-tech text-[11px] text-[var(--accent-strong)] mb-3">[TRANSPARENCY]</div>
+              <div className="font-mono-tech text-[11px] text-[var(--accent-strong)] mb-3">TRANSPARENCY</div>
               <ul className="space-y-2 list-none p-0 m-0 font-mono-tech text-xs">
                 <li><a href={LINKS.security} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">Security Policy ↗</a></li>
                 <li><a href={LINKS.limitations} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">Known Limits ↗</a></li>

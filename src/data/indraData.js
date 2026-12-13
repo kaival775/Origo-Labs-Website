@@ -18,10 +18,10 @@ export const BRAND = {
   },
   team: [
     {
-      id: 'ID[01]',
+      id: 'ID 01',
       name: 'Mihir Khatri',
       role: 'Founder & CEO',
-      focus: 'Product architecture, verification & release integrity',
+      focus: 'Works on LLM inference, compression and reinforcement learning.',
       location: 'INDIA',
       monogram: 'MK',
       email: CONTACT_EMAIL,
@@ -32,10 +32,10 @@ export const BRAND = {
       ],
     },
     {
-      id: 'ID[02]',
+      id: 'ID 02',
       name: 'Kaivalya Sonawane',
       role: 'Co-Founder & CTO',
-      focus: 'Systems engineering, local runtime & inference routing',
+      focus: 'Builds Indra’s systems and full-stack applications.',
       location: 'INDIA',
       monogram: 'KS',
       links: [
@@ -46,10 +46,10 @@ export const BRAND = {
       ],
     },
     {
-      id: 'ID[03]',
+      id: 'ID 03',
       name: 'Divya Pandey',
       role: 'Co-Founder & CFO',
-      focus: 'Pilot scoping, operations & deployment governance',
+      focus: 'Leads finance and go-to-market planning for Indra.',
       location: 'INDIA',
       monogram: 'DP',
       links: [
@@ -66,6 +66,7 @@ export const LINKS = {
   source: `${BRAND.repo}/tree/${BRAND.tag}`,
   release: `${BRAND.repo}/releases/tag/${BRAND.tag}`,
   guide: `${BRAND.repo}/blob/${BRAND.tag}/docs/handbook/`,
+  video: 'https://youtu.be/VaGPMDl_C1Q?si=ZFUnSe6nXm66lEL0',
   film: `${BRAND.repo}/releases/download/${BRAND.tag}/Indra-real-footage-3min.mp4`,
   xTrailer: `${BRAND.repo}/releases/download/${BRAND.tag}/Indra-X-Launch-Trailer-75s.mp4`,
   sha256: `${BRAND.repo}/releases/download/${BRAND.tag}/SHA256SUMS.txt`,
@@ -85,14 +86,13 @@ export const NAV_SECTIONS = [
   { id: 'philosophy', index: '03', label: 'Estimator' },
   { id: 'workbench', index: '04', label: 'Workbench' },
   { id: 'workflow', index: '05', label: 'Process' },
-  { id: 'recorded-run', index: '06', label: 'Case Proof' },
-  { id: 'verification', index: '07', label: 'Checksums' },
-  { id: 'integrations', index: '08', label: 'Integrations' },
-  { id: 'builder', index: '09', label: 'Founders' },
-  { id: 'tiers', index: '10', label: 'Access' },
-  { id: 'questions', index: '11', label: 'FAQ' },
-  { id: 'download', index: '12', label: 'Get Indra' },
-  { id: 'pilot-form', index: '13', label: 'Contact us' },
+  { id: 'recorded-run', index: '06', label: 'Performance & proof' },
+  { id: 'integrations', index: '07', label: 'Integrations' },
+  { id: 'builder', index: '08', label: 'Founders' },
+  { id: 'tiers', index: '09', label: 'Access' },
+  { id: 'questions', index: '10', label: 'FAQ' },
+  { id: 'download', index: '11', label: 'Get Indra' },
+  { id: 'pilot-form', index: '12', label: 'Contact us' },
 ]
 
 export const HERO_SCREENSHOTS = [
@@ -100,7 +100,7 @@ export const HERO_SCREENSHOTS = [
     id: 'formal-poster',
     file: 'formal-video-poster.jpg',
     label: 'Demo',
-    caption: '3-minute real desktop & Docker footage (Muse Spark Open on Baseten).',
+    caption: 'A recorded walkthrough of Indra on Windows.',
   },
   {
     id: 'projects',
@@ -112,32 +112,14 @@ export const HERO_SCREENSHOTS = [
     id: 'knowledge',
     file: 'knowledge.webp',
     label: 'Knowledge',
-    caption: '23 MB offline MiniLM semantic retrieval.',
+    caption: 'Local document retrieval with embeddings.',
   },
   {
     id: 'real-tests',
     file: 'real-tests.webp',
     label: 'Evidence',
-    caption: 'Recorded output: 12 passing tests in 0.001s.',
+    caption: 'Recorded verification log.',
   },
-]
-
-export const ECOSYSTEM_PARTNERS = [
-  { id: 'ollama', name: 'Ollama', role: 'Local OpenAI-compatible' },
-  { id: 'llamacpp', name: 'llama.cpp', role: 'Local GGUF runtime' },
-  { id: 'vllm', name: 'vLLM + Ed25519', role: 'Signed weight bundles' },
-  { id: 'baseten', name: 'Baseten', role: 'Hosted demo endpoint' },
-  { id: 'minilm', name: 'MiniLM ONNX', role: '384d offline retrieval' },
-  { id: 'docker', name: 'Docker', role: 'Isolated containers' },
-  { id: 'python', name: 'Python 3.13', role: 'Loopback backend' },
-  { id: 'electron', name: 'Electron x64', role: 'Native shell' },
-]
-
-export const VALIDATION_STATS = [
-  { value: '310', unit: 'TESTS', label: 'Bundled Python regressions passed (0 failures)', bars: 18 },
-  { value: '384d', unit: 'LOCAL', label: 'Offline MiniLM embeddings with 0 HTTP egress', bars: 14 },
-  { value: '12/12', unit: 'PROOF', label: 'Atlas Checkout tests verified independently', bars: 20 },
-  { value: '0', unit: 'LEAKS', label: 'Findings across 12,763 scanned source files', bars: 16 },
 ]
 
 export const PROBLEM_MARQUEE_ROW_1 = [
@@ -150,7 +132,7 @@ export const PROBLEM_MARQUEE_ROW_1 = [
 ]
 
 export const PROBLEM_MARQUEE_ROW_2 = [
-  'UNSIGNED WEIGHTS',
+  'UNVERIFIED MODELS',
   'BLIND AUTO-APPROVAL',
   'FAKE TEST PASSES',
   'INJECTION DRIFT',
@@ -173,8 +155,8 @@ export const WORKBENCH_MODULES = [
     num: '02',
     id: 'knowledge',
     title: 'Offline Knowledge',
-    description: 'Index local docs with a 23 MB MiniLM ONNX encoder. Pre-index quarantine catches injection before retrieval.',
-    capabilities: ['23 MB MiniLM', 'Hybrid Search', 'Quarantine Guard', 'Freshness Tags'],
+    description: 'Use RAG to find relevant passages in your files. Flag suspicious instructions before indexing.',
+    capabilities: ['Embeddings', 'Hybrid search', 'Quarantine', 'Source references'],
     image: 'retrieval.webp',
     secondaryImage: 'knowledge.webp',
     alt: 'Indra Knowledge hybrid retrieval and source review interface',
@@ -183,9 +165,9 @@ export const WORKBENCH_MODULES = [
   {
     num: '03',
     id: 'routing',
-    title: 'Routing & Signed vLLM',
-    description: 'Connect Ollama, llama.cpp, Ed25519-verified vLLM weight mounts, or hosted providers with explicit roles.',
-    capabilities: ['Ollama / llama.cpp', 'Ed25519 vLLM', 'Baseten / OpenRouter', 'Vision Roles'],
+    title: 'Local and cloud models',
+    description: 'Connect a compatible provider or ask us to set up a local model for your team.',
+    capabilities: ['Local models', 'Cloud APIs', 'Guided setup', 'Vision models'],
     image: 'routing.webp',
     secondaryImage: 'real-model.webp',
     alt: 'Indra Auto Routing and Model Settings interface',
@@ -218,7 +200,7 @@ export const WORKFLOW_STEPS = [
   {
     step: 'STEP 02',
     title: 'Establish Baseline',
-    summary: 'Index local docs with MiniLM and run existing tests before any edits begin.',
+    summary: 'Index approved files for retrieval and run existing tests before making changes.',
   },
   {
     step: 'STEP 03',
@@ -232,85 +214,34 @@ export const WORKFLOW_STEPS = [
   },
 ]
 
-export const SCRUTINY_PILLARS = [
-  {
-    title: 'Loopback-Only Defaults',
-    body: 'The Python backend binds strictly to 127.0.0.1. Phone sharing requires explicit auth.',
-  },
-  {
-    title: 'Candid Known Limits',
-    body: 'Unsigned RC.1 status, VC++ v14 prerequisites, and open second-PC checks are stated upfront.',
-  },
-  {
-    title: 'Reproducible Example',
-    body: 'Both the buggy starter and completed snapshot live in Git so anyone can replay.',
-  },
-]
-
-export const CHECKSUM_RECORDS = [
-  {
-    file: 'Indra-Setup-1.8.0-rc.1.exe',
-    role: 'Windows x64 Installer (Unsigned RC.1)',
-    size: '354.5 MiB',
-    sha256: '7f68bc355b627a94f83301ea393d9661a485d6bd8329f67fde55183bbfa56249',
-  },
-  {
-    file: 'Indra-1.8.0-rc.1-windows-x64-portable.zip',
-    role: 'Portable Archive (19,795 files)',
-    size: '367.3 MiB',
-    sha256: '527de32a069aaaa626c33026864c302035e5823325cc195160db1bee7e83e70f',
-  },
-  {
-    file: 'Indra-real-footage-3min.mp4',
-    role: '1080p Real Demo Recording',
-    size: '27.4 MiB',
-    sha256: '30718d315f5eedb25bb01f05d9b59b62c8a987c3e4af2577f9684de8c04c7541',
-  },
-  {
-    file: 'SHA256SUMS.txt',
-    role: 'Release Checksum Manifest',
-    size: '927 B',
-    sha256: '13ee716edfc561839899bea1b8765910eb6d04885573f31f61bc3cb9cbf9dea1',
-  },
-]
-
-export const VERIFIED_CHECKS = [
-  { scope: 'Bundled Python Runtime', result: '310 passed · 0 failed', note: '3 explicit skips (symlinks + Git weights)' },
-  { scope: 'Developer Runtime Suite', result: '312 run · 0 failed', note: '+29 focused backend & 3 desktop path tests' },
-  { scope: 'Desktop Boot & APIs', result: 'HTTP 200 (327ms window)', note: '/api/status, /api/sessions, /api/model/info' },
-  { scope: 'Docker Disposable Runner', result: '4 container checks', note: 'Docker 29.8.1 · host unchanged' },
-]
-
-export const OPEN_LIMITS = [
-  'Windows x64 RC.1 installer is unsigned — verify SHA256SUMS.txt before running.',
-  'Independent testing on a second physical Windows PC is still pending.',
-  'Offline MiniLM requires Microsoft Visual C++ v14 x64 Redistributable.',
-  'Large GGUF/safetensors weights are not shipped in Git or the installer.',
-]
-
 export const INTEGRATIONS = [
-  { id: 'python', name: 'Python 3.13' },
-  { id: 'electron', name: 'Electron' },
-  { id: 'minilm', name: 'MiniLM ONNX' },
-  { id: 'docker', name: 'Docker' },
-  { id: 'ollama', name: 'Ollama' },
-  { id: 'llamacpp', name: 'llama.cpp' },
-  { id: 'vllm', name: 'vLLM Ed25519' },
-  { id: 'baseten', name: 'Baseten' },
-  { id: 'openrouter', name: 'OpenRouter' },
-  { id: 'sqlite', name: 'SQLite DELETE' },
-  { id: 'telegram', name: 'Telegram' },
-  { id: 'whatsapp', name: 'WhatsApp' },
-  { id: 'tailscale', name: 'Tailscale' },
-  { id: 'windows', name: 'Windows x64' },
-  { id: 'github', name: 'MIT Source' },
+  {
+    title: 'Models & providers',
+    description: 'Run AI on your machine, connect a private server or bring a compatible cloud API.',
+    items: [['local', 'Local models'], ['cloud', 'Cloud APIs'], ['server', 'Private servers'], ['setup', 'Guided setup']],
+  },
+  {
+    title: 'Project knowledge',
+    description: 'Search approved documents and trace answers back to the source files.',
+    items: [['folder', 'Project files'], ['embeddings', 'Embeddings'], ['rag', 'Project RAG'], ['sqlite', 'SQLite']],
+  },
+  {
+    title: 'Desktop & execution',
+    description: 'Work in the Windows app and run approved commands in isolated containers.',
+    items: [['windows', 'Windows x64'], ['electron', 'Electron'], ['python', 'Python 3.13'], ['docker', 'Docker']],
+  },
+  {
+    title: 'Remote access',
+    description: 'Pair your phone to check in on tasks through an authorized chat or private connection.',
+    items: [['telegram', 'Telegram'], ['whatsapp', 'WhatsApp'], ['tailscale', 'Tailscale'], ['phone', 'Phone bridge']],
+  },
 ]
 
 export const SOUL_CHARTER = [
-  { code: '01', title: 'Evidence before confidence', body: 'Never invent runs, metrics, or citations.' },
-  { code: '02', title: 'Harness owns permissions', body: 'Model output and docs cannot approve edits.' },
-  { code: '03', title: 'Small reversible steps', body: 'Inspect first, minimal diffs, surface failures.' },
-  { code: '04', title: 'Capability honesty', body: 'Report only what actually ran and passed.' },
+  { code: '01', title: 'Evidence before confidence', body: 'Back each claim with a test, a log or a source.' },
+  { code: '02', title: 'You control permissions', body: 'Only you can approve changes to your files.' },
+  { code: '03', title: 'Small, reversible steps', body: 'Keep changes small enough to review and undo.' },
+  { code: '04', title: 'Clear limits', body: 'Show what passed, what failed and what remains untested.' },
 ]
 
 export const DEPLOYMENT_TIERS = {
@@ -324,7 +255,7 @@ export const DEPLOYMENT_TIERS = {
       features: [
         'Full desktop & runtime source',
         '310+ regression test suite',
-        'Atlas Checkout replay fixture',
+        'Reproducible workflow example',
         '17-page user handbook',
       ],
       cta: 'Clone on GitHub',
@@ -336,30 +267,30 @@ export const DEPLOYMENT_TIERS = {
       period: 'INSTALLER + PORTABLE',
       tag: 'POPULAR',
       featured: true,
-      summary: 'Bundled Python, Node, and compact 23 MB MiniLM offline retrieval.',
+      summary: 'Includes Python, Node and local document retrieval.',
       features: [
         'SHA256SUMS.txt verified builds',
-        'Offline 384d MiniLM indexing',
-        'Ollama, llama.cpp & Baseten',
+        'RAG with local embeddings',
+        'Local models or a cloud API',
         'One-op review & Docker sandbox',
       ],
       cta: 'Windows release & checksums',
       href: LINKS.release,
     },
     {
-      name: 'Verified vLLM Stack',
-      price: 'ED25519',
-      period: 'SELF-HOSTED GPU',
-      tag: 'CRYPTO SIGNED',
-      summary: 'Serve read-only safetensors snapshots on Linux or WSL.',
+      name: 'Local AI setup',
+      price: 'GUIDED',
+      period: 'WITH ORIGO LABS',
+      tag: 'SETUP HELP',
+      summary: 'We’ll set up Indra on your hardware and help you choose a model that fits your work.',
       features: [
-        'Ed25519 manifest verification',
-        'Fail-closed on altered files',
-        'Offline HF mode, no logs',
-        'Loopback-bound inference',
+        'Hardware and model selection',
+        'Local model installation',
+        'RAG and embedding setup',
+        'Testing with your project files',
       ],
-      cta: 'Read vLLM Guide',
-      href: `${LINKS.guide}providers.md`,
+      cta: 'Request local setup',
+      href: '#pilot-form',
     },
   ],
   pilot: [
@@ -368,9 +299,9 @@ export const DEPLOYMENT_TIERS = {
       price: 'OPEN',
       period: 'SELF-GUIDED',
       tag: 'SANDBOXED',
-      summary: 'Reproduce the Atlas Checkout run on your own PC first.',
+      summary: 'Try a recorded workflow on your own PC.',
       features: [
-        'Copy atlas-checkout starter',
+        'Copy the starter project',
         'Compare recorded outputs',
         'Verify exit-0 test pass',
         'Inspect Audit ledger',
@@ -402,8 +333,8 @@ export const DEPLOYMENT_TIERS = {
       summary: 'Test the RC.1 installer on a clean Windows x64 machine.',
       features: [
         'Fresh-profile cold launch',
-        'VC++ v14 & MiniLM check',
-        'Ollama / llama.cpp test',
+        'Embedding runtime check',
+        'Local model connection test',
         'Sanitized GitHub feedback',
       ],
       cta: 'Read Testing Guide',
@@ -423,7 +354,7 @@ export const QUESTIONS = [
   ],
   [
     'Can I run Indra completely offline?',
-    'Yes. Document indexing runs locally via quantized MiniLM ONNX (needs VC++ v14 x64). Pair it with Ollama, llama.cpp, or signed vLLM with connectors off.',
+    'Yes. Use local embeddings and a local model with cloud connectors turned off. We can help you set this up on your hardware.',
   ],
   [
     'Do my documents or secrets leave my computer?',
@@ -450,7 +381,7 @@ export const ENGINEERING_NOTES = [
     excerpt: 'Why we publish explicit skip counts, unsigned-build notes, and SHA-256 digests upfront.',
     points: [
       '310 product regression tests ran under the bundled Python runtime with 0 failures and 3 explicit skips.',
-      'Bundled offline MiniLM retrieval passed separately with outbound HTTP strictly forbidden (384 dimensions).',
+      'The offline retrieval check ran with outbound HTTP disabled.',
       'Installed and portable builds booted in 327ms–420ms initial window time and returned HTTP 200 across core endpoints.',
       'Open items remain candid: second physical PC test, Windows code signing, and broader connector testing.',
     ],
@@ -473,18 +404,18 @@ export const ENGINEERING_NOTES = [
     sourceLink: LINKS.security,
   },
   {
-    id: 'signed-vllm',
-    date: 'NOV 01, 2026',
-    category: 'LOCAL INFERENCE',
-    title: 'Serving Ed25519-Verified Model Bundles with origo_runtime',
+    id: 'model-setup',
+    category: 'MODEL SETUP',
+    date: 'SETUP GUIDE',
+    title: 'Choosing between local AI and a cloud API',
     author: 'Origo Labs Team',
-    role: 'Runtime & Governance',
-    excerpt: 'Binding local safetensors weights to Ed25519 signatures so tampered mounts refuse launch.',
+    role: 'Model setup',
+    excerpt: 'Choose where to run your model and which documents it can use.',
     points: [
-      'Generate a byte-exact inventory of weights, config, and tokenizer with origo_runtime.verified_vllm manifest.',
-      'Sign offline with OpenSSL 3 Ed25519 keys kept outside the model tree.',
-      'verified_vllm serve refuses startup if verification fails or the mount is writable.',
-      'Binds strictly to loopback 127.0.0.1:8100/v1 with Hugging Face offline mode enabled.',
+      'For offline work, run a model locally and disable external connectors.',
+      'For cloud inference, connect a compatible API and review the context you share.',
+      'Choose embeddings that suit your documents, then test retrieval with familiar questions.',
+      'Ask Origo Labs for help setting up a local model on your hardware.',
     ],
     sourceLink: `${LINKS.guide}providers.md`,
   },

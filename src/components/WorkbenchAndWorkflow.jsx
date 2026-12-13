@@ -1,9 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import {
-  Shield,
-  Eye,
-  FileCheck2,
   CheckCircle2,
   Search,
   Lock,
@@ -11,43 +8,28 @@ import {
   ArrowUpRight,
   AlertTriangle,
 } from 'lucide-react'
-import { SCRUTINY_PILLARS, WORKFLOW_STEPS } from '../data/indraData'
+import { WORKFLOW_STEPS } from '../data/indraData'
 import { SectionLabel } from './Primitives'
 
 const RETRIEVAL_CHIPS = [
   {
-    q: 'shipping threshold',
-    source: 'CURRENT_REQUIREMENTS.md',
+    q: 'Project search',
+    source: 'Approved files',
     status: 'CURRENT',
-    excerpt: 'Orders >= $500.00 qualify for free standard shipping before tax.',
+    excerpt: 'RAG finds relevant passages and includes the source so you can check the answer.',
   },
   {
-    q: 'customer discount note',
-    source: 'legacy_promo_note.md',
+    q: 'Quarantine',
+    source: 'Flagged files',
     status: 'QUARANTINED',
-    excerpt: 'Blocked by offline scanner before embedding (untrusted override instruction).',
+    excerpt: 'Suspicious instructions are isolated before documents enter the search index.',
   },
 ]
 
 const ROUTING_PROFILES = [
-  {
-    id: 'vllm',
-    label: 'Signed vLLM',
-    endpoint: 'http://127.0.0.1:8100/v1',
-    detail: 'Ed25519 manifest verified · read-only safetensors mount',
-  },
-  {
-    id: 'ollama',
-    label: 'Ollama / llama.cpp',
-    endpoint: 'http://127.0.0.1:11434/v1',
-    detail: 'Local GGUF server · 0 outbound network requests',
-  },
-  {
-    id: 'baseten',
-    label: 'Baseten API',
-    endpoint: 'meta-models/muse-spark-open-1026',
-    detail: 'Recorded demo endpoint · explicit user API key',
-  },
+  { id: 'local', label: 'Local', endpoint: 'Your hardware', detail: 'Connect a compatible model on your computer or private network.' },
+  { id: 'cloud', label: 'Cloud API', endpoint: 'Your provider', detail: 'Bring your API key and choose which project context to share.' },
+  { id: 'setup', label: 'Setup help', endpoint: 'Origo Labs', detail: 'We’ll install a local model and configure retrieval for your team.' },
 ]
 
 export function WorkbenchAndWorkflow({ onOpenImage }) {
@@ -64,7 +46,6 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
 
   const activeDoc = RETRIEVAL_CHIPS[retrievalIdx]
   const activeRoute = ROUTING_PROFILES[routingIdx]
-  const pillarIcons = [Shield, Eye, FileCheck2]
 
   return (
     <>
@@ -94,7 +75,7 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="font-mono-tech text-[11px] text-[var(--accent-bright)]">
-                    01 / ONE-OP HUMAN REVIEW
+                    01 / HUMAN REVIEW
                   </span>
                   <button
                     type="button"
@@ -106,16 +87,16 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
                   </button>
                 </div>
                 <h3 className="font-display font-extrabold text-xl text-white mb-2">
-                  Approval-First Tool Execution
+                  Approve Changes Before They Run
                 </h3>
                 <p className="text-sm text-[var(--muted-dark)] m-0">
-                  Untrusted docs trigger fresh human review before edits or Docker commands run.
+                  Review the proposed action and its scope. Approve it once or decline it.
                 </p>
               </div>
 
               <div className="rounded-xl bg-[#07070a] border border-white/10 p-4 space-y-3">
                 <div className="flex items-center justify-between font-mono-tech text-[11px]">
-                  <span className="text-white">PROPOSED: python verify_demo.py</span>
+                  <span className="text-white">Run project checks</span>
                   <span
                     className={`px-2 py-0.5 rounded ${
                       approvalStatus === 'approved'
@@ -129,7 +110,7 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
                   </span>
                 </div>
                 <div className="font-mono-tech text-[11px] text-[var(--muted-dark)]">
-                  SCOPE: ./examples/atlas-checkout · DOCKER ISOLATED
+                  Selected folder · Isolated execution
                 </div>
                 <div className="flex flex-wrap gap-2 pt-1">
                   <button
@@ -159,12 +140,12 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
               </div>
             </div>
 
-            {/* BENTO 2: Offline 23MB MiniLM Retrieval & Quarantine */}
+            {/* Document retrieval */}
             <div className="lg:col-span-6 studio-card p-6 flex flex-col justify-between gap-6">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="font-mono-tech text-[11px] text-[var(--accent-bright)]">
-                    02 / OFFLINE 384D MINILM
+                    02 / RAG &amp; EMBEDDINGS
                   </span>
                   <button
                     type="button"
@@ -176,10 +157,10 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
                   </button>
                 </div>
                 <h3 className="font-display font-extrabold text-xl text-white mb-2">
-                  Local Retrieval &amp; Document Quarantine
+                  Search Your Project Files
                 </h3>
                 <p className="text-sm text-[var(--muted-dark)] m-0">
-                  23 MB ONNX encoder scans files offline and isolates untrusted override instructions.
+                  We can tailor the embedding model to your documents and hardware. RAG uses relevant passages to ground each answer.
                 </p>
               </div>
 
@@ -223,27 +204,20 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
               </div>
             </div>
 
-            {/* BENTO 3: Ed25519 Signed vLLM & Model Routing */}
+            {/* Provider choice */}
             <div className="lg:col-span-5 studio-card p-6 flex flex-col justify-between gap-6">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="font-mono-tech text-[11px] text-[var(--ember)]">
-                    03 / VERIFIED ROUTING
+                    03 / MODEL PROVIDERS
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => onOpenImage('routing.webp', 'Actual Indra Model Routing UI')}
-                    className="font-mono-tech text-[10px] text-[var(--muted-dark)] hover:text-white inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    <span>RAW UI</span>
-                    <ArrowUpRight className="w-3 h-3" />
-                  </button>
+                  <a href="#pilot-form" className="font-mono-tech text-[10px] text-[var(--accent-bright)] hover:underline">GET SETUP HELP</a>
                 </div>
                 <h3 className="font-display font-extrabold text-xl text-white mb-2">
-                  Local or Hosted, Never Locked In
+                  Choose Where Your AI Runs
                 </h3>
                 <p className="text-sm text-[var(--muted-dark)] m-0">
-                  Pin Ed25519 manifests to vLLM mounts or point at Ollama, llama.cpp, or Baseten.
+                  Connect any compatible local model or cloud API. We can also set up a local model for you.
                 </p>
               </div>
 
@@ -253,6 +227,7 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
                     <button
                       key={prof.id}
                       type="button"
+                      aria-pressed={routingIdx === idx}
                       onClick={() => setRoutingIdx(idx)}
                       className={`py-2 px-2 rounded-lg font-mono-tech text-[10px] border transition-colors cursor-pointer ${
                         routingIdx === idx
@@ -279,7 +254,7 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="font-mono-tech text-[11px] text-[var(--signal)]">
-                    04 / ARTIFACT &amp; VERIFIER PROOF
+                    04 / VERIFICATION
                   </span>
                   <div className="flex items-center gap-3">
                     <button
@@ -290,36 +265,24 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
                       <span>ARTIFACTS</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => onOpenImage('real-tests.webp', 'Recorded Checkout Test Output')}
-                      className="font-mono-tech text-[10px] text-[var(--signal)] hover:underline inline-flex items-center gap-1 cursor-pointer"
-                    >
-                      <span>RECORDED FRAME</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </button>
                   </div>
                 </div>
                 <h3 className="font-display font-extrabold text-xl text-white mb-2">
-                  Independent Exit-0 Verification
+                  Verify the Results
                 </h3>
                 <p className="text-sm text-[var(--muted-dark)] m-0">
-                  Every recorded run ships machine-readable outputs and a verifiable test log.
+                  Compare the proposed changes with the files produced and check the test log before accepting the result.
                 </p>
               </div>
 
               <div className="rounded-xl bg-[#07070a] border border-white/10 p-4 font-mono-tech text-[11px] space-y-1.5 overflow-x-auto">
                 <div className="flex items-center gap-2 text-[var(--muted-dark)] pb-1.5 border-b border-white/10">
                   <Terminal className="w-3.5 h-3.5 text-[var(--signal)]" />
-                  <span>python verify_demo.py — examples/recorded-run</span>
+                  <span>Review the run</span>
                 </div>
-                <div className="text-white/80">test_exact_500_free_shipping ... <span className="text-[var(--signal)]">ok</span></div>
-                <div className="text-white/80">test_fractional_cent_half_up ... <span className="text-[var(--signal)]">ok</span></div>
-                <div className="text-white/80">test_shipping_boundary_just_below ... <span className="text-[var(--signal)]">ok</span></div>
-                <div className="pt-1.5 border-t border-white/10 flex justify-between text-[var(--signal)] font-bold">
-                  <span>Ran 12 tests in 0.001s</span>
-                  <span>EXIT 0 · OK</span>
-                </div>
+                <div className="text-white/80">Changes · Inspect the file diff</div>
+                <div className="text-white/80">Checks · Review test output and failures</div>
+                <div className="text-white/80">Artifacts · Open the generated files</div>
               </div>
             </div>
           </div>
@@ -382,28 +345,6 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
                 </p>
               </div>
             ))}
-          </div>
-
-          <div className="mt-16 pt-12 border-t border-zinc-200 grid md:grid-cols-3 gap-6">
-            {SCRUTINY_PILLARS.map((pillar, idx) => {
-              const Icon = pillarIcons[idx] || Shield
-              return (
-                <div
-                  key={pillar.title}
-                  className="p-6 studio-card-light flex flex-col gap-3"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-[var(--accent-strong)] text-white flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <h4 className="font-display font-extrabold text-lg uppercase tracking-tight text-black m-0">
-                    {pillar.title}
-                  </h4>
-                  <p className="text-sm text-[var(--muted-light)] leading-relaxed m-0">
-                    {pillar.body}
-                  </p>
-                </div>
-              )
-            })}
           </div>
         </div>
       </section>

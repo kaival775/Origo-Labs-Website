@@ -5,9 +5,8 @@ import {
   BRAND,
   PROBLEM_MARQUEE_ROW_1,
   PROBLEM_MARQUEE_ROW_2,
-  VALIDATION_STATS,
 } from '../data/indraData'
-import { FullWidthCta, ScrambleText, ScrollRevealStatement, SectionLabel } from './Primitives'
+import { ScrollRevealStatement, SectionLabel } from './Primitives'
 
 export function PhilosophyAndEstimator() {
   const [filesCount, setFilesCount] = useState(120)
@@ -33,23 +32,18 @@ export function PhilosophyAndEstimator() {
   )
 
   const estimate = useMemo(() => {
-    const baseModelMb = 23
     const indexMb = Math.max(1, Math.round(filesCount * 0.045))
-    const totalLocalMb = baseModelMb + indexMb
     const checkpoints = weeklyRuns * (strictGuard ? 3 : 1)
 
-    let boundary = '100% ON-DEVICE (ZERO PROMPT EGRESS)'
-    let posture = 'Offline MiniLM + Local OpenAI-Compatible Endpoint'
-    if (inferenceMode === 'vllm') {
-      boundary = 'LOOPBACK + ED25519 SIGNED WEIGHTS'
-      posture = 'origo_runtime.verified_vllm (Read-only safetensors mount)'
-    } else if (inferenceMode === 'hosted') {
-      boundary = 'SCOPED EXCERPTS TO CHOSEN API ONLY'
-      posture = 'Local MiniLM indexing · Explicit provider credentials'
-    }
+    const hosted = inferenceMode === 'hosted'
+    const boundary = hosted ? 'Selected context goes to your cloud provider' : 'Run inference on your own hardware'
+    const posture = hosted
+      ? 'Connect a compatible cloud API with your own credentials.'
+      : inferenceMode === 'guided'
+        ? 'We’ll help you install a local model and configure retrieval for your files.'
+        : 'Connect your local model and choose embeddings for your documents.'
 
     return {
-      totalLocalMb,
       indexMb,
       checkpoints,
       boundary,
@@ -59,16 +53,16 @@ export function PhilosophyAndEstimator() {
 
   return (
     <section id="philosophy" className="bg-[var(--bg-cream)] text-[var(--ink-dark)] border-b border-black/15">
-      {/* Statement & Verified Stats on Warm Cream */}
+      {/* Workspace planning */}
       <div className="arch-grid arch-section pt-20 sm:pt-28 pb-16">
         <div className="max-w-[1380px] mx-auto">
           <div className="mb-8">
             <SectionLabel index="03" light>
-              VERIFIED FACTS &amp; BOUNDARY PLANNER
+              WORKSPACE PLANNING
             </SectionLabel>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-10 items-start mb-16">
+          <div className="grid lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-8">
               <ScrollRevealStatement
                 light
@@ -106,42 +100,6 @@ export function PhilosophyAndEstimator() {
             </div>
           </div>
 
-          <div className="border-t border-black/15">
-            {VALIDATION_STATS.map((stat) => (
-              <div
-                key={stat.unit + stat.value}
-                className="grid md:grid-cols-12 gap-4 items-center py-6 border-b border-black/15 group"
-              >
-                <div className="md:col-span-3 flex items-baseline gap-3">
-                  <span className="font-display font-extrabold text-4xl sm:text-5xl tracking-[-0.04em] text-black">
-                    <ScrambleText text={stat.value} />
-                  </span>
-                  <span className="font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-[var(--accent-strong)] text-white font-bold">
-                    {stat.unit}
-                  </span>
-                </div>
-
-                <div className="md:col-span-5">
-                  <div className="font-display font-bold text-base sm:text-lg text-[#09090b]">
-                    {stat.label}
-                  </div>
-                </div>
-
-                <div className="md:col-span-4 flex items-center justify-end gap-1" aria-hidden="true">
-                  {Array.from({ length: 20 }).map((_, idx) => (
-                    <span
-                      key={idx}
-                      className={`h-6 w-1.5 rounded-sm transition-colors duration-300 ${
-                        idx < stat.bars
-                          ? 'bg-[#09090b] group-hover:bg-[var(--accent-strong)]'
-                          : 'bg-zinc-300'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -153,7 +111,7 @@ export function PhilosophyAndEstimator() {
       >
         <div className="px-[var(--pad)] max-w-[1380px] mx-auto text-center mb-12">
           <div className="inline-block font-mono-tech text-[11px] text-[var(--accent-bright)] bg-[#121218] border border-white/15 px-3.5 py-1 rounded-full mb-5">
-            [FAILURE MODES INDRA REFUSES]
+            FAILURE MODES INDRA REFUSES
           </div>
           <h2 className="kyma-h2 max-w-4xl mx-auto m-0">
             YOUR AI WORKFLOW SHOULDN&apos;T BE A{' '}
@@ -198,14 +156,14 @@ export function PhilosophyAndEstimator() {
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-10">
             <div className="lg:col-span-8">
               <div className="font-mono-tech text-xs text-[var(--muted-light)] mb-3">
-                [INTERACTIVE BOUNDARY PLANNER]
+                INTERACTIVE BOUNDARY PLANNER
               </div>
               <h2 className="kyma-h2 text-[#09090b] m-0">
                 MODEL YOUR WORKSPACE <span className="text-[var(--accent-strong)]">BOUNDARY.</span>
               </h2>
             </div>
             <p className="lg:col-span-4 text-sm text-[var(--muted-light)] font-medium m-0">
-              Configure your folder size, weekly runs, and inference posture to inspect Indra’s local footprint before installing.
+              Adjust your document count, weekly tasks and model setup to estimate storage and review needs.
             </p>
           </div>
 
@@ -272,13 +230,13 @@ export function PhilosophyAndEstimator() {
 
                 <div>
                   <div className="font-mono-tech text-xs text-[var(--muted-dark)] mb-3">
-                    03 / MODEL INFERENCE MODE
+                    03 / MODEL SETUP
                   </div>
                   <div className="grid sm:grid-cols-3 gap-2.5">
                     {[
-                      ['local', 'Local Ollama / llama.cpp'],
-                      ['vllm', 'Ed25519 Signed vLLM'],
-                      ['hosted', 'Hosted API (Baseten / OR)'],
+                      ['local', 'Local model'],
+                      ['hosted', 'Cloud API'],
+                      ['guided', 'Set it up for me'],
                     ].map(([id, label]) => (
                       <button
                         key={id}
@@ -332,13 +290,13 @@ export function PhilosophyAndEstimator() {
               <div className="lg:col-span-5 rounded-2xl bg-[#121218] border border-white/10 p-6 flex flex-col justify-between gap-6">
                 <div>
                   <div className="font-mono-tech text-[11px] text-[var(--muted-dark)] mb-2">
-                    ESTIMATED LOCAL KNOWLEDGE FOOTPRINT
+                    ESTIMATED RAG INDEX SIZE
                   </div>
                   <div className="font-display font-extrabold text-5xl sm:text-6xl text-[var(--accent-bright)] tracking-[-0.04em] tabular-nums">
-                    ~{estimate.totalLocalMb} MB
+                    ~{estimate.indexMb} MB
                   </div>
                   <div className="font-mono-tech text-[11px] text-white/70 mt-2">
-                    23 MB MiniLM ONNX BASE + ~{estimate.indexMb} MB LOCAL VECTOR INDEX
+                    LOCAL VECTOR INDEX ONLY · MODEL FILES EXCLUDED
                   </div>
                 </div>
 
@@ -346,15 +304,18 @@ export function PhilosophyAndEstimator() {
                   <div className="flex items-start gap-3">
                     <Lock className="w-4 h-4 text-[var(--signal)] shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">EGRESS BOUNDARY</div>
+                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">WHERE YOUR DATA GOES</div>
                       <div className="font-mono-tech text-xs text-white font-bold">{estimate.boundary}</div>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Cpu className="w-4 h-4 text-[var(--accent-bright)] shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">RECOMMENDED PROFILE</div>
+                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">YOUR SETUP</div>
                       <div className="text-xs text-white/90">{estimate.posture}</div>
+                      {inferenceMode === 'guided' && (
+                        <a className="inline-block mt-2 text-sm text-[var(--accent-bright)] underline" href="#pilot-form">Request local setup</a>
+                      )}
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -362,24 +323,19 @@ export function PhilosophyAndEstimator() {
                     <div>
                       <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">HUMAN APPROVAL CHECKPOINTS</div>
                       <div className="font-mono-tech text-xs text-white">
-                        ~{estimate.checkpoints} SIGNED REVIEW GATES / WEEK
+                        ~{estimate.checkpoints} REVIEWS PER WEEK
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <p className="text-[11px] text-[var(--muted-dark)] leading-relaxed m-0">
-                  Planning estimate based on observed 23 MB quantized MiniLM ONNX index size.
+                  Estimates assume 45 KB per file and one or three reviews per task, depending on review mode. Actual size depends on document length, chunking and your choice of embeddings.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="mt-8">
-            <FullWidthCta href="#verification" variant="light" prefix="SHA">
-              INSPECT RELEASE CHECKSUMS &amp; TEST LEDGER
-            </FullWidthCta>
-          </div>
         </div>
       </div>
     </section>

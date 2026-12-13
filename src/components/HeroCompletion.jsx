@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 
-const phrases = ['Your control.', 'Your files.', 'Your models.', 'Your rules.']
+const phrases = ['AI agents', 'coding agents', 'AI agents', 'task agents']
 
 export function HeroCompletion({ paused }) {
   const line = useRef(null)
@@ -39,7 +39,7 @@ export function HeroCompletion({ paused }) {
     }
     const { index, count, deleting } = frame
     const complete = count === phrases[index].length
-    const delay = deleting ? 50 : complete ? 2100 : count === 5 ? 420 : count === 0 ? 180 : 90
+    const delay = deleting ? 50 : complete ? 3200 : count === phrase.indexOf(' ') + 1 ? 420 : count === 0 ? 180 : 90
     const timer = setTimeout(() => {
       if (deleting && count === 1) {
         setFrame({ index: (index + 1) % phrases.length, count: 0, deleting: false })
@@ -58,7 +58,7 @@ export function HeroCompletion({ paused }) {
       <span className="sr-only">{phrases[0]}</span>
       <span aria-hidden="true" className="hero-typing">
         <span className={frame && !paused ? 'hero-typed' : undefined}>{phrase.slice(0, count)}</span>
-        {count >= 5 && !frame?.deleting && <span className="hero-suggestion">{phrase.slice(count)}</span>}
+        {count > phrase.indexOf(' ') && !frame?.deleting && <span className="hero-suggestion">{phrase.slice(count)}</span>}
       </span>
     </span>
   )

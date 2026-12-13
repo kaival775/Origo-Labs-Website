@@ -10,7 +10,7 @@ import { PhilosophyAndEstimator } from './src/components/PhilosophyAndEstimator'
 import { WorkbenchAndWorkflow } from './src/components/WorkbenchAndWorkflow'
 import { ProofAndVerification } from './src/components/ProofAndVerification'
 import { BuilderTiersAndFooter } from './src/components/BuilderTiersAndFooter'
-import { DemoModal, ImageZoomModal, ManifestModal, NoteModal } from './src/components/Modals'
+import { DemoModal, ImageZoomModal, NoteModal } from './src/components/Modals'
 
 // Exported for SSR build.mjs structured data (SoftwareApplication + FAQPage)
 export const repo = BRAND.repo
@@ -20,7 +20,6 @@ export const questions = QUESTIONS
 export default function App() {
   useEffect(observePanels, [])
   const [demoOpen, setDemoOpen] = useState(false)
-  const [manifestOpen, setManifestOpen] = useState(false)
   const [zoomImage, setZoomImage] = useState(null)
   const [activeNote, setActiveNote] = useState(null)
 
@@ -67,17 +66,13 @@ export default function App() {
 
         <WorkbenchAndWorkflow onOpenImage={openImage} />
 
-        <ProofAndVerification
-          onOpenImage={openImage}
-          onOpenManifest={() => setManifestOpen(true)}
-        />
+        <ProofAndVerification />
 
         <BuilderTiersAndFooter onOpenNote={(note) => setActiveNote(note)} />
       </main>
 
       <DemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
       <ImageZoomModal imageState={zoomImage} onClose={() => setZoomImage(null)} />
-      <ManifestModal open={manifestOpen} onClose={() => setManifestOpen(false)} />
       <NoteModal note={activeNote} onClose={() => setActiveNote(null)} />
     </>
   )

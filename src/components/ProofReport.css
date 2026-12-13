@@ -1,0 +1,80 @@
+.proof-strip {
+  display:grid;
+  grid-template-columns:repeat(5,1fr) auto;
+  align-items:center;
+  gap:18px;
+  padding:22px 0;
+  margin:0 auto clamp(40px,6vw,88px);
+  border-block:1px solid #ffffff20;
+  color:#b9b9c6;
+  font-size:13px;
+}
+.proof-strip strong {
+  display:block;
+  color:var(--ink-light);
+  font-size:clamp(18px,1.7vw,26px);
+  letter-spacing:-.04em;
+}
+.proof-strip svg, .proof-notes a, .proof-editions a { color:var(--accent-bright) }
+.proof-strip:hover strong { color:var(--accent-bright) }
+#recorded-run { --rule:1px solid #ffffff1c; overflow-wrap:anywhere }
+#recorded-run .kyma-h2 { margin-top:24px }
+#recorded-run p { color:#bbbcc9; line-height:1.6 }
+#recorded-run .proof-context { margin:16px 0 32px; max-width:68ch }
+.proof-grid,.proof-editions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
+#recorded-run article {
+  padding:clamp(20px,2.2vw,34px);
+  background:var(--surface-dark);
+  border:var(--rule);
+  border-radius:20px;
+}
+#recorded-run small { font:12px/1.5 'Roboto Mono',monospace; color:var(--accent-bright) }
+#recorded-run h3 { font:800 clamp(26px,2.6vw,40px)/1.1 'TASA Orbiter',sans-serif; letter-spacing:-.045em }
+#recorded-run article h3 { margin:18px 0 8px }
+#recorded-run .proof-grid h3 { font-size:clamp(34px,3.6vw,58px); font-variant-numeric:tabular-nums }
+#recorded-run article p,.proof-notes p { font-size:14px }
+#recorded-run p strong { color:white; margin-right:5px }
+.proof-grid p:not(:first-of-type), .proof-grid dl,.proof-editions p,.proof-notes p { margin-top:16px }
+.proof-grid dl div,.proof-meter { display:flex; flex-wrap:wrap; justify-content:space-between; font-size:13px; color:#cbcbdb }
+.proof-grid dl div { border-top:var(--rule); padding:12px 0 }
+.proof-grid dd,.proof-meter strong { color:white; font-weight:600;font-variant-numeric:tabular-nums }
+.proof-meter { margin-top:15px; gap:7px }
+.proof-meter div { width:100%; background:#ffffff12; border-radius:9px }
+.proof-meter i { display:block; height:5px; border-radius:9px; background:var(--accent-bright) }
+.proof-grid article:first-child .proof-meter:first-of-type i { background:var(--signal) }
+.proof-notes { display:grid; grid-template-columns:2fr 3fr; gap:7%; margin:72px 0; align-items:start }
+.proof-notes a,.proof-editions a { display:flex; gap:8px; align-items:center; width:fit-content; margin-top:20px; font-weight:600; font-size:14px }
+.proof-notes a:hover,.proof-editions a:hover { color:white }
+.proof-notes details { border-top:var(--rule); padding:20px 0 }
+.proof-notes details:last-child { border-bottom:var(--rule) }
+.proof-notes summary { display:flex; align-items:center; justify-content:space-between; gap:12px; font-weight:700; cursor:pointer }
+.proof-notes summary::-webkit-details-marker { display:none }
+.proof-notes summary small { display:block; margin-top:5px }
+.proof-notes summary svg { flex-shrink:0 }
+.proof-notes [open] summary svg { transform:rotate(180deg) }
+.proof-compare { width:100%; text-align:left; font-size:14px; line-height:1.55; table-layout:fixed }
+.proof-compare :is(th,td) { border-bottom:var(--rule); padding:16px }
+.proof-compare th:first-child { width:22% }
+.proof-compare td { color:#c0c0cb }
+.proof-compare tr > :last-child { background:#7975ff12; color:#eeedff }
+.proof-compare thead { background:#17171e }
+.proof-editions { margin-top:64px; grid-template-columns:1fr 1fr }
+#recorded-run .proof-editions article:last-child { background:linear-gradient(140deg,#202044,#121218); border-color:#9797ff44 }
+@media(max-width:960px) {
+  .proof-strip { grid-template-columns:repeat(3,1fr) }
+  .proof-grid { grid-template-columns:1fr 1fr }
+  .proof-grid article:last-child { grid-column:1/-1 }
+  .proof-notes { grid-template-columns:1fr; gap:28px; margin:48px 0 }
+}
+@media(max-width:680px) {
+  .proof-strip { grid-template-columns:1fr 1fr; font-size:12px }
+  .proof-strip svg { justify-self:end }
+  .proof-grid,.proof-editions { grid-template-columns:1fr }
+  .proof-compare, .proof-compare tbody { display:block }
+  .proof-compare thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .proof-compare tr { display:grid; grid-template-columns:1fr 1fr }
+  .proof-compare th:first-child { width:auto; grid-column:1/-1; background:#19191f }
+  .proof-compare :is(td,th) { padding:12px; font-size:13px }
+  .proof-compare td::before { display:block; font-weight:bold; color:white; margin-bottom:6px; content:'Cloud-only CLI' }
+  .proof-compare td:last-child::before { content:'Indra'; color:var(--accent-bright) }
+}

@@ -16,7 +16,7 @@ assert.ok(html.includes('href="#pilot-form"'))
 const [app,faq]=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph']
 assert.equal(app['@type'],'SoftwareApplication')
 assert.ok(html.includes(app.downloadUrl))
-assert.equal(faq.mainEntity.length,html.match(/<summary>/g).length)
+assert.equal(faq.mainEntity.length,html.match(/<section[^>]*id="questions"[\s\S]*?<\/section>/)[0].match(/<summary>/g).length)
 for(const {name,acceptedAnswer} of faq.mainEntity){
   assert.ok(html.includes(name) && html.includes(acceptedAnswer.text))
 }
@@ -26,5 +26,16 @@ if(app.url){
   assert.ok(html.includes('rel="canonical" href="'+app.url+'"'))
   assert.ok(readFileSync('dist/sitemap.xml','utf8').includes(app.url.replaceAll('&','&amp;')))
 }
-console.log('Static content, structured data, local assets and navigation passed.')
 
+
+
+assert.doesNotMatch(html, /vllm|baseten|minilm|ollama|llama\.cpp|384d|12\/12|\[INTERACTIVE BOUNDARY PLANNER\]/i)
+assert.match(html, /Get local setup help/)
+assert.match(html, /ESTIMATED RAG INDEX SIZE/)
+
+const report = html.match(/<section[^>]*id="recorded-run"[\s\S]*?<\/section>/)[0]
+assert.equal(report.match(/<summary>/g).length, 5)
+for (const value of ['1,686,255','217,354','$1.23','1.90M','b721f1028159','keep=False','deleg_a398ef13','Planned · Commercial tier','VaGPMDl_C1Q']) {
+  assert.ok(report.includes(value), 'Missing proof content ' + value)
+}
+console.log('Static content, proof records, structured data, local assets and navigation passed.')

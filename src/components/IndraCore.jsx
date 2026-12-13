@@ -91,7 +91,7 @@ export function IndraCore({ active, select, paused, setPaused }) {
   return <div className="indra-core" role="group" aria-label="Explore workstation simulations">
     <canvas width="500" height="500" ref={canvas} aria-hidden="true" />
     <IndraLogoMark className="core-symbol" />
-    {['Verify code', 'Scan files', 'Check model'].map((label, index) =>
+    {['Verify code', 'Scan files', 'Model setup'].map((label, index) =>
       <a key={label} href="#hero-workbench" className={'core-node font-mono-tech node-' + index}
         aria-label={'Preview simulation: ' + label} aria-current={active === index ? 'true' : undefined}
         onClick={() => select(index)}>{label}</a>
