@@ -555,14 +555,15 @@ main#main { overflow-x: clip }
 
 .hero-completion {
   color: var(--accent-bright);
-  white-space: pre;
+  max-width: 100%;
+  white-space: pre-wrap;
   display: inline-grid;
   vertical-align: top;
 }
 .hero-completion::before, .hero-typing { grid-area: 1 / 1 }
 .hero-completion { text-align: left }
 @media (max-width:960px) { .hero-completion { text-align:center } }
-.hero-completion::before { content: "Coding agents"; visibility: hidden }
+.hero-completion::before { content: "learns from failure."; visibility: hidden }
 .hero-suggestion { opacity: .4 }
 .hero-typed { position: relative }
 .hero-typed::after {

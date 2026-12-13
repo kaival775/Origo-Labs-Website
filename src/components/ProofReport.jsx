@@ -11,7 +11,7 @@ const cost = '$' + s.spend.toFixed(2)
 export function ProofStrip() {
   return (
     <a href="#recorded-run" className="proof-strip" aria-label="Explore the recorded performance and reliability results">
-      {[[BRAND.tag, 'MIT · Windows x64'], [s.dispatch[0] / 1000 + 's', 'Local dispatch · low end'], [cost, tokens + ' logged tokens'], [s.passed + ' passed', s.skipped + ' skipped'], ['SHA-256', 'Run receipts']].map(([value, label]) => (
+      {[[BRAND.tag, 'MIT · Windows x64'], [s.dispatch[0] / 1000 + 's', 'Local dispatch · low end'], [cost, tokens + ' logged tokens'], ['SHA-256', 'Run receipts']].map(([value, label]) => (
         <span key={label}><strong>{value}</strong>{label}</span>
       ))}
       <ArrowUpRight aria-hidden="true" />

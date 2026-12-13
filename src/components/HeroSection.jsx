@@ -178,7 +178,7 @@ export function HeroSection({ onOpenDemo }) {
               className="hero-h1-wrap"
             >
               <h1>
-                The self-healing, local-first operating harness for <span className="text-[var(--accent-bright)]">autonomous <HeroCompletion paused={paused} /></span>
+                A harness that<br /><HeroCompletion paused={paused} />
               </h1>
             </motion.div>
 
@@ -188,7 +188,7 @@ export function HeroSection({ onOpenDemo }) {
               transition={{ duration: 0.55, delay: 0.08, ease: [0.2, 0.75, 0.16, 1] }}
               className="text-base sm:text-xl text-[var(--muted-dark)] leading-relaxed max-w-2xl mx-auto m-0"
             >
-              Run agents locally on Windows. Switch models mid-task, control which documents they can read and review each run with SHA-256 receipts. Indra stops repeated failures before they waste tokens.
+              Indra spots recurring failures in your AI agents, proposes fixes and tests them against past tasks. You decide which changes go live. Run locally on Windows with your choice of model.
             </motion.p>
 
             <motion.div

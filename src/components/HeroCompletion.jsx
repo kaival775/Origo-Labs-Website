@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 
-const phrases = ['AI agents', 'coding agents', 'AI agents', 'task agents']
+const phrases = ['heals itself.', 'runs locally.', 'learns from failure.']
 
 export function HeroCompletion({ paused }) {
   const line = useRef(null)
@@ -34,12 +34,12 @@ export function HeroCompletion({ paused }) {
   useEffect(() => {
     if (!visible || paused) return
     if (!frame) {
-      setFrame({ index: 0, count: 0, deleting: false })
+      setFrame({ index: 0, count: phrases[0].length, deleting: false })
       return
     }
     const { index, count, deleting } = frame
     const complete = count === phrases[index].length
-    const delay = deleting ? 50 : complete ? 3200 : count === phrase.indexOf(' ') + 1 ? 420 : count === 0 ? 180 : 90
+    const delay = deleting ? 50 : complete ? (index === 0 ? 6500 : 2200) : count === phrase.indexOf(' ') + 1 ? 420 : count === 0 ? 180 : 90
     const timer = setTimeout(() => {
       if (deleting && count === 1) {
         setFrame({ index: (index + 1) % phrases.length, count: 0, deleting: false })

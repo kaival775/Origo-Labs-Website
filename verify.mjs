@@ -47,7 +47,9 @@ for (const slug of ['session-continuity','document-access']) {
   assert.ok(links.has('blog/'+slug+'/'))
   assert.ok(html.includes('href="./blog/'+slug+'/"'))
 }
-assert.match(html,/59(?:<!-- -->)? passed/)
+assert.match(report,/59(?:<!-- -->)? passed/)
+assert.doesNotMatch(html.split('id="recorded-run"')[0], /59(?:<!-- -->)? passed/)
+assert.match(html, /<h1>A harness that[\s\S]*?heals itself\./)
 assert.match(html,/Preview folder permission/)
 assert.ok(links.has('blog/topic/reliability/'))
 assert.ok(html.includes('href="./blog/"'))

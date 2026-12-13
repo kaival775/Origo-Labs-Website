@@ -1,6 +1,6 @@
 .proof-strip {
   display:grid;
-  grid-template-columns:repeat(5,1fr) auto;
+  grid-template-columns:repeat(4,1fr) auto;
   align-items:center;
   gap:18px;
   padding:22px 0;
@@ -61,7 +61,8 @@
 .proof-editions { margin-top:64px; grid-template-columns:1fr 1fr }
 #recorded-run .proof-editions article:last-child { background:linear-gradient(140deg,#202044,#121218); border-color:#9797ff44 }
 @media(max-width:960px) {
-  .proof-strip { grid-template-columns:repeat(3,1fr) }
+  .proof-strip { grid-template-columns:repeat(2,1fr) }
+  .proof-strip svg { display:none }
   .proof-grid { grid-template-columns:1fr 1fr }
   .proof-grid article:last-child { grid-column:1/-1 }
   .proof-notes { grid-template-columns:1fr; gap:28px; margin:48px 0 }
