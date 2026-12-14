@@ -361,7 +361,7 @@ export function BuilderTiersAndFooter() {
                 SPIT Mumbai · Mihir Khatri, Kaivalya Sonawane &amp; Divya Pandey
               </p>
               <p className="text-sm text-[var(--muted-light)] leading-relaxed max-w-sm">
-                Pre-adoption · 0 paid seats. <a className="underline" href="#pilot-form" onClick={() => window.dispatchEvent(new Event('indra:design-partner'))}>Join as a Corporate Harness design partner.</a>
+                <a className="underline" href="#pilot-form" onClick={() => window.dispatchEvent(new Event('indra:design-partner'))}>Join as a Corporate Harness design partner.</a>
               </p>
               <p className="text-xs text-[var(--muted-light)] leading-relaxed max-w-sm">
                 Hosted APIs receive the context you send. Choose local inference to keep prompts on your machine. We claim no SOC 2 or ISO certification.
