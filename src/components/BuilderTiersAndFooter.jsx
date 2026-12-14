@@ -364,7 +364,7 @@ export function BuilderTiersAndFooter() {
                 <a className="underline" href="#pilot-form" onClick={() => window.dispatchEvent(new Event('indra:design-partner'))}>Join as a Corporate Harness design partner.</a>
               </p>
               <p className="text-xs text-[var(--muted-light)] leading-relaxed max-w-sm">
-                Hosted APIs receive the context you send. Choose local inference to keep prompts on your machine. We claim no SOC 2 or ISO certification.
+                Hosted APIs receive the context you send. Choose local inference to keep prompts on your machine.
               </p>
               <div className="font-mono-tech text-xs space-y-1">
                 <div>
@@ -401,7 +401,6 @@ export function BuilderTiersAndFooter() {
               <div className="font-mono-tech text-[11px] text-[var(--accent-strong)] mb-3">TRANSPARENCY</div>
               <ul className="space-y-2 list-none p-0 m-0 font-mono-tech text-xs">
                 <li><a href={LINKS.security} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">Security Policy ↗</a></li>
-                <li><a href={LINKS.limitations} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">Known Limits ↗</a></li>
                 <li><a href={LINKS.notice} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">Notices ↗</a></li>
                 <li><a href={LINKS.hackathon} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">History ↗</a></li>
               </ul>

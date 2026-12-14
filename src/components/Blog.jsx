@@ -1,3 +1,4 @@
+import { benchmarkPost } from '../data/benchmark'
 import React from 'react'
 import { BRAND, ENGINEERING_NOTES } from '../data/indraData'
 import { records } from '../data/proof'
@@ -36,6 +37,7 @@ function study(id, topic, title, excerpt, index, takeaway) {
 }
 
 const posts = [
+  benchmarkPost,
   {
     id:'session-continuity', topic:'reliability', author:'Origo Labs', date:'DEC 12, 2026',
     title:'What survives a restart or a model switch?',

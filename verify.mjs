@@ -43,10 +43,18 @@ console.log('Static content, proof records, structured data, local assets and na
 const blog = readFileSync('dist/blog/index.html','utf8')
 const links = new Set([...blog.matchAll(/href="\.\.\/(blog\/[^"]*)"/g)].map(m=>m[1]))
 assert.ok(links.has('blog/'))
-for (const slug of ['session-continuity','document-access']) {
+for (const slug of ['terminal-bench-2','session-continuity','document-access']) {
   assert.ok(links.has('blog/'+slug+'/'))
   assert.ok(html.includes('href="./blog/'+slug+'/"'))
 }
+const { scopes, percent, cacheShare } = await import('./src/data/benchmark.js')
+assert.deepEqual(scopes.map(scope=>percent(scope)),['50%','66.7%','42.9%'])
+assert.deepEqual(scopes.map(scope=>percent(scope,'baseline')),['40%','0%','57.1%'])
+assert.equal(cacheShare,'74.7%')
+assert.ok(report.includes(cacheShare) && html.includes('50% vs 40%'))
+assert.match(html,/10-task sample/)
+assert.doesNotMatch(report,/Origo Labs tested 10 of 89 tasks/)
+assert.ok(html.includes('href="#benchmark"'))
 assert.match(report,/59(?:<!-- -->)? passed/)
 assert.doesNotMatch(html.split('id="recorded-run"')[0], /59(?:<!-- -->)? passed/)
 assert.match(html, /<h1>A harness that[\s\S]*?heals itself\./)

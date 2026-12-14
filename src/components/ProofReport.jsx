@@ -1,3 +1,5 @@
+import { Benchmark } from './Benchmark'
+import { scopes, percent, cacheShare } from '../data/benchmark'
 import React from 'react'
 import { ArrowUpRight, ChevronDown, Play } from 'lucide-react'
 import { BRAND, LINKS } from '../data/indraData'
@@ -10,8 +12,8 @@ const cost = '$' + s.spend.toFixed(2)
 
 export function ProofStrip() {
   return (
-    <a href="#recorded-run" className="proof-strip" aria-label="Explore the recorded performance and reliability results">
-      {[[BRAND.tag, 'MIT · Windows x64'], [s.dispatch[0] / 1000 + 's', 'Local dispatch · low end'], [cost, tokens + ' logged tokens'], ['SHA-256', 'Run receipts']].map(([value, label]) => (
+    <a href="#benchmark" className="proof-strip" aria-label="Explore the Origo Labs 10-task Terminal-Bench comparison">
+      {[['Terminal-Bench 2.0', 'Origo Labs · 10-task sample'], [percent(scopes[0])+' vs '+percent(scopes[0],'baseline'), 'Solved · Indra vs baseline'], [cacheShare, 'Prompt tokens cached'], ['$0', 'Model fees · Free routing']].map(([value, label]) => (
         <span key={label}><strong>{value}</strong>{label}</span>
       ))}
       <ArrowUpRight aria-hidden="true" />
@@ -33,6 +35,7 @@ export function ProofReport() {
     <section id="recorded-run" className="arch-grid arch-section bg-[var(--bg-dark)] text-white py-20 sm:py-28 border-b border-white/10">
       <div className="max-w-[1380px] mx-auto">
         <SectionLabel index="06">Performance &amp; proof</SectionLabel>
+        <Benchmark />
         <h2 className="kyma-h2 mt-6">Performance <span className="text-[var(--accent-bright)]">snapshot.</span></h2>
         <p className="proof-context">Origo Labs reported these measurements across several runs and test suites. Timing and costs depend on the hardware, provider and workload.</p>
         <div className="proof-grid">
@@ -46,7 +49,7 @@ export function ProofReport() {
             <p>FastAPI on Workstation v1.7.2 served a local HTTP 200 response in about 4 ms.</p>
           </article>
           <article className="scroll-panel">
-            <small>Cloud spend · state.db</small>
+            <small>Cloud spend · Separate usage log</small>
             <h3>{cost}</h3>
             <p>{tokens} tokens across {s.models} routed models</p>
             <dl>

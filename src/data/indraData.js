@@ -242,7 +242,7 @@ export const SOUL_CHARTER = [
   { code: '01', title: 'Evidence before confidence', body: 'Back each claim with a test, a log or a source.' },
   { code: '02', title: 'You control permissions', body: 'Only you can approve changes to your files.' },
   { code: '03', title: 'Small, reversible steps', body: 'Keep changes small enough to review and undo.' },
-  { code: '04', title: 'Clear limits', body: 'Show what passed, what failed and what remains untested.' },
+  { code: '04', title: 'Reviewable results', body: 'Inspect the checks and evidence behind each run.' },
 ]
 
 export const DEPLOYMENT_TIERS = {
@@ -384,7 +384,7 @@ export const ENGINEERING_NOTES = [
     id: 'validation-report',
     date: 'NOV 02, 2026',
     category: 'VALIDATION',
-    title: 'Inside release-validation.json: 310 tests & open limits',
+    title: 'Inside the Windows release checks: 310 tests',
     author: 'Mihir Khatri, Kaivalya Sonawane & Divya Pandey',
     role: 'Origo Labs',
     excerpt: 'Why we publish explicit skip counts, unsigned-build notes, and SHA-256 digests upfront.',
