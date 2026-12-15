@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
-import { scopes, percent, cacheShare, benchmarkPost } from '../data/benchmark'
+import { scopes, percent, cacheShare } from '../data/benchmark'
 
 export function Benchmark() {
   const [scope,setScope] = useState(scopes[0])
@@ -11,7 +11,7 @@ export function Benchmark() {
         <h2 className="kyma-h2">Indra solved <span className="whitespace-nowrap text-[var(--accent-bright)]">{percent(scopes[1])}</span> of the hard tasks.</h2>
         <p className="mt-5">Indra solved two of the three hard tasks. A basic agent on the same free service solved 0%.</p>
         <p className="mt-4">Indra’s open-source harness checks the agent’s work and asks it to fix mistakes. Two tasks passed after that extra check.</p>
-        <a href={'./blog/'+benchmarkPost.id+'/'} className="mt-5 inline-flex items-center gap-2 font-semibold text-[var(--accent-bright)] hover:underline">Explore the benchmark report <ArrowUpRight size={17}/></a>
+        <a href="./blog/terminal-bench-2/" className="mt-5 inline-flex items-center gap-2 font-semibold text-[var(--accent-bright)] hover:underline">Explore the benchmark report <ArrowUpRight size={17}/></a>
       </div>
       <div className="bench-board scroll-panel">
         <div className="bench-controls" role="group" aria-label="Compare results by difficulty">

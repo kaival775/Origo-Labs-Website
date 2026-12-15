@@ -1,3 +1,4 @@
+import { renderArticle } from './article.mjs'
 import {build} from 'vite'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {createElement} from 'react'
@@ -45,5 +46,5 @@ for (const page of pages) {
   const css = '../'.repeat(page.path.split('/').length-1)+stylesheet
   const directory = 'dist/'+page.path
   await mkdir(directory,{recursive:true})
-  await writeFile(directory+'index.html','<!doctype html>'+renderToString(createElement(Blog,{page,css,site:product.url})))
+  await writeFile(directory+'index.html',page.post ? renderArticle(page,product.url) : '<!doctype html>'+renderToString(createElement(Blog,{page,css,site:product.url})))
 }

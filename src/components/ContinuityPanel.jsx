@@ -27,8 +27,7 @@ export function ContinuityPanel() {
             <p className="text-sm leading-relaxed text-[var(--muted-dark)] mt-2">{text}</p></div>
           </div>)}
           <div className="flex gap-4 flex-wrap text-sm text-[var(--accent-bright)]">
-          <a className="hover:underline" href="./blog/session-continuity/">Session guide ↗</a>
-          <a className="hover:underline" href="./blog/document-access/">Access guide ↗</a>
+          <a className="hover:underline" href="./blog/inside-indra/">Inside Indra ↗</a>
           <a className="inline-flex items-center gap-2 text-sm text-[var(--accent-bright)] hover:underline" href={BRAND.repo+'/blob/main/CHANGELOG_PHASES_1_4C.md'}>Read the source changelog <ArrowUpRight size={16}/></a>
           </div>
         </div>

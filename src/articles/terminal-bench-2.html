@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Benchmarks Don't Lie: +25 Points Local, +10 Points Terminal-Bench | Indra by Origo Labs</title>
+<meta content="Controlled ablation numbers for Indra on live local suites and official Harbor Dockerized terminal-bench@2.0, plus how to start a 1-workflow pilot." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg-dark: #09090b;
+  --bg-deep: #0e0e13;
+  --surface-dark: #121218;
+  --surface-dark-2: #191922;
+  --ink-light: #fafafa;
+  --prose: #c2c2ce;
+  --muted-dark: #a1a1aa;
+  --accent: #6c72ff;
+  --accent-bright: #9aa0ff;
+  --accent-strong: #4338ca;
+  --signal: #34d399;
+  --ember: #f59e0b;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hairline-soft: rgba(255, 255, 255, 0.08);
+  --font-sans: "TASA Orbiter", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(900px 520px at 78% -6%, rgba(108, 114, 255, 0.16), transparent 62%),
+    radial-gradient(640px 420px at 12% 18%, rgba(67, 56, 202, 0.10), transparent 60%),
+    var(--bg-dark);
+  color: var(--prose);
+  min-height: 100vh;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Top Blog Navigation matching origolabs.in/blog/ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 73px;
+  background: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.header-inner {
+  max-width: 1120px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink-light);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-dark);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 6px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink-light);
+}
+
+.pill-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-dark);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  padding: 7px 8px 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.pill-cta:hover {
+  border-color: var(--accent-bright);
+  background: var(--surface-dark-2);
+  transform: translateY(-1px);
+}
+
+.pill-cta-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+
+/* Main Article Container */
+.article-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 28px 96px;
+}
+
+.back-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  margin-bottom: 24px;
+  transition: opacity 0.18s ease;
+}
+
+.back-eyebrow:hover {
+  opacity: 0.8;
+}
+
+.article-title {
+  font-size: clamp(2.45rem, 5.4vw, 4.65rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  color: var(--ink-light);
+  margin-bottom: 26px;
+}
+
+.accent-dot {
+  color: var(--accent-bright);
+}
+
+.article-lead {
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
+  line-height: 1.62;
+  color: var(--muted-dark);
+  max-width: 780px;
+  margin-bottom: 28px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(14, 14, 23, 0.93);
+  border: 1px solid rgba(166, 175, 255, 0.28);
+  color: #e1e2ff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 11px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--signal);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+}
+
+/* Cover Image */
+.hero-figure {
+  margin: 40px 0 52px;
+}
+
+.hero-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--surface-dark);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.72);
+}
+
+.hero-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-caption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted-dark);
+  margin-top: 14px;
+  letter-spacing: 0.02em;
+}
+
+/* Editorial Prose matching origolabs.in/blog/terminal-bench-2/ */
+.prose {
+  max-width: 904px;
+}
+
+.prose p {
+  font-size: clamp(1.08rem, 1.45vw, 1.32rem);
+  line-height: 1.72;
+  color: var(--prose);
+  margin-bottom: 26px;
+}
+
+.prose strong {
+  color: var(--ink-light);
+  font-weight: 700;
+}
+
+.prose h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--ink-light);
+  margin-top: 56px;
+  margin-bottom: 18px;
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-light);
+  margin-top: 34px;
+  margin-bottom: 12px;
+}
+
+.prose ul {
+  margin: 20px 0 28px;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.prose li {
+  position: relative;
+  padding-left: 22px;
+  font-size: clamp(1.04rem, 1.35vw, 1.22rem);
+  line-height: 1.65;
+  color: var(--prose);
+}
+
+.prose li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent-bright);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-dark-2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e1e2ff;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Callout & Metric Cards */
+.callout-panel {
+  margin: 36px 0 42px;
+  padding: 28px 30px;
+  border-radius: 16px;
+  background: rgba(18, 18, 24, 0.92);
+  border: 1px solid rgba(154, 160, 255, 0.25);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+}
+
+.callout-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  margin-bottom: 12px;
+}
+
+.callout-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 34px 0 42px;
+}
+
+.metric-card {
+  background: var(--surface-dark);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 22px 20px;
+}
+
+.metric-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  margin-bottom: 10px;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink-light);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.metric-value.signal {
+  color: var(--signal);
+}
+
+.metric-value.accent {
+  color: var(--accent-bright);
+}
+
+.metric-note {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted-dark);
+}
+
+/* Comparison Table */
+.table-wrap {
+  margin: 32px 0 42px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-dark);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.98rem;
+}
+
+thead th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+tbody td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hairline-soft);
+  color: var(--prose);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody td.strong-cell {
+  color: var(--ink-light);
+  font-weight: 700;
+}
+
+tbody td.signal-cell {
+  color: var(--signal);
+  font-weight: 700;
+}
+
+/* Step Chip */
+.step-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--accent-strong);
+  border: 1px solid var(--accent);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+/* CTA Box */
+.cta-card {
+  margin-top: 64px;
+  padding: 36px 34px;
+  border-radius: 16px;
+  background:
+    radial-gradient(480px 260px at 90% 10%, rgba(108, 114, 255, 0.2), transparent 65%),
+    rgba(18, 18, 24, 0.96);
+  border: 1px solid rgba(154, 160, 255, 0.28);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.65);
+}
+
+.cta-card h2 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+}
+
+.cta-card p {
+  font-size: 1.08rem;
+  color: var(--muted-dark);
+  margin-bottom: 24px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent-strong);
+  border: 1px solid var(--accent);
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.18s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #d4d4df;
+  border-radius: 9999px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent-bright);
+  color: #ffffff;
+}
+
+/* Series Navigation */
+.series-nav {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.series-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--surface-dark);
+  border: 1px solid var(--hairline-soft);
+  min-width: 240px;
+  flex: 1;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.series-link:hover {
+  border-color: rgba(154, 160, 255, 0.45);
+  background: var(--surface-dark-2);
+}
+
+.series-link.align-right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.series-dir {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.series-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-light);
+}
+
+/* Minimal Dark Blog Footer matching origolabs.in/blog/ */
+.site-footer {
+  border-top: 1px solid var(--hairline-soft);
+  padding: 36px 28px 48px;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+
+.footer-inner a:hover {
+  color: var(--ink-light);
+}
+
+@media (max-width: 640px) {
+  .brand-sub {
+    display: none;
+  }
+  .article-shell {
+    padding: 42px 20px 72px;
+  }
+  .callout-panel,
+  .cta-card {
+    padding: 24px 20px;
+  }
+}
+</style>
+<link href="../../indra.svg" rel="icon"/></head>
+<body>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../../">
+<span class="brand-mark"><svg aria-hidden="true" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<polygon fill="rgba(108,114,255,0.12)" points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#9aa0ff" stroke-width="1.6"></polygon>
+<polygon fill="none" points="12,6 17.5,9.2 17.5,14.8 12,18 6.5,14.8 6.5,9.2" stroke="#fafafa" stroke-width="1.2"></polygon>
+<circle cx="12" cy="12" fill="#34d399" r="2"></circle>
+</svg></span>
+<span>Indra</span>
+<span class="brand-sub">/ Origo Labs</span>
+</a>
+<nav aria-label="Primary" class="header-nav">
+<a class="nav-link" href="../../blog/">Blog</a>
+<a class="pill-cta" href="../../#download">
+<span>Get Indra</span>
+<span class="pill-cta-icon">↗</span>
+</a>
+</nav>
+</div>
+</header>
+<main class="article-shell">
+<a class="back-eyebrow" href="../../blog/">← VALIDATION</a>
+<h1 class="article-title">Benchmarks don't lie<span class="accent-dot">.</span></h1>
+<p class="article-lead">Controlled ablations on live local models and official Harbor Dockerized Terminal-Bench 2.0, with honest boundaries on what ships today.</p>
+<div class="meta-row">
+<span class="meta-badge"><span class="live-dot"></span>SERIES PART 03 OF 04</span>
+<span>ORIGO LABS</span>
+<span>·</span>
+<span>DEC 15, 2026</span>
+<span>·</span>
+<span>INDRA V1.8.0-RC.1</span>
+</div>
+<figure class="hero-figure">
+<div class="hero-frame">
+<img alt="Ascending glowing emerald and amber benchmark bar columns beside a translucent cryptographic shield on a dark grid" src="../../blog-art/terminal-bench-2.jpg"/>
+</div>
+<figcaption class="hero-caption">FIG 03 / MEASURED ABLATION LIFT: 0/3 TO 2/3 ON HARD DOCKERIZED TERMINAL-BENCH 2.0 TASKS.</figcaption>
+</figure>
+<article class="prose">
+<p>Anyone can record a polished three-minute video of an AI agent solving a toy problem. When we built Indra, we wanted to know one thing: does a self-healing harness actually move the needle on real, unforgiving engineering tasks?</p>
+<p>So we ran controlled ablations using the exact same models with and without Indra. Same prompts, same tasks, zero human hand-holding.</p>
+<h2>Test 1: Live Local Subprocess Suite</h2>
+<p>First, we ran an 8-task live coding and systems suite on an open-weight model (<code>meta/muse-ember-1.1:free</code>) at $0.00 API cost. Without a harness, the model did fine on straightforward tasks and stumbled on multi-step tool recovery. With Indra wrapped around it, every single task passed.</p>
+<div class="metrics-grid">
+<div class="metric-card">
+<div class="metric-kicker">Plain Model (No Harness)</div>
+<div class="metric-value">75.0%</div>
+<div class="metric-note">6/8 tasks passed, 8 tool errors, zero repeat-error protection.</div>
+</div>
+<div class="metric-card">
+<div class="metric-kicker">With Indra Harness</div>
+<div class="metric-value signal">100.0%</div>
+<div class="metric-note">8/8 passed (+25.0 pts), 25% fewer tool errors, 4/4 Skeptic auto-fixes.</div>
+</div>
+<div class="metric-card">
+<div class="metric-kicker">Time Saved</div>
+<div class="metric-value accent">1,560s</div>
+<div class="metric-note">21 repeat failures prevented automatically by the Failure Museum.</div>
+</div>
+</div>
+<h2>Test 2: Official Harbor Dockerized Terminal-Bench 2.0</h2>
+<p>Local suites are useful, but real credibility comes from isolated, third-party containers. We ran a 10-task slice of official Harbor <code>0.28.0</code> Dockerized <code>terminal-bench@2.0</code> (3 Easy, 4 Medium, 3 Hard) using free routed inference ($0.00 total spend).</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Metric (10-Task Slice)</th>
+<th>Baseline (No Harness)</th>
+<th>Indra Harness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="strong-cell">Overall Pass Rate (Strict)</td>
+<td>4 / 10 (40.0%)</td>
+<td class="signal-cell">5 / 10 (50.0%, +10.0 pts)</td>
+</tr>
+<tr>
+<td class="strong-cell">Excl. 900s Verifier Timeout</td>
+<td>4 / 10 (40.0%)</td>
+<td class="signal-cell">5 / 9 (55.6%)</td>
+</tr>
+<tr>
+<td class="strong-cell">Hard Tasks Passed</td>
+<td>0 / 3 (0.0%)</td>
+<td class="signal-cell">2 / 3 (66.7%)</td>
+</tr>
+<tr>
+<td class="strong-cell">Skeptic Catches / Auto-Fixes</td>
+<td>0 / 0</td>
+<td class="strong-cell">12 catches / 7 auto-fix loops</td>
+</tr>
+<tr>
+<td class="strong-cell">Failure Museum Preventions</td>
+<td>0</td>
+<td class="strong-cell">5 preventions (~340s saved)</td>
+</tr>
+<tr>
+<td class="strong-cell">Prompt Cache Hit Rate</td>
+<td>67.8%</td>
+<td class="strong-cell">74.7%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>That jump from <strong>0/3 to 2/3 on Hard tasks</strong> (passing both <code>fix-code-vulnerability</code> and <code>configure-git-webserver</code>) is our entire thesis in one number. On easy tasks, raw models are already decent. On hard, multi-step tasks where one silent error compounds into a dead end, the harness is the difference between a failed run and a shipped fix.</p>
+<h2>Where We Stand Today (Zero Hype)</h2>
+<p>We would rather earn trust with honest boundaries than oversell a slide deck. Here is exactly where Indra sits today:</p>
+<ul>
+<li><strong>Release stage:</strong> Indra is at <code>v1.8.0-rc.1</code>, MIT-licensed for single-user local execution, and primary on Windows x64 today.</li>
+<li><strong>Test coverage:</strong> Our full repository sweep passes 362 tests across 41 modules, and our targeted harness suite passes 93 tests in 6.71 seconds.</li>
+<li><strong>What we are not claiming yet:</strong> We do not claim SOC2 or ISO certifications yet, and hosted cloud APIs still receive whatever context you explicitly route to them unless you keep inference local.</li>
+</ul>
+<p>What we do have is a fast, open, verifiable harness that stops agents from failing silently and gives your engineering team cryptographic receipts for everything they execute.</p>
+<div class="cta-card">
+<h2>Want Indra Running on One Real Workflow?</h2>
+<p>We are onboarding a small batch of early teams for hands-on, single-workflow pilots with direct setup from our engineering team. If you have one messy internal workflow you want automated with full auditability and local control, let us build it with you.</p>
+<div class="cta-actions">
+<a class="btn-primary" href="../../#pilot-form">Book a 1-Workflow Pilot ↗</a>
+<a class="btn-ghost" href="https://github.com/Artyfowl1710/indra_Origo-Labs" rel="noopener" target="_blank">Star &amp; Run on GitHub ↗</a>
+<a class="btn-ghost" href="https://youtu.be/VaGPMDl_C1Q?si=ZFUnSe6nXm66lEL0" rel="noopener" target="_blank">Watch 3-Min Demo ↗</a>
+</div>
+</div>
+</article>
+<nav aria-label="Series navigation" class="series-nav"><a class="series-link" href="../inside-indra/">
+<span class="series-dir">← PREVIOUS · PART 02</span>
+<span class="series-name">Inside Indra: How We Built a Self-Healing Agent Harness</span>
+</a><a class="series-link align-right" href="../why-we-built-indra/">
+<span class="series-dir">NEXT IN SERIES · PART 04 →</span>
+<span class="series-name">Why We Built Indra</span>
+</a></nav>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<a href="../../">← Indra by Origo Labs</a>
+<a href="https://artyfowl1710.github.io/indra_Origo-Labs/" rel="noopener" target="_blank">Handbook ↗</a>
+</div>
+</footer>
+</body>
+</html>

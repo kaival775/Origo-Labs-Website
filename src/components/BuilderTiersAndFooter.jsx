@@ -1,12 +1,12 @@
+import { posts } from '../data/posts'
 import { FounderCard } from './FounderCard'
 import { BackToTop } from './ActionButtons'
 import { ContactForm } from './ContactForm'
 import React, { useState } from 'react'
-import { ArrowUpRight, Check, Terminal } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import {
   BRAND,
   DEPLOYMENT_TIERS,
-  ENGINEERING_NOTES,
   LINKS,
   NAV_SECTIONS,
   QUESTIONS,
@@ -256,8 +256,8 @@ export function BuilderTiersAndFooter() {
               </a>
             </div>
 
-            <div className="grid lg:grid-cols-3 gap-6">
-              {ENGINEERING_NOTES.map((note) => (
+            <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+              {posts.map((note) => (
                 <article key={note.id} className="studio-card-light overflow-hidden flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between px-4 py-2.5 bg-[#09090b] text-white font-mono-tech text-[10px]">
@@ -265,14 +265,7 @@ export function BuilderTiersAndFooter() {
                       <span className="text-[var(--accent-bright)]">{note.category}</span>
                     </div>
 
-                    <div className="h-24 bg-[#121218] relative overflow-hidden border-b border-zinc-200 p-4 flex items-end justify-between">
-                      <div className="absolute inset-0 opacity-30 bg-hatch-dark pointer-events-none" aria-hidden="true" />
-                      <Terminal className="w-6 h-6 text-[var(--accent-bright)] relative z-10" />
-                      <span className="font-mono-tech text-[10px] text-[var(--muted-dark)] relative z-10 truncate max-w-[75%]">
-                        {note.author}
-                      </span>
-                    </div>
-
+                    <img src={"./"+note.image} loading="lazy" alt="" className="w-full h-auto" />
                     <div className="p-6">
                       <h4 className="font-display font-extrabold text-lg uppercase tracking-tight text-[#09090b] mb-2.5 leading-snug">
                         {note.title}

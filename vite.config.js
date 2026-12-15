@@ -1,3 +1,4 @@
+import { renderArticle } from './article.mjs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { defineConfig } from 'vite'
@@ -18,7 +19,7 @@ export default defineConfig({
           if (!page) return res.writeHead(404).end('Article not found')
           if (path !== page.path) return res.writeHead(302,{Location:'/'+page.path}).end()
           res.setHeader('Content-Type','text/html; charset=utf-8')
-          res.end('<!doctype html>'+renderToStaticMarkup(createElement(Blog,{page,css:'/style.css?direct'})))
+          res.end(page.post ? renderArticle(page) : '<!doctype html>'+renderToStaticMarkup(createElement(Blog,{page,css:'/style.css?direct'})))
         } catch (error) { next(error) }
       })
     },

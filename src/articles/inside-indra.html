@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inside Indra: How We Built a Self-Healing Agent Harness | Indra by Origo Labs</title>
+<meta content="A deep dive into Indra's four-pillar architecture: Failure Museum, Skeptic verification loop, BYOM routing with session sanitization, and SQL-level RBAC." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg-dark: #09090b;
+  --bg-deep: #0e0e13;
+  --surface-dark: #121218;
+  --surface-dark-2: #191922;
+  --ink-light: #fafafa;
+  --prose: #c2c2ce;
+  --muted-dark: #a1a1aa;
+  --accent: #6c72ff;
+  --accent-bright: #9aa0ff;
+  --accent-strong: #4338ca;
+  --signal: #34d399;
+  --ember: #f59e0b;
+  --hairline: rgba(255, 255, 255, 0.12);
+  --hairline-soft: rgba(255, 255, 255, 0.08);
+  --font-sans: "TASA Orbiter", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(900px 520px at 78% -6%, rgba(108, 114, 255, 0.16), transparent 62%),
+    radial-gradient(640px 420px at 12% 18%, rgba(67, 56, 202, 0.10), transparent 60%),
+    var(--bg-dark);
+  color: var(--prose);
+  min-height: 100vh;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Top Blog Navigation matching origolabs.in/blog/ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 73px;
+  background: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.header-inner {
+  max-width: 1120px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink-light);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted-dark);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-left: 6px;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink-light);
+}
+
+.pill-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-dark);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  padding: 7px 8px 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.pill-cta:hover {
+  border-color: var(--accent-bright);
+  background: var(--surface-dark-2);
+  transform: translateY(-1px);
+}
+
+.pill-cta-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+
+/* Main Article Container */
+.article-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 28px 96px;
+}
+
+.back-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  margin-bottom: 24px;
+  transition: opacity 0.18s ease;
+}
+
+.back-eyebrow:hover {
+  opacity: 0.8;
+}
+
+.article-title {
+  font-size: clamp(2.45rem, 5.4vw, 4.65rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  color: var(--ink-light);
+  margin-bottom: 26px;
+}
+
+.accent-dot {
+  color: var(--accent-bright);
+}
+
+.article-lead {
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
+  line-height: 1.62;
+  color: var(--muted-dark);
+  max-width: 780px;
+  margin-bottom: 28px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(14, 14, 23, 0.93);
+  border: 1px solid rgba(166, 175, 255, 0.28);
+  color: #e1e2ff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 11px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--signal);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+}
+
+/* Cover Image */
+.hero-figure {
+  margin: 40px 0 52px;
+}
+
+.hero-frame {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--surface-dark);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.72);
+}
+
+.hero-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-caption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted-dark);
+  margin-top: 14px;
+  letter-spacing: 0.02em;
+}
+
+/* Editorial Prose matching origolabs.in/blog/terminal-bench-2/ */
+.prose {
+  max-width: 904px;
+}
+
+.prose p {
+  font-size: clamp(1.08rem, 1.45vw, 1.32rem);
+  line-height: 1.72;
+  color: var(--prose);
+  margin-bottom: 26px;
+}
+
+.prose strong {
+  color: var(--ink-light);
+  font-weight: 700;
+}
+
+.prose h2 {
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: var(--ink-light);
+  margin-top: 56px;
+  margin-bottom: 18px;
+}
+
+.prose h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-light);
+  margin-top: 34px;
+  margin-bottom: 12px;
+}
+
+.prose ul {
+  margin: 20px 0 28px;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.prose li {
+  position: relative;
+  padding-left: 22px;
+  font-size: clamp(1.04rem, 1.35vw, 1.22rem);
+  line-height: 1.65;
+  color: var(--prose);
+}
+
+.prose li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent-bright);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--surface-dark-2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e1e2ff;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Callout & Metric Cards */
+.callout-panel {
+  margin: 36px 0 42px;
+  padding: 28px 30px;
+  border-radius: 16px;
+  background: rgba(18, 18, 24, 0.92);
+  border: 1px solid rgba(154, 160, 255, 0.25);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+}
+
+.callout-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  margin-bottom: 12px;
+}
+
+.callout-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 34px 0 42px;
+}
+
+.metric-card {
+  background: var(--surface-dark);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 22px 20px;
+}
+
+.metric-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+  margin-bottom: 10px;
+}
+
+.metric-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--ink-light);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.metric-value.signal {
+  color: var(--signal);
+}
+
+.metric-value.accent {
+  color: var(--accent-bright);
+}
+
+.metric-note {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted-dark);
+}
+
+/* Comparison Table */
+.table-wrap {
+  margin: 32px 0 42px;
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-dark);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.98rem;
+}
+
+thead th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hairline);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+tbody td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--hairline-soft);
+  color: var(--prose);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody td.strong-cell {
+  color: var(--ink-light);
+  font-weight: 700;
+}
+
+tbody td.signal-cell {
+  color: var(--signal);
+  font-weight: 700;
+}
+
+/* Step Chip */
+.step-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--accent-strong);
+  border: 1px solid var(--accent);
+  color: #ffffff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+/* CTA Box */
+.cta-card {
+  margin-top: 64px;
+  padding: 36px 34px;
+  border-radius: 16px;
+  background:
+    radial-gradient(480px 260px at 90% 10%, rgba(108, 114, 255, 0.2), transparent 65%),
+    rgba(18, 18, 24, 0.96);
+  border: 1px solid rgba(154, 160, 255, 0.28);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.65);
+}
+
+.cta-card h2 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+}
+
+.cta-card p {
+  font-size: 1.08rem;
+  color: var(--muted-dark);
+  margin-bottom: 24px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent-strong);
+  border: 1px solid var(--accent);
+  color: #ffffff;
+  border-radius: 9999px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.15s ease, background 0.18s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #d4d4df;
+  border-radius: 9999px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent-bright);
+  color: #ffffff;
+}
+
+/* Series Navigation */
+.series-nav {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.series-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--surface-dark);
+  border: 1px solid var(--hairline-soft);
+  min-width: 240px;
+  flex: 1;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.series-link:hover {
+  border-color: rgba(154, 160, 255, 0.45);
+  background: var(--surface-dark-2);
+}
+
+.series-link.align-right {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.series-dir {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.series-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink-light);
+}
+
+/* Minimal Dark Blog Footer matching origolabs.in/blog/ */
+.site-footer {
+  border-top: 1px solid var(--hairline-soft);
+  padding: 36px 28px 48px;
+}
+
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-dark);
+}
+
+.footer-inner a:hover {
+  color: var(--ink-light);
+}
+
+@media (max-width: 640px) {
+  .brand-sub {
+    display: none;
+  }
+  .article-shell {
+    padding: 42px 20px 72px;
+  }
+  .callout-panel,
+  .cta-card {
+    padding: 24px 20px;
+  }
+}
+</style>
+<link href="../../indra.svg" rel="icon"/></head>
+<body>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="../../">
+<span class="brand-mark"><svg aria-hidden="true" fill="none" height="24" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<polygon fill="rgba(108,114,255,0.12)" points="12,2 21,7 21,17 12,22 3,17 3,7" stroke="#9aa0ff" stroke-width="1.6"></polygon>
+<polygon fill="none" points="12,6 17.5,9.2 17.5,14.8 12,18 6.5,14.8 6.5,9.2" stroke="#fafafa" stroke-width="1.2"></polygon>
+<circle cx="12" cy="12" fill="#34d399" r="2"></circle>
+</svg></span>
+<span>Indra</span>
+<span class="brand-sub">/ Origo Labs</span>
+</a>
+<nav aria-label="Primary" class="header-nav">
+<a class="nav-link" href="../../blog/">Blog</a>
+<a class="pill-cta" href="../../#download">
+<span>Get Indra</span>
+<span class="pill-cta-icon">↗</span>
+</a>
+</nav>
+</div>
+</header>
+<main class="article-shell">
+<a class="back-eyebrow" href="../../blog/">← ARCHITECTURE</a>
+<h1 class="article-title">Inside Indra: how we built a self-healing harness<span class="accent-dot">.</span></h1>
+<p class="article-lead">Models are replaceable engines. The harness is where reliability lives. A closer look at the four systems keeping Indra auditable and resilient.</p>
+<div class="meta-row">
+<span class="meta-badge"><span class="live-dot"></span>SERIES PART 02 OF 04</span>
+<span>ORIGO LABS</span>
+<span>·</span>
+<span>DEC 15, 2026</span>
+<span>·</span>
+<span>INDRA V1.8.0-RC.1</span>
+</div>
+<figure class="hero-figure">
+<div class="hero-frame">
+<img alt="Four glowing glassmorphic architecture nodes connected in a closed verification loop on a deep dark slate background" src="../../blog-art/inside-indra.jpg"/>
+</div>
+<figcaption class="hero-caption">FIG 02 / FOUR-PILLAR RUNTIME LOOP: FAILURE MUSEUM, SKEPTIC GATE, BYOM ROUTER, AND SHA-256 SEAL.</figcaption>
+</figure>
+<article class="prose">
+<p>Most agent frameworks treat the language model like an infallible brain and the runtime like a thin wrapper that shuttles JSON back and forth. When something goes sideways, the wrapper shrugs and dumps the error back onto your screen.</p>
+<p>We built <strong>Indra</strong> on the opposite premise: <strong>models are replaceable engines, and the harness is where reliability lives.</strong></p>
+<p>Indra is an open-source (MIT-licensed), local-first agent operating harness built on Nous Research's Hermes framework. Instead of betting everything on one model provider, we engineered four core systems inside the runtime that keep an agent from going off the rails.</p>
+<h2><span class="step-chip">01 / Failure Museum &amp; Circuit Breakers</span><br/>Never Step on the Same Rake Twice</h2>
+<p>Standard agents have the memory of a goldfish when it comes to tool errors. If a build fails because a port is locked, a path is malformed, or a flag does not exist on Windows, the agent will happily try four slightly different broken variations until it times out.</p>
+<p>Indra records every tool failure into a structured <strong>Failure Museum</strong> backed by local circuit breakers. Before a command runs, the harness checks whether that failure pattern has already burned time in past runs, injects the known recovery pattern, or blocks the dead end altogether. In our live local test suite, that single layer prevented <strong>21 repeat failures</strong> and saved <strong>1,560 seconds</strong> of wasted execution. Even inside strict containerized Docker benchmarks, it caught 5 repeat traps and saved roughly 340 seconds across 10 tasks.</p>
+<h2><span class="step-chip">02 / The Skeptic Gate</span><br/>Catching Confident Lies Before They Reach You</h2>
+<p>The most expensive bug in an AI agent is not a crash. It is a confident lie. A model edits three files, sees no immediate syntax error, and tells you everything is fixed while a subtle edge case is still broken.</p>
+<p>Indra places a fast <strong>Skeptic</strong> verification gate between the agent and the finish line. When the model tries to wrap up, the Skeptic inspects the actual workspace state against the original goal. If anything looks incomplete or unverified, it rejects the completion and triggers an automatic repair loop. In our official Dockerized <code>terminal-bench@2.0</code> slice, the Skeptic caught <strong>12 silent issues</strong> and triggered <strong>7 auto-fix loops</strong>, directly flipping two failing tasks (including a real code vulnerability fix and a SQLite truncation task) into clean passes.</p>
+<h2><span class="step-chip">03 / BYOM Routing &amp; Session Sanitization</span><br/>Swap Models Mid-Session Without Breaking Context</h2>
+<p>Teams should never be locked into one API vendor just because they built a workflow last month. Indra is Bring-Your-Own-Model (BYOM) from day one. You can route fast, routine steps to local servers via Ollama, <code>llama.cpp</code>, or vLLM in 0.08 seconds, and escalate complex reasoning steps to hosted cloud APIs.</p>
+<p>The catch with multi-model switching is that providers hate each other's history formats. Moving from a thinking model to a non-thinking model (or across two different reasoning providers) normally crashes the session. Indra's <code>session_sanitize</code> layer strips incompatible reasoning fields, closes orphaned tool calls, and hydrates conversation state cleanly from local SQLite across restarts.</p>
+<div class="metrics-grid">
+<div class="metric-card">
+<div class="metric-kicker">Measured Cloud Spend</div>
+<div class="metric-value signal">$1.23</div>
+<div class="metric-note">Across 1.90M tokens, 43 real sessions, and 838 messages across 10 models.</div>
+</div>
+<div class="metric-card">
+<div class="metric-kicker">Prompt Cache Hit Rate</div>
+<div class="metric-value accent">97.1%</div>
+<div class="metric-note">Measured on 588 open-weight model calls with deterministic prefix discipline.</div>
+</div>
+<div class="metric-card">
+<div class="metric-kicker">Local Dispatch Latency</div>
+<div class="metric-value">0.08s</div>
+<div class="metric-note">Local HTTP dispatch (~4 ms overhead) vs. 0.54s typical cloud round-trip.</div>
+</div>
+</div>
+<h2><span class="step-chip">04 / Local-First RBAC &amp; SHA-256 Proofs</span><br/>Auditability Built Into the Query Layer</h2>
+<p>If an agent touches real company files, "trust the prompt" is not security. Indra enforces document-level Role-Based Access Control (RBAC) directly at the SQL query layer before context ever reaches the model. In our verification suite, hybrid search completes in <strong>7.63 ms</strong> with zero unauthorized canary leaks across restricted documents.</p>
+<p>Temporary sessions stay strictly isolated by directory with path-traversal rejection, human-in-the-loop approval gates pause sensitive actions (even remotely over Telegram), and every completed run generates a cryptographic SHA-256 activity receipt.</p>
+<p>In Part 3, we stop talking architecture and show the exact numbers: what happens when you run the same models with and without Indra on official Dockerized benchmarks.</p>
+<div class="cta-card">
+<h2>See the measured benchmark proof</h2>
+<p>Part 3 breaks down our live local suite and official Harbor Dockerized Terminal-Bench results with zero cherry-picking.</p>
+<div class="cta-actions">
+<a class="btn-primary" href="../terminal-bench-2/">Read Part 3: Benchmarks Don't Lie →</a>
+<a class="btn-ghost" href="https://github.com/Artyfowl1710/indra_Origo-Labs" rel="noopener" target="_blank">Inspect Code on GitHub ↗</a>
+</div>
+</div>
+</article>
+<nav aria-label="Series navigation" class="series-nav"><a class="series-link" href="../the-agent-that-refused-to-stay-broken/">
+<span class="series-dir">← PREVIOUS · PART 01</span>
+<span class="series-name">The Agent That Refused to Stay Broken</span>
+</a><a class="series-link align-right" href="../terminal-bench-2/">
+<span class="series-dir">NEXT IN SERIES · PART 03 →</span>
+<span class="series-name">Benchmarks Don't Lie: +25 Pts Local, +10 Pts Terminal-Bench</span>
+</a></nav>
+</main>
+<footer class="site-footer">
+<div class="footer-inner">
+<a href="../../">← Indra by Origo Labs</a>
+<a href="https://artyfowl1710.github.io/indra_Origo-Labs/" rel="noopener" target="_blank">Handbook ↗</a>
+</div>
+</footer>
+</body>
+</html>

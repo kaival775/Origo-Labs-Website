@@ -43,7 +43,10 @@ console.log('Static content, proof records, structured data, local assets and na
 const blog = readFileSync('dist/blog/index.html','utf8')
 const links = new Set([...blog.matchAll(/href="\.\.\/(blog\/[^"]*)"/g)].map(m=>m[1]))
 assert.ok(links.has('blog/'))
-for (const slug of ['terminal-bench-2','session-continuity','document-access']) {
+const { posts } = await import('./src/data/posts.js')
+assert.equal(posts.length,4)
+assert.equal(links.size,9)
+for (const {id:slug} of posts) {
   assert.ok(links.has('blog/'+slug+'/'))
   assert.ok(html.includes('href="./blog/'+slug+'/"'))
 }
@@ -65,7 +68,7 @@ for (const path of links) {
   const page = readFileSync('dist/'+path+'index.html','utf8')
   const data = JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])
   assert.ok(data.headline && data.description)
-  if(data['@type']==='BlogPosting') assert.ok(page.includes('<article>'))
+  if(data['@type']==='BlogPosting') assert.ok(page.includes('<article class="prose">'))
   if(app.url) {
     assert.equal(data.url,new URL(path,app.url).href)
     assert.ok(readFileSync('dist/sitemap.xml','utf8').includes(data.url.replaceAll('&','&amp;')))
