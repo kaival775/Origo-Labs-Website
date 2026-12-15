@@ -56,7 +56,7 @@ export function HeroCompletion({ paused }) {
   return (
     <span ref={line} className="hero-completion">
       <span className="sr-only">{phrases[0]}</span>
-      <span aria-hidden="true" className="hero-typing">
+      <span key={phrase} aria-hidden="true" className="hero-typing">
         <span className={frame && !paused ? 'hero-typed' : undefined}>{phrase.slice(0, count)}</span>
         {count > phrase.indexOf(' ') && !frame?.deleting && <span className="hero-suggestion">{phrase.slice(count)}</span>}
       </span>

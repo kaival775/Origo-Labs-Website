@@ -564,6 +564,17 @@ main#main { overflow-x: clip }
 .hero-completion { text-align: left }
 @media (max-width:960px) { .hero-completion { text-align:center } }
 .hero-completion::before { content: "learns from failure."; visibility: hidden }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-typing {
+    animation: hero-phrase-enter 420ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes hero-phrase-enter {
+  from { opacity: 0; transform: translateY(.22em); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .hero-suggestion { opacity: .4 }
 .hero-typed { position: relative }
 .hero-typed::after {
