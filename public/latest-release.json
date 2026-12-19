@@ -1,0 +1,64 @@
+{
+  "tag_name": "v1.8.0-rc.1",
+  "name": "Indra 1.8.0-rc.1 - Windows x64 candidate",
+  "prerelease": true,
+  "published_at": "2026-11-02T18:47:31Z",
+  "html_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/tag/v1.8.0-rc.1",
+  "assets": [
+    {
+      "name": "EDIT-NOTES.txt",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/EDIT-NOTES.txt",
+      "size": 1460
+    },
+    {
+      "name": "English-voiceover.srt",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/English-voiceover.srt",
+      "size": 5179
+    },
+    {
+      "name": "English-voiceover.txt",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/English-voiceover.txt",
+      "size": 3454
+    },
+    {
+      "name": "Formal-audio-placement.json",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/Formal-audio-placement.json",
+      "size": 2675
+    },
+    {
+      "name": "Indra-1.8.0-rc.1-windows-x64-portable.zip",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/Indra-1.8.0-rc.1-windows-x64-portable.zip",
+      "size": 385174224
+    },
+    {
+      "name": "Indra-real-footage-3min.mp4",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/Indra-real-footage-3min.mp4",
+      "size": 28737578
+    },
+    {
+      "name": "Indra-Setup-1.8.0-rc.1.exe",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/Indra-Setup-1.8.0-rc.1.exe",
+      "size": 371725944
+    },
+    {
+      "name": "Indra-X-Launch-Trailer-75s.mp4",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/Indra-X-Launch-Trailer-75s.mp4",
+      "size": 24605106
+    },
+    {
+      "name": "INSTALL-FIRST.txt",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/INSTALL-FIRST.txt",
+      "size": 1542
+    },
+    {
+      "name": "MEDIA-VERIFICATION.json",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/MEDIA-VERIFICATION.json",
+      "size": 5861
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v1.8.0-rc.1/SHA256SUMS.txt",
+      "size": 927
+    }
+  ]
+}

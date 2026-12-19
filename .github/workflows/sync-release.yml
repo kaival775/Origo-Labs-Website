@@ -1,0 +1,60 @@
+name: Sync latest Indra release
+
+on:
+  repository_dispatch:
+    types: [indra-release]
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch latest Indra release metadata
+        run: |
+          mkdir -p public
+          curl -fsSL \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/Artyfowl1710/indra_Origo-Labs/releases?per_page=1" \
+            | node -e '
+              const fs = require("fs");
+              const raw = JSON.parse(fs.readFileSync(0, "utf8"));
+              const item = Array.isArray(raw) ? raw[0] : raw;
+              if (!item || !item.tag_name) {
+                console.error("No release found in GitHub API response");
+                process.exit(1);
+              }
+              const trimmed = {
+                tag_name: item.tag_name,
+                name: item.name || "",
+                prerelease: Boolean(item.prerelease),
+                published_at: item.published_at || "",
+                html_url: item.html_url || "",
+                assets: (Array.isArray(item.assets) ? item.assets : []).map((a) => ({
+                  name: a.name,
+                  browser_download_url: a.browser_download_url,
+                  size: a.size,
+                })),
+              };
+              fs.writeFileSync("public/latest-release.json", JSON.stringify(trimmed, null, 2) + "\n");
+              console.log("Wrote public/latest-release.json for", trimmed.tag_name, trimmed.name);
+            '
+
+      - name: Commit & push if changed
+        run: |
+          if git diff --quiet public/latest-release.json && [ -z "$(git ls-files --others --exclude-standard public/latest-release.json)" ]; then
+            echo "No release changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/latest-release.json
+          TAG=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("public/latest-release.json","utf8")).tag_name)')
+          git commit -m "chore(release): sync latest Indra release (${TAG})"
+          git push

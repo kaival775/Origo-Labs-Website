@@ -15,6 +15,7 @@ import {
   FileCode2,
 } from 'lucide-react'
 import { BRAND } from '../data/indraData'
+import { useLatestRelease } from '../context/ReleaseContext'
 import { IndraLogoMark } from './Primitives'
 
 const HERO_SCENARIOS = [
@@ -133,6 +134,7 @@ function WorkbenchReveal({ children }) {
 }
 
 export function HeroSection({ onOpenDemo }) {
+  const release = useLatestRelease()
   const [paused, setPaused] = useState(false)
   const [scenarioIdx, setScenarioIdx] = useState(0)
   const [approvedDemo, setApprovedDemo] = useState(false)
@@ -167,7 +169,9 @@ export function HeroSection({ onOpenDemo }) {
               <span className="text-[var(--accent-bright)]">01</span>
               <span className="text-white">{BRAND.fullName}</span>
               <span className="text-white/25">·</span>
-              <span className="text-[var(--accent-bright)]">{BRAND.tag}</span>
+              <span className="text-[var(--accent-bright)]">
+                {release.tag}{release.codename ? ` · ${release.codename}` : ''}
+              </span>
               <span className="w-2 h-2 rounded-full bg-[var(--signal)] animate-blink-dot" />
             </div>
 

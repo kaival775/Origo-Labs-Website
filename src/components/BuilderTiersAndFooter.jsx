@@ -7,11 +7,13 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import {
   BRAND,
   DEPLOYMENT_TIERS,
+  formatReleaseSize,
   LINKS,
   NAV_SECTIONS,
   QUESTIONS,
   SOUL_CHARTER,
 } from '../data/indraData'
+import { useLatestRelease } from '../context/ReleaseContext'
 import {
   FullWidthCta,
   IndraLogoMark,
@@ -21,6 +23,7 @@ import {
 } from './Primitives'
 
 export function BuilderTiersAndFooter() {
+  const release = useLatestRelease()
   const [tierMode, setTierMode] = useState('openSource')
   const activeTiers = DEPLOYMENT_TIERS[tierMode]
 
@@ -297,17 +300,62 @@ export function BuilderTiersAndFooter() {
         <div className="max-w-[1380px] mx-auto">
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-6">
-              <SectionLabel index="11">WINDOWS x64 / {BRAND.tag}</SectionLabel>
+              <SectionLabel index="11">
+                WINDOWS x64 / {release.tag}{release.codename ? ` — ${release.codename.toUpperCase()}` : ''}
+              </SectionLabel>
               <h2 className="kyma-h2 text-white">
                 TRY INDRA ON <span className="text-[var(--accent-bright)]">WINDOWS.</span>
               </h2>
               <p className="text-base text-[var(--muted-dark)] leading-relaxed">
-                Verify <strong className="text-white">SHA256SUMS.txt</strong> before running the unsigned RC.1 installer.
+                Verify <strong className="text-white">SHA256SUMS.txt</strong> before running the {release.tag} {release.isPrerelease ? 'unsigned candidate' : ''} installer.
               </p>
 
-              <FullWidthCta href={LINKS.release} target="_blank" rel="noreferrer" prefix="EXE">
-                Windows release & checksums
+              <FullWidthCta
+                href={release.installer?.url || release.releaseUrl}
+                target="_blank"
+                rel="noreferrer"
+                prefix="EXE"
+              >
+                {release.installer
+                  ? `Download ${release.tag}${release.codename ? ` · ${release.codename}` : ''}${formatReleaseSize(release.installer.size) ? ` (${formatReleaseSize(release.installer.size)})` : ''}`
+                  : `Windows release ${release.tag} & checksums`}
               </FullWidthCta>
+
+              {(release.portable || release.vsix) && (
+                <div className="flex flex-wrap gap-2 font-mono-tech text-xs">
+                  {release.portable && (
+                    <a
+                      href={release.portable.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-dark)] border border-white/10 text-white hover:border-[var(--accent-bright)] transition-colors"
+                    >
+                      <span>Portable ZIP{formatReleaseSize(release.portable.size) ? ` (${formatReleaseSize(release.portable.size)})` : ''}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent-bright)]" />
+                    </a>
+                  )}
+                  {release.vsix && (
+                    <a
+                      href={release.vsix.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-dark)] border border-white/10 text-white hover:border-[var(--accent-bright)] transition-colors"
+                    >
+                      <span>VS Code Extension (.vsix)</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent-bright)]" />
+                    </a>
+                  )}
+                  <a
+                    href={release.releaseUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-dark)] border border-white/10 text-[var(--muted-dark)] hover:text-white hover:border-white/30 transition-colors"
+                  >
+                    <span>Release notes</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
 
               <ol className="space-y-2.5 pt-2 list-none p-0">
                 {[
@@ -350,7 +398,7 @@ export function BuilderTiersAndFooter() {
                 </span>
               </div>
               <p className="text-sm text-[var(--muted-light)] leading-relaxed max-w-sm">
-                {BRAND.tag} · MIT open source · Windows x64<br />
+                {release.tag}{release.codename ? ` (${release.codename})` : ''} · MIT open source · Windows x64<br />
                 SPIT Mumbai · Mihir Khatri, Kaivalya Sonawane &amp; Divya Pandey
               </p>
               <p className="text-sm text-[var(--muted-light)] leading-relaxed max-w-sm">
@@ -385,8 +433,8 @@ export function BuilderTiersAndFooter() {
               <ul className="space-y-2 list-none p-0 m-0 font-mono-tech text-xs">
                 <li><a href={BRAND.repo} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">GitHub ↗</a></li>
                 <li><a href={BRAND.handbookUrl} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">Handbook ↗</a></li>
-                <li><a href={LINKS.release} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">Release {BRAND.tag} ↗</a></li>
-                <li><a href={LINKS.sha256} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">SHA256SUMS ↗</a></li>
+                <li><a href={release.releaseUrl} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">Release {release.tag} ↗</a></li>
+                <li><a href={release.sha256Url} target="_blank" rel="noreferrer" className="hover:text-[var(--accent-strong)] transition-colors">SHA256SUMS ↗</a></li>
               </ul>
             </div>
 

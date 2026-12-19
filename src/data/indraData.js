@@ -80,6 +80,74 @@ export const LINKS = {
   recordedRun: `${BRAND.repo}/tree/${BRAND.tag}/examples/recorded-run`,
 }
 
+export const GITHUB_RELEASES_API = 'https://api.github.com/repos/Artyfowl1710/indra_Origo-Labs/releases?per_page=1'
+
+// Alphabetical Sanskrit codename map (fallback if a release title doesn't already include one).
+export const RELEASE_CODENAMES = {
+  'v1.8.0-rc.2': 'Setu',
+  'v1.8.0': 'Vajra',
+  'v1.9.0': 'Drishti',
+  'v2.0.0': 'Tejas',
+}
+
+export const DEFAULT_RELEASE = {
+  tag: BRAND.tag,
+  codename: RELEASE_CODENAMES[BRAND.tag] || '',
+  name: `Indra ${BRAND.tag}`,
+  isPrerelease: BRAND.tag.includes('-'),
+  publishedAt: '',
+  releaseUrl: LINKS.release,
+  sha256Url: LINKS.sha256,
+  filmUrl: LINKS.film,
+  xTrailerUrl: LINKS.xTrailer,
+  installer: null,
+  portable: null,
+  vsix: null,
+}
+
+export function extractCodename(tag, title) {
+  const cleanTitle = String(title || '').trim()
+  const match = cleanTitle.match(/[—–-]\s*([A-Za-z][A-Za-z0-9 ]{1,24})\s*$/)
+  if (match && !/^rc\.?\d+$/i.test(match[1].trim())) {
+    return match[1].trim()
+  }
+  return RELEASE_CODENAMES[tag] || ''
+}
+
+export function formatReleaseSize(bytes) {
+  if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return ''
+  const mb = bytes / (1024 * 1024)
+  return mb >= 1 ? `${mb.toFixed(mb >= 10 ? 0 : 1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`
+}
+
+export function parseGitHubRelease(raw) {
+  const tag = String(raw?.tag_name || BRAND.tag).trim() || BRAND.tag
+  const assets = Array.isArray(raw?.assets) ? raw.assets : []
+  const pick = (predicate) => {
+    const found = assets.find((a) => a?.name && a?.browser_download_url && predicate(String(a.name).toLowerCase()))
+    return found ? { name: String(found.name), url: String(found.browser_download_url), size: Number(found.size || 0) } : null
+  }
+  const sha = pick((n) => n === 'sha256sums.txt')
+  const film = pick((n) => n.includes('real-footage') && n.endsWith('.mp4'))
+  const trailer = pick((n) => n.includes('trailer') && n.endsWith('.mp4'))
+
+  return {
+    tag,
+    codename: extractCodename(tag, raw?.name),
+    name: String(raw?.name || `Indra ${tag}`),
+    isPrerelease: Boolean(raw?.prerelease ?? tag.includes('-')),
+    publishedAt: String(raw?.published_at || ''),
+    releaseUrl: String(raw?.html_url || `${BRAND.repo}/releases/tag/${tag}`),
+    sha256Url: sha?.url || `${BRAND.repo}/releases/download/${tag}/SHA256SUMS.txt`,
+    // Keep existing v1.8.0-rc.1 demo film URLs if a newer release skips re-uploading videos.
+    filmUrl: film?.url || LINKS.film,
+    xTrailerUrl: trailer?.url || LINKS.xTrailer,
+    installer: pick((n) => n.startsWith('indra-setup-') && n.endsWith('.exe')),
+    portable: pick((n) => n.endsWith('-portable.zip')),
+    vsix: pick((n) => n.endsWith('.vsix')),
+  }
+}
+
 export const NAV_SECTIONS = [
   { id: 'overview', index: '01', label: 'Overview' },
   { id: 'architecture', index: '02', label: 'Architecture' },

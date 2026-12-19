@@ -11,6 +11,7 @@ import { WorkbenchAndWorkflow } from './src/components/WorkbenchAndWorkflow'
 import { ProofAndVerification } from './src/components/ProofAndVerification'
 import { BuilderTiersAndFooter } from './src/components/BuilderTiersAndFooter'
 import { DemoModal, ImageZoomModal } from './src/components/Modals'
+import { ReleaseProvider } from './src/context/ReleaseContext'
 
 // Exported for SSR build.mjs structured data (SoftwareApplication + FAQPage)
 export const repo = BRAND.repo
@@ -48,7 +49,7 @@ export default function App() {
   const openImage = (file, caption) => setZoomImage({ file, caption })
 
   return (
-    <>
+    <ReleaseProvider>
       <a className="skip-link" href="#architecture">
         Skip to content
       </a>
@@ -72,7 +73,7 @@ export default function App() {
 
       <DemoModal open={demoOpen} onClose={() => setDemoOpen(false)} />
       <ImageZoomModal imageState={zoomImage} onClose={() => setZoomImage(null)} />
-    </>
+    </ReleaseProvider>
   )
 }
 

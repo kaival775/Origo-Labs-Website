@@ -2,7 +2,10 @@ import React, { useEffect, useRef } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { LINKS } from '../data/indraData'
 
+import { useLatestRelease } from '../context/ReleaseContext'
+
 export function DemoModal({ open, onClose }) {
+  const release = useLatestRelease()
   const ref = useRef(null)
 
   useEffect(() => {
@@ -65,7 +68,7 @@ export function DemoModal({ open, onClose }) {
           </div>
           <div className="flex flex-wrap gap-2.5">
             <a
-              href={LINKS.film}
+              href={release.filmUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--accent)] text-white font-mono-tech text-xs font-bold hover:bg-[var(--accent-strong)]"
@@ -74,7 +77,7 @@ export function DemoModal({ open, onClose }) {
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <a
-              href={LINKS.xTrailer}
+              href={release.xTrailerUrl}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/20 text-white font-mono-tech text-xs hover:border-[var(--accent)]"

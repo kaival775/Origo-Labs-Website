@@ -6,7 +6,8 @@ import { DownloadLink } from './ActionButtons'
 import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import { BRAND, LINKS, NAV_SECTIONS } from '../data/indraData'
+import { BRAND, NAV_SECTIONS } from '../data/indraData'
+import { useLatestRelease } from '../context/ReleaseContext'
 import { IndraLogoMark } from './Primitives'
 
 function PrimaryLink({ href, children }) {
@@ -22,6 +23,7 @@ function PrimaryLink({ href, children }) {
 }
 
 export function Navbar() {
+  const release = useLatestRelease()
   const [menuOpen, setMenuOpen] = useState(false)
   const reducedMotion = useReducedMotion()
   const [clock, setClock] = useState('IST · INDIA')
@@ -84,7 +86,7 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <DownloadLink compact>Get {BRAND.tag}</DownloadLink>
+            <DownloadLink compact>Get {release.tag}</DownloadLink>
 
             <span className="w-[92px]" aria-hidden="true" />
           </div>
@@ -190,8 +192,8 @@ export function Navbar() {
                         {[
                           ['GitHub Source', BRAND.repo],
                           ['Handbook', BRAND.handbookUrl],
-                          ['Release RC.1', LINKS.release],
-                          ['SHA256SUMS', LINKS.sha256],
+                          [`Release ${release.codename || release.tag}`, release.releaseUrl],
+                          ['SHA256SUMS', release.sha256Url],
                           ['LinkedIn', BRAND.founder.linkedin],
                         ].map(([label, href]) => (
                           <a
@@ -211,7 +213,7 @@ export function Navbar() {
                 </div>
 
                 <div className="relative z-10 border-t border-white/10 pt-4 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] text-[var(--muted-dark)]">
-                  <span>WINDOWS x64 CANDIDATE · {BRAND.tag} · MIT LICENSE</span>
+                  <span>WINDOWS x64 {release.isPrerelease ? 'CANDIDATE' : 'RELEASE'} · {release.tag}{release.codename ? ` (${release.codename.toUpperCase()})` : ''} · MIT LICENSE</span>
                   <span>LOCAL-FIRST · LOOPBACK DEFAULT · APPROVAL-FIRST</span>
                 </div>
               </div>

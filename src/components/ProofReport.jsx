@@ -3,6 +3,7 @@ import { scopes, percent, cacheShare } from '../data/benchmark'
 import React from 'react'
 import { ArrowUpRight, ChevronDown, Play } from 'lucide-react'
 import { BRAND, LINKS } from '../data/indraData'
+import { useLatestRelease } from '../context/ReleaseContext'
 import { comparison, records, snapshot as s } from '../data/proof'
 import { SectionLabel } from './Primitives'
 
@@ -31,6 +32,7 @@ function Meter({ label, value, max, unit = '' }) {
 }
 
 export function ProofReport() {
+  const release = useLatestRelease()
   return (
     <section id="recorded-run" className="arch-grid arch-section bg-[var(--bg-dark)] text-white py-20 sm:py-28 border-b border-white/10">
       <div className="max-w-[1380px] mx-auto">
@@ -94,7 +96,7 @@ export function ProofReport() {
         </table>
         <div className="proof-editions">
           <article className="scroll-panel">
-            <small>Available · MIT · {BRAND.tag}</small>
+            <small>Available · MIT · {release.tag}{release.codename ? ` · ${release.codename}` : ''}</small>
             <h3>Local Workstation</h3>
             <p>Free for Windows x64. Bring your own model, run parallel tasks, schedule jobs and connect Telegram or Slack.</p>
             <p>The latest source adds saved-session recovery and local document access rules. Cloud providers may charge for usage.</p>
