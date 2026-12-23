@@ -80,7 +80,7 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
                   </span>
                   <button
                     type="button"
-                    onClick={() => onOpenImage('projects.webp', 'Actual Indra Projects & Goal UI')}
+                    onClick={() => onOpenImage('projects.webp', 'Indra v2.0.0-setu — Local AI (indra-k2-horizon) on pulsepay-checkout')}
                     className="font-mono-tech text-[10px] text-[var(--muted-dark)] hover:text-white inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>RAW UI</span>
@@ -150,7 +150,7 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
                   </span>
                   <button
                     type="button"
-                    onClick={() => onOpenImage('retrieval.webp', 'Actual Indra Offline Retrieval UI')}
+                    onClick={() => onOpenImage('knowledge.webp', 'Indra v2.0.0-setu — Knowledge Vault FLAT500 Cited Search (5.35 ms)')}
                     className="font-mono-tech text-[10px] text-[var(--muted-dark)] hover:text-white inline-flex items-center gap-1 cursor-pointer"
                   >
                     <span>RAW UI</span>
@@ -260,10 +260,26 @@ export function WorkbenchAndWorkflow({ onOpenImage }) {
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
-                      onClick={() => onOpenImage('artifacts.webp', 'Indra Artifact Subsystem UI')}
+                      onClick={() => onOpenImage('artifacts.webp', 'Indra v2.0.0-setu — Real VS Code Side-by-Side Diff (Accept All / Reject All)')}
                       className="font-mono-tech text-[10px] text-[var(--muted-dark)] hover:text-white inline-flex items-center gap-1 cursor-pointer"
                     >
-                      <span>ARTIFACTS</span>
+                      <span>VS CODE DIFF</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOpenImage('voice-ember.webp', 'Indra v2.0.0-setu — Live Docker Sandbox Container (/root/demo/fibonacci.rs)')}
+                      className="font-mono-tech text-[10px] text-[var(--muted-dark)] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>DOCKER</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onOpenImage('audit-ledger.webp', 'Indra v2.0.0-setu — Signed SHA-256 + Ed25519 Activity Ledger (432 events)')}
+                      className="font-mono-tech text-[10px] text-[var(--muted-dark)] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>AUDIT</span>
                       <ArrowUpRight className="w-3 h-3" />
                     </button>
                   </div>

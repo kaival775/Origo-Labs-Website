@@ -13,7 +13,7 @@ export function ContinuityPanel() {
   const { icon:Icon, title, detail } = access[tier]
   return (
     <section id="continuity" aria-labelledby="continuity-title" className="mt-16 border-t border-white/10 pt-12">
-      <p className="font-mono-tech text-xs text-[var(--accent-bright)]">SOURCE UPDATE / PHASES 4A + 4C</p>
+      <p className="font-mono-tech text-xs text-[var(--accent-bright)]">v2.0.0-SETU · CONTINUITY &amp; DUAL RBAC</p>
       <h2 id="continuity-title" className="kyma-h2 mt-5">Keep the conversation.<br/><span className="text-[var(--accent-bright)]">Control the context.</span></h2>
       <div className="grid lg:grid-cols-2 gap-6 mt-9">
         <div className="scroll-panel flex flex-col gap-7 justify-center lg:pr-10">
@@ -28,7 +28,7 @@ export function ContinuityPanel() {
           </div>)}
           <div className="flex gap-4 flex-wrap text-sm text-[var(--accent-bright)]">
           <a className="hover:underline" href="./blog/inside-indra/">Inside Indra ↗</a>
-          <a className="inline-flex items-center gap-2 text-sm text-[var(--accent-bright)] hover:underline" href={BRAND.repo+'/blob/main/CHANGELOG_PHASES_1_4C.md'}>Read the source changelog <ArrowUpRight size={16}/></a>
+          <a className="inline-flex items-center gap-2 text-sm text-[var(--accent-bright)] hover:underline" href={BRAND.repo+'/blob/main/RELEASE_NOTES.md'}>Read Setu release notes <ArrowUpRight size={16}/></a>
           </div>
         </div>
         <div className="studio-card p-5 sm:p-8">

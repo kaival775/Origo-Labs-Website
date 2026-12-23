@@ -74,7 +74,7 @@ export function ProofReport() {
           <div className="scroll-panel">
             <h3>The self-healing harness</h3>
             <p>See how Indra stops broken tool loops, recovers a partial write and rejects changes that fail its checks.</p>
-            <a href={LINKS.video} target="_blank" rel="noreferrer"><Play size={16} /> Watch the 3-minute demo</a>
+            <a href="./indra-v2-demo.mp4" target="_blank" rel="noreferrer"><Play size={16} /> Watch the 5-minute demo</a>
             <a href={BRAND.repo} target="_blank" rel="noreferrer">Explore the source <ArrowUpRight size={16} /></a>
           </div>
           <div>
@@ -98,8 +98,8 @@ export function ProofReport() {
           <article className="scroll-panel">
             <small>Available · MIT · {release.tag}{release.codename ? ` · ${release.codename}` : ''}</small>
             <h3>Local Workstation</h3>
-            <p>Free for Windows x64. Bring your own model, run parallel tasks, schedule jobs and connect Telegram or Slack.</p>
-            <p>The latest source adds saved-session recovery and local document access rules. Cloud providers may charge for usage.</p>
+            <p>Free for Windows x64. Run local models (llama.cpp, Ollama, vLLM, K2-Horizon-3.7B v2) or cloud APIs with VS Code Companion, Docker Sandbox, 27 bundled skills, Automations, Event Hooks, and 95 MCP tool connectors.</p>
+            <p>v2.0.0-setu includes Nexus &amp; Proof, Peers federation, Ed25519 + SHA-256 audit logs, Dual RBAC, Ask / Allow / Turbo modes, multi-language UI, Dark &amp; Light themes, and channels (Telegram, Discord, Slack, WhatsApp, Signal, Email, Teams, Google Chat).</p>
             <a href="#download">Get Indra <ArrowUpRight size={16} /></a>
           </article>
           <article className="scroll-panel">

@@ -43,7 +43,7 @@ export function IntegrationMap() {
       </div>
       <div className="integration-links">
         <a href="#pilot-form">Get setup help <ArrowUpRight size={16} /></a>
-        <a href={LINKS.guide + 'providers.md'} target="_blank" rel="noreferrer">Provider guide <ArrowUpRight size={16} /></a>
+        <a href={LINKS.localModels} target="_blank" rel="noreferrer">Local models guide <ArrowUpRight size={16} /></a>
       </div>
     </div>
   )

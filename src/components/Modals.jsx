@@ -1,41 +1,91 @@
-import React, { useEffect, useRef } from 'react'
-import { ArrowUpRight, X } from 'lucide-react'
-import { LINKS } from '../data/indraData'
+import React, { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, Film, Play, X } from 'lucide-react'
 
-import { useLatestRelease } from '../context/ReleaseContext'
+const DEMO_TABS = [
+  {
+    id: 'ad',
+    label: '44s Launch Film',
+    src: './indra-launch-ad.mp4',
+    poster: './formal-video-poster.jpg',
+    title: 'Indra v2.0.0-setu — 44s Launch Film',
+    description:
+      'Beat-synced launch cut featuring real footage of local inference, VS Code diffs, Docker isolation, signed audit ledger, Nexus & Proof, Telegram remote (blurred), and Peers.',
+    ctaLabel: 'OPEN FULL-RES LAUNCH FILM',
+  },
+  {
+    id: 'full',
+    label: '5m 26s Full Demo',
+    src: './indra-v2-demo.mp4',
+    poster: './voice-teal.webp',
+    title: 'Indra v2.0.0-setu — Full Narrated Walkthrough (5m 26s)',
+    description:
+      'End-to-end narrated walkthrough: PulsePay Checkout local AI, VS Code side-by-side diff, Knowledge Vault & Dual RBAC, Models & Auto Routing, Audit Trail, Nexus & Proof, live Docker Rust execution, Telegram pairing, Peers, 95 MCP tools, languages, and themes.',
+    ctaLabel: 'OPEN FULL DEMO MP4',
+  },
+]
 
 export function DemoModal({ open, onClose }) {
-  const release = useLatestRelease()
+  const [activeTab, setActiveTab] = useState('ad')
   const ref = useRef(null)
+  const videoRef = useRef(null)
+  const current = DEMO_TABS.find((t) => t.id === activeTab) || DEMO_TABS[0]
 
   useEffect(() => {
     const dialog = ref.current
     if (!dialog) return
     if (open && !dialog.open) {
       dialog.showModal()
-      const video = dialog.querySelector('video')
+      const video = videoRef.current
       if (video) {
         video.currentTime = 0
         video.play().catch(() => {})
       }
     } else if (!open && dialog.open) {
-      const video = dialog.querySelector('video')
+      const video = videoRef.current
       if (video) video.pause()
       dialog.close()
     }
   }, [open])
 
+  function handleSelectTab(tabId) {
+    setActiveTab(tabId)
+    requestAnimationFrame(() => {
+      const video = videoRef.current
+      if (!video) return
+      video.currentTime = 0
+      video.load()
+      video.play().catch(() => {})
+    })
+  }
+
   return (
     <dialog
       ref={ref}
       onClose={onClose}
-      aria-label="Indra real footage preview"
+      aria-label="Indra v2.0.0-setu real footage demo"
       className="indra-dialog"
     >
-      <div className="flex items-center justify-between px-5 py-3.5 bg-[var(--surface-dark)] border-b border-white/15">
-        <span className="font-mono-tech text-xs text-[var(--accent-bright)]">
-          REAL RECORDED FOOTAGE · VOICE UI CLIP &amp; FULL DEMO LINKS
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[var(--surface-dark)] border-b border-white/15">
+        <div className="flex items-center gap-2">
+          <span className="font-mono-tech text-xs text-[var(--accent-bright)] mr-2 hidden sm:inline">
+            REAL RECORDED FOOTAGE · v2.0.0-SETU
+          </span>
+          {DEMO_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => handleSelectTab(tab.id)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-mono-tech text-[11px] border transition-colors cursor-pointer ${
+                activeTab === tab.id
+                  ? 'bg-[var(--accent)] border-[var(--accent)] text-white font-bold'
+                  : 'bg-white/5 border-white/15 text-[var(--muted-dark)] hover:text-white'
+              }`}
+            >
+              {tab.id === 'ad' ? <Film className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </div>
         <button
           type="button"
           onClick={onClose}
@@ -48,41 +98,33 @@ export function DemoModal({ open, onClose }) {
 
       <div className="p-5 sm:p-6 space-y-5">
         <video
+          key={current.id}
+          ref={videoRef}
           controls
-          muted
           playsInline
-          preload="none"
-          poster="./voice-teal.webp"
-          src="./voice-interface-real.mp4"
+          preload="metadata"
+          poster={current.poster}
+          src={current.src}
           className="w-full aspect-video bg-black border border-white/15"
         />
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
-          <div className="max-w-lg">
+          <div className="max-w-xl">
             <div className="font-display font-bold text-base text-white">
-              Voice interface preview (8s silent clip from real workbench)
+              {current.title}
             </div>
-            <p className="text-xs text-[var(--muted-dark)] m-0 mt-1">
-              Watch the complete 3-minute narrated desktop + Docker + checkout repair film via the GitHub release asset below.
+            <p className="text-xs text-[var(--muted-dark)] m-0 mt-1 leading-relaxed">
+              {current.description}
             </p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <a
-              href={release.filmUrl}
+              href={current.src}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[var(--accent)] text-white font-mono-tech text-xs font-bold hover:bg-[var(--accent-strong)]"
             >
-              <span>WATCH 3-MIN DEMO MP4</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-            <a
-              href={release.xTrailerUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/20 text-white font-mono-tech text-xs hover:border-[var(--accent)]"
-            >
-              <span>75s TRAILER</span>
+              <span>{current.ctaLabel}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
