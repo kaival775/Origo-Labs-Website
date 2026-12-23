@@ -1,29 +1,24 @@
 {
-  "tag_name": "v2.0.0-setu",
-  "name": "Indra Setu 2.0.0-setu (Windows x64)",
+  "tag_name": "v2.0.1-setu",
+  "name": "Indra Setu 2.0.1-setu",
   "prerelease": false,
-  "published_at": "2026-12-21T19:04:57Z",
-  "html_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/tag/v2.0.0-setu",
+  "published_at": "2026-12-23T12:28:19Z",
+  "html_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/tag/v2.0.1-setu",
   "assets": [
     {
-      "name": "Indra-2.0.0-setu-windows-x64-portable.zip",
-      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v2.0.0-setu/Indra-2.0.0-setu-windows-x64-portable.zip",
-      "size": 365364198
+      "name": "indra-setu-2.0.1-setu-source-bundle.zip",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v2.0.1-setu/indra-setu-2.0.1-setu-source-bundle.zip",
+      "size": 116926069
     },
     {
-      "name": "indra-setu-2.0.0-setu-source-bundle.zip",
-      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v2.0.0-setu/indra-setu-2.0.0-setu-source-bundle.zip",
-      "size": 116377594
-    },
-    {
-      "name": "Indra-Setup-2.0.0-setu.exe",
-      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v2.0.0-setu/Indra-Setup-2.0.0-setu.exe",
-      "size": 357665067
+      "name": "indra-v2.0.0-setu-demo.mp4",
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v2.0.1-setu/indra-v2.0.0-setu-demo.mp4",
+      "size": 56327566
     },
     {
       "name": "SHA256SUMS.txt",
-      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v2.0.0-setu/SHA256SUMS.txt",
-      "size": 310
+      "browser_download_url": "https://github.com/Artyfowl1710/indra_Origo-Labs/releases/download/v2.0.1-setu/SHA256SUMS.txt",
+      "size": 201
     }
   ]
 }
