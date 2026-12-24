@@ -1,4 +1,4 @@
-export const CONTACT_EMAIL = 'origolabsbusiness@gmail.com'
+export const CONTACT_EMAIL = 'origolabs-business@origolabs.in'
 
 export const BRAND = {
   name: 'Indra',
@@ -25,10 +25,12 @@ export const BRAND = {
       location: 'INDIA',
       monogram: 'MK',
       email: CONTACT_EMAIL,
+      email: 'mihir@origolabs.in',
       links: [
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mihir-khatri-bbb57a37a/' },
         { label: 'GitHub', href: 'https://github.com/Artyfowl1710/indra_Origo-Labs' },
         { label: 'WEB', href: 'https://artyfowl1710.github.io/' },
+        { label: 'MAIL', href: 'mailto:mihir@origolabs.in?subject=Indra%20CEO%20Inquiry' },
       ],
     },
     {
@@ -42,7 +44,7 @@ export const BRAND = {
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kaivalya-sonawane/' },
         { label: 'GitHub', href: 'https://github.com/kaival775' },
         { label: 'ARCH', href: 'https://github.com/Artyfowl1710/indra_Origo-Labs/blob/main/docs/ARCHITECTURE.md' },
-        { label: 'MAIL', href: `mailto:${CONTACT_EMAIL}?subject=Indra%20CTO%20Inquiry` },
+        { label: 'MAIL', href: 'mailto:kaivalya@origolabs.in?subject=Indra%20CTO%20Inquiry' },
       ],
     },
     {
@@ -56,7 +58,7 @@ export const BRAND = {
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/divya-pandey-a90809279/' },
         { label: 'PILOT', href: '#pilot-form' },
         { label: 'SEC', href: 'https://github.com/Artyfowl1710/indra_Origo-Labs/blob/main/SECURITY.md' },
-        { label: 'MAIL', href: `mailto:${CONTACT_EMAIL}?subject=Indra%20Pilot%20%26%20Operations` },
+        { label: 'MAIL', href: 'mailto:divya@origolabs.in?subject=Indra%20Pilot%20%26%20Operations' },
       ],
     },
   ],

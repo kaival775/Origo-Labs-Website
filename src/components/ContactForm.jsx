@@ -2,11 +2,13 @@ import React, { useEffect, useRef, useState } from 'react'
 import { CheckCircle2, Mail, Send } from 'lucide-react'
 import { CONTACT_EMAIL } from '../data/indraData'
 
-const service = 'https://formsubmit.co'
+const endpoint = '/api/contact'
 const control = 'mt-2 w-full rounded-xl border border-white/15 bg-[#09090d] px-3.5 py-3 text-base text-white focus:border-[var(--accent-bright)]'
 
 export function ContactForm() {
   const [status, setStatus] = useState('idle')
+  const [ackSent, setAckSent] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
   const [note, setNote] = useState('')
   const accepted = status === 'accepted'
   const interest = useRef(null)
@@ -44,24 +46,36 @@ export function ContactForm() {
     }
     inFlight.current = true
     setStatus('sending')
+    setErrorMsg('')
+    const payload = {
+      name: String(data.get('name') || ''),
+      email: String(data.get('email') || ''),
+      organization: String(data.get('organization') || ''),
+      interest: String(data.get('interest') || 'General inquiry'),
+      message: String(data.get('message') || ''),
+      _honey: String(data.get('_honey') || ''),
+    }
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), 15000)
     try {
-      const response = await fetch(`${service}/ajax/${CONTACT_EMAIL}`, {
-        method: 'POST', headers: { Accept: 'application/json' },
-        body: data, signal: controller.signal, credentials: 'omit', redirect: 'error',
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+        credentials: 'omit',
+        redirect: 'follow',
       })
-      if (!response.ok) throw new Error('Request failed')
-      const result = await response.json()
-      if (/activat|confirm your email/i.test(result.message || '')) {
-        setStatus('activation')
-      } else if (result.success === true || result.success === 'true') {
-        setNote(data.get('message').slice(0, 96))
-        form.reset()
-        setStatus('accepted')
-      } else {
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok || !result.ok) {
+        setErrorMsg(result.error || '')
         setStatus('error')
+        return
       }
+      setAckSent(Boolean(result.ackSent))
+      setNote(payload.message.slice(0, 96))
+      form.reset()
+      setStatus('accepted')
     } catch {
       setStatus('error')
     } finally {
@@ -77,11 +91,9 @@ export function ContactForm() {
         <h3 className="font-display font-extrabold text-2xl uppercase text-white mt-1">Contact us</h3>
         <p className="text-sm text-[var(--muted-dark)] mt-2">Ask about Indra, share feedback or tell us what you’d like to automate.</p>
       </div>
-      <form action={`${service}/${CONTACT_EMAIL}`} method="post" onSubmit={submit}
+      <form action={endpoint} method="post" onSubmit={submit}
         onInput={e => { e.target.setCustomValidity(''); if (accepted) setNote(''); if (!sending) setStatus('idle') }}
         aria-busy={sending} aria-label="Contact Origo Labs">
-        <input type="hidden" name="_subject" value="Indra website inquiry | Origo Labs" />
-        <input type="hidden" name="_template" value="table" />
         <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
         <fieldset disabled={sending} className="space-y-4 text-sm text-white min-w-0">
           <div className="grid sm:grid-cols-2 gap-4">
@@ -112,7 +124,7 @@ export function ContactForm() {
           </label>
           <label className="flex items-start gap-3 text-sm text-zinc-300">
             <input type="checkbox" required className="mt-1 size-4 shrink-0 accent-indigo-500"/>
-            <span>I agree to send my details through FormSubmit so Origo Labs can reply. Please leave out passwords, API keys and confidential data.</span>
+            <span>I agree to send my details to Origo Labs so the team can reply. Please leave out passwords, API keys and confidential data.</span>
           </label>
           <div className="send-slot" data-state={status}>
             {accepted && note && (
@@ -130,8 +142,12 @@ export function ContactForm() {
               <div className="send-receipt">
                 <CheckCircle2 size={22} aria-hidden="true" />
                 <div>
-                  <strong>Thanks for reaching out.</strong>
-                  <p>Accepted for delivery to Origo Labs.</p>
+                  <strong>Mail sent to Origo Labs.</strong>
+                  <p>
+                    {ackSent
+                      ? `Delivered to ${CONTACT_EMAIL} and a confirmation email was sent to your inbox.`
+                      : `Delivered to ${CONTACT_EMAIL}.`}
+                  </p>
                 </div>
               </div>
             ) : (
@@ -143,10 +159,15 @@ export function ContactForm() {
         </fieldset>
       </form>
       <div role="status" className={accepted ? "sr-only" : "text-sm mt-4 text-zinc-200"}>
-        {status === 'accepted' && <span className="text-[var(--signal)]">Thanks! Your inquiry was accepted for delivery to Origo Labs.</span>}
-        {status === 'activation' && 'Our contact inbox is awaiting activation. Please use the email link below for now.'}
+        {status === 'accepted' && (
+          <span className="text-[var(--signal)]">
+            {ackSent
+              ? `Mail sent! We delivered your inquiry to ${CONTACT_EMAIL} and sent a confirmation to your inbox.`
+              : `Mail sent! Your inquiry was delivered to ${CONTACT_EMAIL}.`}
+          </span>
+        )}
         {status === 'offline' && 'This preview cannot send messages. Use the hosted website or email us below.'}
-        {status === 'error' && 'We couldn’t confirm submission. Your message is still here. Try again or email us directly.'}
+        {status === 'error' && (errorMsg || 'We couldn’t send your message right now. Your message is still here — try again or email us directly.')}
       </div>
       <div className="flex flex-wrap gap-4 mt-4 text-sm">
         <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex items-center gap-2 text-[var(--accent-bright)] break-all">

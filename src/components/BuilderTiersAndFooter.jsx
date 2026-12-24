@@ -359,9 +359,9 @@ export function BuilderTiersAndFooter() {
 
               <ol className="space-y-2.5 pt-2 list-none p-0">
                 {[
-                  ['01', 'Install & verify SHA256SUMS.txt', `${LINKS.guide}installation.md`],
-                  ['02', 'Connect a local model or cloud API', `${LINKS.guide}providers.md`],
-                  ['03', 'Try the guided walkthrough', `${LINKS.guide}judges.md`],
+                  ['01', 'Install & verify SHA256SUMS.txt', LINKS.guide],
+                  ['02', 'Connect a local model or cloud API', LINKS.localModels],
+                  ['03', 'Explore Nexus & Proof', LINKS.nexus],
                 ].map(([num, label, url]) => (
                   <li key={num}>
                     <a
