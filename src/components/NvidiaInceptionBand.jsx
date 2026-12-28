@@ -9,7 +9,7 @@ export function NvidiaInceptionBand() {
     <section
       id="nvidia-inception"
       aria-labelledby="nvidia-inception-heading"
-      className="bg-[var(--bg-dark)] px-[var(--pad)] pb-12"
+      className="bg-[var(--bg-dark)] px-[var(--pad)] py-12 sm:py-16 border-t border-white/10"
     >
       <div className="max-w-[1380px] mx-auto">
         <div className="rounded-2xl border border-white/12 bg-[#0c0c11]/95 px-6 py-7 sm:px-9 sm:py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
@@ -25,7 +25,7 @@ export function NvidiaInceptionBand() {
             </p>
           </div>
 
-          <div className="flex flex-col items-start md:items-end gap-2.5 shrink-0">
+          <div className="flex flex-col items-start md:items-center gap-2.5 shrink-0">
             {HAS_OFFICIAL_BADGE ? (
               <div className="p-2">
                 <img
