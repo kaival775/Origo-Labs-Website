@@ -460,6 +460,9 @@ export function BuilderTiersAndFooter() {
             </span>
             <BackToTop />
           </div>
+          <p className="pt-3 text-[11px] text-[var(--muted-light)] leading-relaxed max-w-4xl m-0">
+            © 2025 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.
+          </p>
         </div>
       </footer>
     </>

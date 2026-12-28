@@ -211,6 +211,21 @@ export function HeroSection({ onOpenDemo }) {
                 <span>ARCHITECTURE ↓</span>
               </a>
             </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.18, ease: [0.2, 0.75, 0.16, 1] }}
+              className="pt-2"
+            >
+              <a
+                href="#nvidia-inception"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0c0c11]/80 border border-white/15 text-xs text-[var(--muted-dark)] hover:text-white hover:border-[#76b900]/70 transition-colors"
+              >
+                <span className="w-1 h-3 rounded-sm shrink-0" style={{ backgroundColor: '#76b900' }} aria-hidden="true" />
+                <span>Member of the <strong className="text-white font-semibold">NVIDIA Inception</strong> program</span>
+              </a>
+            </motion.div>
           </div>
 
             <IndraCore paused={paused} setPaused={setPaused} active={scenarioIdx} select={selectScenario} />

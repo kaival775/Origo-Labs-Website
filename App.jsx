@@ -5,6 +5,7 @@ import { BRAND, QUESTIONS } from './src/data/indraData'
 import { Navbar } from './src/components/Navbar'
 import { BrandIntro } from './src/components/BrandIntro'
 import { HeroSection } from './src/components/HeroSection'
+import { NvidiaInceptionBand } from './src/components/NvidiaInceptionBand'
 import { ExecutorFlowSection } from './src/components/ExecutorFlowSection'
 import { PhilosophyAndEstimator } from './src/components/PhilosophyAndEstimator'
 import { WorkbenchAndWorkflow } from './src/components/WorkbenchAndWorkflow'
@@ -59,6 +60,8 @@ export default function App() {
 
       <main id="main">
         <HeroSection onOpenDemo={() => setDemoOpen(true)} />
+
+        <NvidiaInceptionBand />
 
         <ExecutorFlowSection />
 
