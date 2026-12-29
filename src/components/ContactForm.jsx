@@ -15,7 +15,7 @@ export function ContactForm() {
   useEffect(() => {
     function choosePartnership() {
       if (interest.current && !interest.current.closest('fieldset').disabled) {
-        interest.current.value = 'Corporate Harness design partnership'
+        interest.current.value = '30-day 100-SME pilot (₹25,000/mo)'
       }
     }
     window.addEventListener('indra:design-partner', choosePartnership)
@@ -87,9 +87,9 @@ export function ContactForm() {
   return (
     <div id="pilot-form" className="lg:col-span-7 min-w-0 studio-card p-5 sm:p-8">
       <div className="pb-4 mb-6 border-b border-white/10">
-        <div className="font-mono-tech text-xs text-[var(--accent-bright)]">ORIGO LABS</div>
-        <h3 className="font-display font-extrabold text-2xl uppercase text-white mt-1">Contact us</h3>
-        <p className="text-sm text-[var(--muted-dark)] mt-2">Ask about Indra, share feedback or tell us what you’d like to automate.</p>
+        <div className="font-mono-tech text-xs text-[var(--accent-bright)]">ORIGO LABS · INDRA FINANCE OS</div>
+        <h3 className="font-display font-extrabold text-2xl uppercase text-white mt-1">Book a live demo</h3>
+        <p className="text-sm text-[var(--muted-dark)] mt-2">See Indra run live on real Indian bank PDFs and a GSTR-2B JSON — or request a 30-day 100-SME pilot.</p>
       </div>
       <form action={endpoint} method="post" onSubmit={submit}
         onInput={e => { e.target.setCustomValidity(''); if (accepted) setNote(''); if (!sending) setStatus('idle') }}
@@ -109,18 +109,17 @@ export function ContactForm() {
           </label>
           <label className="block">Interested in
             <select ref={interest} className={control} name="interest">
+              <option>30-day 100-SME pilot (₹25,000/mo)</option>
+              <option>Mid-size CA firm plan (from ₹15,000/mo)</option>
+              <option>Live demo on Indian bank PDFs &amp; GSTR-2B JSON</option>
+              <option>AWS Mumbai private cloud setup</option>
+              <option>Local office PC / Mac mini setup</option>
               <option>General inquiry</option>
-              <option>Business pilot</option>
-              <option>Corporate Harness design partnership</option>
-              <option>Connect a local model</option>
-              <option>Help setting up local AI</option>
-              <option>Connect a cloud API</option>
-              <option>Product feedback</option>
             </select>
           </label>
           <label className="block">Message *
             <textarea className={control} name="message" required rows={4} maxLength={3000}
-              placeholder="How can we help?" />
+              placeholder="Share your SME client count, accounting software (Tally Prime, Zoho Books, etc.), and whether you prefer private cloud or office PC." />
           </label>
           <label className="flex items-start gap-3 text-sm text-zinc-300">
             <input type="checkbox" required className="mt-1 size-4 shrink-0 accent-indigo-500"/>

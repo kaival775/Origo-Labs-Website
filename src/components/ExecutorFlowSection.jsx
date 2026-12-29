@@ -4,46 +4,46 @@ import { EcosystemIcon, IndraLogoMark, SectionLabel } from './Primitives'
 
 const INPUT_NODES = [
   {
-    id: 'folder',
-    label: 'Project Folder',
-    sub: 'Scoped path grant',
-    rule: 'Native Electron folder bridge · never full drive or credentials',
+    id: 'banks',
+    label: 'Bank PDFs',
+    sub: '25+ Indian formats',
+    rule: 'HDFC, ICICI, SBI & 25+ messy digital or scanned bank statement formats',
     Icon: FolderLock,
     color: 'text-[#34d399]',
     fallbackY: 80,
   },
   {
-    id: 'rag',
-    label: 'Project RAG',
-    sub: 'Custom embeddings',
-    rule: 'Choose embeddings for your documents and retrieve relevant passages from approved files.',
+    id: 'gst',
+    label: 'GSTR-2B / IMS',
+    sub: 'JSON reconciliation',
+    rule: 'Flags mismatches, missed LUTs, wrong GST slabs, and Rule 88D (DRC-01C) blocks',
     Icon: Database,
     color: 'text-[#818cf8]',
     fallbackY: 140,
   },
   {
-    id: 'docker',
-    label: 'Docker Sandbox',
-    sub: 'Isolated execution',
-    rule: 'Zero silent fallback to unrestricted host shells',
+    id: 'tds',
+    label: 'TDS 2026-27',
+    sub: 'Deterministic rules',
+    rule: 'Tax Year 2026-27 TDS rules checked accurately with zero AI guesswork',
     Icon: Container,
     color: 'text-[#60a5fa]',
     fallbackY: 200,
   },
   {
     id: 'audit',
-    label: 'Audit Ledger',
-    sub: 'SQLite hash chain',
-    rule: 'DELETE-mode SQLite safety + signed desktop event records',
+    label: 'Audit Trail',
+    sub: 'Tamper-proof log',
+    rule: 'Locked, digitally signed history ready for DPDP & MCA Rule 11(g) reviews',
     Icon: ShieldCheck,
     color: 'text-[#f59e0b]',
     fallbackY: 260,
   },
   {
-    id: 'phone',
-    label: 'Phone Bridge',
-    sub: 'Telegram / WhatsApp',
-    rule: 'Optional allowlisted self-chat & authenticated Tailscale view',
+    id: 'approvals',
+    label: 'Partner Review',
+    sub: 'Human sign-off',
+    rule: 'Flags uncertain items so a partner or senior accountant approves before export',
     Icon: MessageSquare,
     color: 'text-[#c084fc]',
     fallbackY: 320,
@@ -52,42 +52,42 @@ const INPUT_NODES = [
 
 const OUTPUT_NODES = [
   {
-    id: 'local',
-    label: 'Local model',
-    sub: 'Your hardware',
-    rule: 'Connect a compatible model running on your computer or private server.',
-    eco: 'local',
+    id: 'vpc',
+    label: 'Private Cloud (India)',
+    sub: 'AWS Mumbai account',
+    rule: 'Pay-as-you-use servers under ₹3,500/month per 100 SME clients.',
+    eco: 'cloud',
     fallbackY: 80,
   },
   {
-    id: 'setup',
-    label: 'Setup help',
-    sub: 'Origo Labs',
-    rule: 'We’ll set up a local model and tune retrieval for your team.',
-    eco: 'setup',
+    id: 'local',
+    label: 'Office PC / Mac mini',
+    sub: 'On-premise option',
+    rule: 'Keep client bank statements strictly inside your office network.',
+    eco: 'local',
     fallbackY: 140,
   },
   {
-    id: 'cloud',
-    label: 'Cloud API',
-    sub: 'Your provider',
-    rule: 'Connect any compatible cloud API with your own credentials.',
-    eco: 'cloud',
+    id: 'setup',
+    label: 'CA Onboarding',
+    sub: 'Origo Labs team',
+    rule: 'Guided setup on your real Indian bank PDFs and GSTR-2B JSONs.',
+    eco: 'setup',
     fallbackY: 200,
   },
   {
-    id: 'artifacts',
-    label: 'Artifact Preview',
-    sub: 'DOCX / PPTX / Code',
-    rule: 'Inspect deliverables inside Indra before sharing with teammates',
+    id: 'tally',
+    label: 'Accounting Exports',
+    sub: 'Tally & Zoho Books',
+    rule: 'Balanced Tally Prime XML and Zoho Books-ready CSV exports — checked before import.',
     Icon: FileOutput,
     fallbackY: 260,
   },
   {
-    id: 'verifier',
-    label: 'Test Verifier',
-    sub: 'Exit-0 goal gate',
-    rule: 'Requires independent verifier pass without altering protected inputs',
+    id: 'receipts',
+    label: 'Audit Trail',
+    sub: 'MCA Rule 11(g)',
+    rule: 'Every check, change, and export carries a tamper-proof digital signature.',
     Icon: CheckCircle2,
     fallbackY: 320,
   },
@@ -99,7 +99,7 @@ function buildSmoothCurve(x1, y1, x2, y2) {
 }
 
 export function ExecutorFlowSection() {
-  const [selectedId, setSelectedId] = useState('folder')
+  const [selectedId, setSelectedId] = useState('banks')
   const stageRef = useRef(null)
   const hubRef = useRef(null)
   const leftIconRefs = useRef({})
@@ -184,16 +184,16 @@ export function ExecutorFlowSection() {
         <div className="grid lg:grid-cols-12 gap-8 items-end mb-12">
           <div className="lg:col-span-7">
             <div className="mb-4">
-              <SectionLabel index="02">THE ARCHITECTURE</SectionLabel>
+              <SectionLabel index="02">THE PIPELINE</SectionLabel>
             </div>
             <h2 className="kyma-h2 text-white m-0">
-              ONE HARNESS BETWEEN{' '}
-              <span className="text-[var(--accent-bright)]">YOUR FILES</span> AND{' '}
-              <span className="text-white/60">ANY MODEL.</span>
+              ONE WORKFLOW FROM{' '}
+              <span className="text-[var(--accent-bright)]">BANK PDFs</span> TO{' '}
+              <span className="text-white/60">CLEAN BOOKS.</span>
             </h2>
           </div>
           <p className="lg:col-span-5 text-sm sm:text-base text-[var(--muted-dark)] m-0">
-            Click any input guard or model target to trace how Indra enforces approvals, local retrieval, and exit-0 verification.
+            Click any input or output below to see how Indra checks your statements, matches GST &amp; TDS, and prepares clean exports privately.
           </p>
         </div>
 
@@ -303,11 +303,11 @@ export function ExecutorFlowSection() {
                   <IndraLogoMark className="w-8 h-8" />
                 </div>
                 <div className="font-display font-extrabold text-base tracking-tight text-white">
-                  Indra Harness
+                  Indra Finance OS
                 </div>
                 <div className="font-mono-tech text-[9px] text-[var(--signal)] mt-1 flex items-center gap-1">
                   <Lock className="w-2.5 h-2.5" />
-                  <span>APPROVAL-FIRST</span>
+                  <span>EXACT RULE MATH</span>
                 </div>
               </div>
             </div>
@@ -368,7 +368,7 @@ export function ExecutorFlowSection() {
               <span className="text-sm text-[var(--muted-dark)]">{selectedNode.rule}</span>
             </div>
             <span className="font-mono-tech text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[var(--signal)]">
-              NO HOST-SHELL FALLBACK
+              ZERO FOREIGN AI UPLOADS
             </span>
           </div>
         </div>

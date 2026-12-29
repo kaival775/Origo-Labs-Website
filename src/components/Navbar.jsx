@@ -67,7 +67,7 @@ export function Navbar() {
           >
             <IndraLogoMark className="w-7 h-7 text-[var(--accent-bright)] transition-transform duration-500 group-hover:rotate-45" />
             <span className="font-display font-extrabold text-lg tracking-[-0.04em] uppercase flex items-center gap-1.5">
-              <span>INDRA</span>
+              <span>INDRA FINANCE OS</span>
               <span className="hidden sm:inline font-mono-tech text-[10px] text-[var(--muted-dark)] font-medium">
                 / ORIGO LABS
               </span>
@@ -75,18 +75,18 @@ export function Navbar() {
           </a>
 
           <nav className="hidden lg:flex items-center gap-4 xl:gap-7 font-mono-tech text-[11px] text-[var(--muted-dark)]" aria-label="Primary">
-            <PrimaryLink href="#architecture">Architecture</PrimaryLink>
+            <PrimaryLink href="#architecture">Pipeline</PrimaryLink>
             <PrimaryLink href="#workbench">Workbench</PrimaryLink>
+            <PrimaryLink href="#tiers">Plans</PrimaryLink>
             <PrimaryLink href="#recorded-run">Proof</PrimaryLink>
-            <PrimaryLink href="./blog/">Blog</PrimaryLink>
             <PrimaryLink href="#builder">Founders</PrimaryLink>
-            <PrimaryLink href="#pilot-form">Contact us</PrimaryLink>
+            <PrimaryLink href="#pilot-form">Book demo</PrimaryLink>
             <span className="text-white/20">|</span>
             <span className="tabular-nums text-[var(--accent-bright)]">{clock}</span>
           </nav>
 
           <div className="flex items-center gap-2.5">
-            <DownloadLink compact>Get {release.tag}</DownloadLink>
+            <DownloadLink compact>Book pilot</DownloadLink>
 
             <span className="w-[92px]" aria-hidden="true" />
           </div>
@@ -213,7 +213,7 @@ export function Navbar() {
                 </div>
 
                 <div className="relative z-10 border-t border-white/10 pt-4 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] text-[var(--muted-dark)]">
-                  <span>WINDOWS x64 {release.isPrerelease ? 'CANDIDATE' : 'RELEASE'} · {release.tag}{release.codename ? ` (${release.codename.toUpperCase()})` : ''} · MIT LICENSE</span>
+                  <span>PRIVATE MUMBAI CLOUD · OFFICE PC / MAC MINI</span>
                   <span>LOCAL-FIRST · LOOPBACK DEFAULT · APPROVAL-FIRST</span>
                 </div>
               </div>

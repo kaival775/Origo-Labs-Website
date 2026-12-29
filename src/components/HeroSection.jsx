@@ -20,78 +20,78 @@ import { IndraLogoMark } from './Primitives'
 
 const HERO_SCENARIOS = [
   {
-    id: 'repair',
-    tab: '01 / Goal & Verifier',
-    badge: 'REVIEW CHECKS',
-    folder: 'Selected project folder',
-    model: 'Your cloud API',
-    prompt: 'Update the project code without changing protected files. Run the project checks.',
+    id: 'bank-tally',
+    tab: '01 / Bank Statements',
+    badge: 'READY TO EXPORT',
+    folder: 'Client: Acme Mfg Pvt Ltd',
+    model: 'Private Cloud (Mumbai) / Office PC',
+    prompt: 'Read HDFC & ICICI monthly PDFs, check opening & closing balances, and prepare clean entries for Tally Prime or Zoho Books.',
     steps: [
       {
         kind: 'retrieval',
-        title: 'Find relevant project context with RAG',
-        detail: 'Search indexed files and cite the requirements behind the proposed changes.',
-        status: 'INDEXED',
+        title: 'Read Bank Statements Automatically',
+        detail: 'Supports HDFC, ICICI, SBI & 25+ Indian bank PDFs with automatic balance matching.',
+        status: 'MATCHED',
         tone: 'blue',
       },
       {
         kind: 'approval',
-        title: 'One-Op Human Review Required',
-        detail: 'Review the proposed edits and the test command before execution.',
-        status: 'GATED',
+        title: 'Your Team Reviews Before Posting',
+        detail: 'Check flagged or uncertain entries before anything is sent to your accounting software.',
+        status: 'WAITING',
         tone: 'amber',
       },
       {
         kind: 'verify',
-        title: 'Check the result',
-        detail: 'Inspect test output and confirm that protected files are unchanged.',
-        status: 'REVIEW',
-        tone: 'mint',
-      },
-    ],
-  },
-  {
-    id: 'quarantine',
-    tab: '02 / Quarantine Guard',
-    badge: 'INJECTION BLOCKED',
-    folder: 'Selected policy documents',
-    model: 'Local model',
-    prompt: 'Summarize vendor policy exceptions and list approved escalation contacts.',
-    steps: [
-      {
-        kind: 'retrieval',
-        title: 'Pre-Index Offline Rule Scanner',
-        detail: 'Check documents for untrusted instructions before creating embeddings.',
-        status: 'SCANNED',
-        tone: 'blue',
-      },
-      {
-        kind: 'quarantine',
-        title: 'Document Quarantined Across All Channels',
-        detail: 'Exclude flagged content from search results and model context.',
-        status: 'BLOCKED',
-        tone: 'amber',
-      },
-      {
-        kind: 'verify',
-        title: 'Signed Audit Event Recorded',
-        detail: 'SQLite DELETE-mode store updated · Quarantine event signed locally',
+        title: 'Balanced Export + Tamper-Proof Log',
+        detail: 'Debits equal credits · Tally Prime XML & Zoho Books-ready CSV saved with audit proof.',
         status: 'VERIFIED',
         tone: 'mint',
       },
     ],
   },
   {
-    id: 'setup',
-    tab: '03 / Model setup',
-    badge: 'YOUR CHOICE',
-    folder: 'Selected project folder',
-    model: 'Local model or cloud API',
-    prompt: 'Choose where your model runs and how it uses your project files.',
+    id: 'gst-88d',
+    tab: '02 / GST & Credit Alerts',
+    badge: 'GST GUARD',
+    folder: 'Client: Bharat Exports LLP',
+    model: 'Local Office PC / Mac mini',
+    prompt: 'Compare purchase bills against supplier GST filings (GSTR-2B / IMS) and spot credit risks before the filing deadline.',
     steps: [
-      { kind: 'retrieval', title: 'Connect a model', detail: 'Run locally or connect a compatible cloud API with your own key.', status: 'PROVIDER', tone: 'blue' },
-      { kind: 'approval', title: 'Choose your embeddings', detail: 'Match the embedding model to your documents, languages and hardware.', status: 'RAG', tone: 'amber' },
-      { kind: 'verify', title: 'Test your setup', detail: 'Ask a question about a project file and check the cited passage.', status: 'CHECK', tone: 'mint' },
+      {
+        kind: 'retrieval',
+        title: 'Automatic GSTR-2B & IMS Matching',
+        detail: 'Matches supplier GSTINs, invoice dates, taxable amounts, and LUT status.',
+        status: 'MATCHED',
+        tone: 'blue',
+      },
+      {
+        kind: 'quarantine',
+        title: 'Rule 88D & Slab Mismatches Flagged',
+        detail: 'Highlights potential ITC blocks (DRC-01C) and wrong GST slabs before filing.',
+        status: 'FLAGGED',
+        tone: 'amber',
+      },
+      {
+        kind: 'verify',
+        title: 'Locked Audit Record Saved',
+        detail: 'Stored inside the client’s private folder — ready for DPDP & MCA Rule 11(g) reviews.',
+        status: 'SAVED',
+        tone: 'mint',
+      },
+    ],
+  },
+  {
+    id: 'tds-2026',
+    tab: '03 / TDS 2026-27',
+    badge: 'RULES APPLIED',
+    folder: 'Client: Deccan Logistics',
+    model: 'Private Cloud (under ₹3,500/mo)',
+    prompt: 'Check vendor payments under Tax Year 2026-27 TDS rules and flag missing PANs or expiring certificates.',
+    steps: [
+      { kind: 'retrieval', title: 'Vendor & Tax Section Checks', detail: 'Checks PAN status, limits, and Tax Year 2026-27 TDS rates automatically.', status: 'CHECKED', tone: 'blue' },
+      { kind: 'approval', title: 'Exceptions Held for Review', detail: 'Flags missing PANs, lower-deduction certificates, and LUT expiries in one list.', status: 'REVIEW', tone: 'amber' },
+      { kind: 'verify', title: 'Accounting Export Ready & Logged', detail: 'Balanced entries ready for import with a signed, uneditable audit record.', status: 'READY', tone: 'mint' },
     ],
   },
 ]
@@ -140,7 +140,7 @@ export function HeroSection({ onOpenDemo }) {
   const [approvedDemo, setApprovedDemo] = useState(false)
 
   const scenario = HERO_SCENARIOS[scenarioIdx]
-  const waiting = scenario.id === 'repair' && !approvedDemo
+  const waiting = scenario.id === 'bank-tally' && !approvedDemo
   function selectScenario(index) {
     setScenarioIdx(index)
     setApprovedDemo(false)
@@ -170,7 +170,7 @@ export function HeroSection({ onOpenDemo }) {
               <span className="text-white">{BRAND.fullName}</span>
               <span className="text-white/25">·</span>
               <span className="text-[var(--accent-bright)]">
-                {release.tag}{release.codename ? ` · ${release.codename}` : ''}
+                1,000+ HF Downloads
               </span>
               <span className="w-2 h-2 rounded-full bg-[var(--signal)] animate-blink-dot" />
             </div>
@@ -182,7 +182,7 @@ export function HeroSection({ onOpenDemo }) {
               className="hero-h1-wrap"
             >
               <h1>
-                A harness that<br /><HeroCompletion paused={paused} />
+                Accounting AI that<br /><HeroCompletion paused={paused} />
               </h1>
             </motion.div>
 
@@ -192,7 +192,7 @@ export function HeroSection({ onOpenDemo }) {
               transition={{ duration: 0.55, delay: 0.08, ease: [0.2, 0.75, 0.16, 1] }}
               className="text-base sm:text-xl text-[var(--muted-dark)] leading-relaxed max-w-2xl mx-auto m-0"
             >
-              Indra spots recurring failures in your AI agents, proposes fixes and tests them against past tasks. You decide which changes go live. Run locally on Windows with your choice of model.
+              Built for Indian CA firms and accounting teams handling monthly books, GST, and TDS for dozens or hundreds of businesses. Turn messy bank PDFs into clean, checked entries ready for Tally Prime or Zoho Books — with all client data kept strictly private.
             </motion.p>
 
             <motion.div
@@ -201,14 +201,14 @@ export function HeroSection({ onOpenDemo }) {
               transition={{ duration: 0.55, delay: 0.14, ease: [0.2, 0.75, 0.16, 1] }}
               className="core-actions"
             >
-              <DownloadLink>Get for Windows</DownloadLink>
+              <DownloadLink>Book live demo</DownloadLink>
               <WatchDemo onClick={onOpenDemo} />
 
               <a
-                href="#architecture"
+                href="#tiers"
                 className="inline-flex items-center gap-1.5 px-4 h-12 font-mono-tech text-xs text-[var(--muted-dark)] hover:text-white transition-colors"
               >
-                <span>ARCHITECTURE ↓</span>
+                <span>PLANS FROM ₹15K ↓</span>
               </a>
             </motion.div>
 
@@ -253,7 +253,7 @@ export function HeroSection({ onOpenDemo }) {
                   </div>
                   <div className="flex items-center gap-2 font-mono-tech text-[11px] text-white">
                     <IndraLogoMark className="w-4 h-4 text-[var(--accent-bright)]" />
-                    <span>Indra Workbench / Simulation</span>
+                    <span>Indra Finance OS / Workflow Simulation</span>
                   </div>
                 </div>
 
@@ -285,7 +285,7 @@ export function HeroSection({ onOpenDemo }) {
                   <div>
                     <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] mb-2 flex items-center gap-1.5">
                       <FolderLock className="w-3.5 h-3.5 text-[var(--accent-bright)]" />
-                      <span>GRANTED PROJECT SCOPE</span>
+                      <span>PRIVATE CLIENT FOLDER</span>
                     </div>
                     <div className="p-2.5 rounded-lg bg-[#09090d] border border-white/10 font-mono-tech text-[11px] text-white truncate">
                       {scenario.folder}
@@ -294,12 +294,12 @@ export function HeroSection({ onOpenDemo }) {
 
                   <div className="space-y-1.5">
                     <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">
-                      ACTIVE BOUNDARIES
+                      PRIVACY &amp; SAFETY
                     </div>
                     {[
-                      { icon: Database, label: 'RAG & embeddings', val: 'LOCAL' },
-                      { icon: Lock, label: 'Loopback Backend', val: '127.0.0.1' },
-                      { icon: ShieldCheck, label: 'Host-Shell Fallback', val: 'DISABLED' },
+                      { icon: Database, label: 'Where Data Lives', val: 'INDIA / OFFICE' },
+                      { icon: Lock, label: 'Audit Ready', val: 'DPDP + 11(g)' },
+                      { icon: ShieldCheck, label: 'Foreign AI APIs', val: 'NEVER USED' },
                     ].map((row) => {
                       const Icon = row.icon
                       return (
@@ -319,7 +319,7 @@ export function HeroSection({ onOpenDemo }) {
 
                   <div className="pt-2 border-t border-white/10">
                     <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] mb-1">
-                      ACTIVE MODEL ROUTE
+                      WHERE IT RUNS
                     </div>
                     <div className="font-mono-tech text-[11px] text-white truncate">
                       {scenario.model}
@@ -334,7 +334,7 @@ export function HeroSection({ onOpenDemo }) {
                     <div className="space-y-1 min-w-0 flex-1">
                       <div className="font-mono-tech text-[10px] text-[var(--muted-dark)] flex items-center gap-1.5">
                         <FileCode2 className="w-3 h-3 text-[var(--accent-bright)]" />
-                        <span>SCOPED GOAL CONTRACT</span>
+                        <span>SAMPLE TASK</span>
                       </div>
                       <p className="text-sm text-white font-medium m-0">{scenario.prompt}</p>
                     </div>
@@ -347,11 +347,11 @@ export function HeroSection({ onOpenDemo }) {
                   <div className="space-y-2.5">
                     {scenario.steps.map((original, idx) => {
                       const step = waiting && original.kind === 'verify'
-                        ? { ...original, title: 'Verification pending', detail: 'Approve the change to simulate running the tests.', status: 'WAITING', tone: 'blue' }
+                        ? { ...original, title: 'Waiting for your review', detail: 'Click “Approve step” above to see the balanced export & audit record.', status: 'WAITING', tone: 'blue' }
                         : approvedDemo && original.kind === 'approval'
-                          ? { ...original, title: 'Change approved', status: 'APPROVED', tone: 'mint' }
+                          ? { ...original, title: 'Approved by reviewer', status: 'APPROVED', tone: 'mint' }
                           : original
-                      const isGate = step.kind === 'approval' && scenario.id === 'repair'
+                      const isGate = step.kind === 'approval' && scenario.id === 'bank-tally'
                       const badgeColor =
                         step.tone === 'mint'
                           ? 'bg-[var(--signal)]/20 text-[var(--signal)]'
@@ -411,7 +411,7 @@ export function HeroSection({ onOpenDemo }) {
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[10px] text-[var(--muted-dark)]">
                     <span className="inline-flex items-center gap-1.5">
                       <Terminal className="w-3.5 h-3.5 text-[var(--accent-bright)]" />
-                      <span>PROVENANCE LEDGER: HASH-CHAINED · MIT LICENSE</span>
+                      <span>TAMPER-PROOF AUDIT RECORD · DPDP &amp; MCA RULE 11(g)</span>
                     </span>
                     <span className="text-white/75">SIMULATION · NO FILES CHANGED</span>
                   </div>
@@ -425,10 +425,10 @@ export function HeroSection({ onOpenDemo }) {
       <div className="arch-grid arch-section bg-[var(--bg-cream)] text-[var(--ink-dark)] border-b border-black/10">
         <div className="max-w-[1380px] mx-auto flex flex-wrap items-center justify-between gap-5 py-7">
           <div>
-            <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight">Use your own AI provider</h2>
-            <p className="mt-1 text-sm text-[var(--muted-light)]">Connect any compatible local model or cloud API. Prefer to run on your own hardware? We’ll set it up for you.</p>
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight">Bank statements, GST matching, TDS checks &amp; clean books — all in one place</h2>
+            <p className="mt-1 text-sm text-[var(--muted-light)]">Ready for Tally Prime, Zoho Books &amp; GST portal workflows. Runs privately in India or on your office computer for under ₹3,500/month per 100 SMEs.</p>
           </div>
-          <a href="#pilot-form" className="rounded-full bg-[var(--accent-strong)] px-5 py-3 text-sm font-semibold text-white">Get local setup help</a>
+          <a href="#workbench" className="rounded-full bg-[var(--accent-strong)] px-5 py-3 text-sm font-semibold text-white">Explore what’s included</a>
         </div>
       </div>
     </>

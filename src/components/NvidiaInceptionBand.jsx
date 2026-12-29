@@ -21,7 +21,7 @@ export function NvidiaInceptionBand() {
               NVIDIA Inception Program
             </h2>
             <p className="text-sm sm:text-base text-[var(--muted-dark)] leading-relaxed m-0">
-              Origo Labs is a member of the NVIDIA Inception program, accelerating local-first AI inference and developer tooling on Windows across CUDA, Vulkan, and CPU runtimes.
+              Origo Labs is a member of the NVIDIA Inception program, accelerating private, India-first financial AI and reliable accounting automation on private cloud and office hardware.
             </p>
           </div>
 

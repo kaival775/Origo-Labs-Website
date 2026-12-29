@@ -7,7 +7,6 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import {
   BRAND,
   DEPLOYMENT_TIERS,
-  formatReleaseSize,
   LINKS,
   NAV_SECTIONS,
   QUESTIONS,
@@ -24,7 +23,7 @@ import {
 
 export function BuilderTiersAndFooter() {
   const release = useLatestRelease()
-  const [tierMode, setTierMode] = useState('openSource')
+  const [tierMode, setTierMode] = useState('firmPlans')
   const activeTiers = DEPLOYMENT_TIERS[tierMode]
 
   return (
@@ -58,7 +57,7 @@ export function BuilderTiersAndFooter() {
           </div>
 
           <div className="my-12 sm:my-16">
-            <h3 className="font-display font-extrabold tracking-tight text-2xl mb-6">How we build Indra</h3>
+            <h3 className="font-display font-extrabold tracking-tight text-2xl mb-6">Four promises to every CA firm</h3>
             <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {SOUL_CHARTER.map(rule => (
                 <li key={rule.code} className="border-t border-black/15 pt-4">
@@ -108,14 +107,14 @@ export function BuilderTiersAndFooter() {
                 <SectionLabel index="09">ACCESS &amp; PILOTS</SectionLabel>
               </div>
               <h2 className="kyma-h2 text-white m-0">
-                OPEN SOURCE FIRST. <span className="text-[var(--accent-bright)]">PILOTS</span> WHEN READY.
+                PLANS FOR <span className="text-[var(--accent-bright)]">CA FIRMS</span> &amp; OPEN WEIGHTS.
               </h2>
             </div>
 
             <div className="inline-flex rounded-full border border-white/15 bg-[var(--surface-dark)] p-1">
               {[
-                ['openSource', 'OPEN SOURCE (MIT)'],
-                ['pilot', 'PILOT & VALIDATION'],
+                ['firmPlans', 'CA FIRM PLANS'],
+                ['openSource', 'OPEN WEIGHTS & CORE'],
               ].map(([key, label]) => (
                 <button
                   key={key}
@@ -199,11 +198,11 @@ export function BuilderTiersAndFooter() {
             <div className="lg:col-span-5">
               <div className="mb-5">
                 <SectionLabel index="10" light>
-                  FAQ &amp; ENGINEERING BRIEFS
+                  COMMON QUESTIONS
                 </SectionLabel>
               </div>
               <h2 className="kyma-h2 text-[#09090b] mb-6">
-                BEFORE YOU <span className="text-[var(--accent-strong)]">INSTALL.</span>
+                BEFORE YOU <span className="text-[var(--accent-strong)]">START.</span>
               </h2>
 
               <div className="p-5 studio-card-light flex items-center justify-between gap-4">
@@ -246,8 +245,9 @@ export function BuilderTiersAndFooter() {
             <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
               <div>
                 <h3 className="kyma-h2 text-[#09090b] m-0">
-                  ENGINEERING <span className="text-[var(--accent-strong)]">BLOG.</span>
+                  FROM OUR <span className="text-[var(--accent-strong)]">TEAM.</span>
                 </h3>
+                <p className="text-sm text-[var(--muted-light)] mt-2 mb-0">Older notes from building the core private AI engine behind Indra Finance OS.</p>
               </div>
 
               <a
@@ -301,73 +301,43 @@ export function BuilderTiersAndFooter() {
           <div className="grid lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-5 space-y-6">
               <SectionLabel index="11">
-                WINDOWS x64 / {release.tag}{release.codename ? ` — ${release.codename.toUpperCase()}` : ''}
+                LIVE DEMO · 30-DAY 100-SME PILOT
               </SectionLabel>
               <h2 className="kyma-h2 text-white">
-                TRY INDRA ON <span className="text-[var(--accent-bright)]">WINDOWS.</span>
+                SEE IT ON <span className="text-[var(--accent-bright)]">YOUR BANK PDFs.</span>
               </h2>
               <p className="text-base text-[var(--muted-dark)] leading-relaxed">
-                Verify <strong className="text-white">SHA256SUMS.txt</strong> before running the {release.tag} {release.isPrerelease ? 'unsigned candidate' : ''} installer.
+                Send a quick message and we’ll run <strong className="text-white">Indra Finance OS</strong> live on real Indian bank statements (HDFC, ICICI, SBI &amp; 25+ formats) and a <strong className="text-white">GSTR-2B file</strong>.
               </p>
 
               <FullWidthCta
-                href={release.installer?.url || release.releaseUrl}
-                target="_blank"
-                rel="noreferrer"
-                prefix="EXE"
+                href={`mailto:${BRAND.founder.email}?subject=Indra%20Finance%20OS%20Live%20Demo%20Request`}
+                prefix="DEMO"
               >
-                {release.installer
-                  ? `Download ${release.tag}${release.codename ? ` · ${release.codename}` : ''}${formatReleaseSize(release.installer.size) ? ` (${formatReleaseSize(release.installer.size)})` : ''}`
-                  : `Windows release ${release.tag} & checksums`}
+                Email {BRAND.founder.email}
               </FullWidthCta>
 
-              {(release.portable || release.vsix) && (
-                <div className="flex flex-wrap gap-2 font-mono-tech text-xs">
-                  {release.portable && (
-                    <a
-                      href={release.portable.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-dark)] border border-white/10 text-white hover:border-[var(--accent-bright)] transition-colors"
-                    >
-                      <span>Portable ZIP{formatReleaseSize(release.portable.size) ? ` (${formatReleaseSize(release.portable.size)})` : ''}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent-bright)]" />
-                    </a>
-                  )}
-                  {release.vsix && (
-                    <a
-                      href={release.vsix.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-dark)] border border-white/10 text-white hover:border-[var(--accent-bright)] transition-colors"
-                    >
-                      <span>VS Code Extension (.vsix)</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--accent-bright)]" />
-                    </a>
-                  )}
-                  <a
-                    href={release.releaseUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-dark)] border border-white/10 text-[var(--muted-dark)] hover:text-white hover:border-white/30 transition-colors"
-                  >
-                    <span>Release notes</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              )}
+              <div className="flex flex-wrap gap-2 font-mono-tech text-xs">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-dark)] border border-white/10 text-white">
+                  Starting ₹15,000 / mo
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-dark)] border border-[var(--accent)]/40 text-[var(--accent-bright)]">
+                  100-SME Pilot: ₹25,000 / mo
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--surface-dark)] border border-white/10 text-[var(--muted-dark)]">
+                  Private Cloud or Office PC
+                </span>
+              </div>
 
               <ol className="space-y-2.5 pt-2 list-none p-0">
                 {[
-                  ['01', 'Install & verify SHA256SUMS.txt', LINKS.guide],
-                  ['02', 'Connect a local model or cloud API', LINKS.localModels],
-                  ['03', 'Explore Nexus & Proof', LINKS.nexus],
+                  ['01', 'Share sample bank PDFs & GSTR-2B file', '#pilot-form'],
+                  ['02', 'See GST, Rule 88D & TDS checks live', '#recorded-run'],
+                  ['03', 'Review exports for Tally Prime & Zoho Books', '#architecture'],
                 ].map(([num, label, url]) => (
                   <li key={num}>
                     <a
                       href={url}
-                      target="_blank"
-                      rel="noreferrer"
                       className="flex items-center justify-between py-3 px-4 rounded-xl bg-[var(--surface-dark)] border border-white/10 hover:border-[var(--accent-bright)] transition-colors font-mono-tech text-xs"
                     >
                       <span className="flex items-center gap-3">
@@ -398,14 +368,14 @@ export function BuilderTiersAndFooter() {
                 </span>
               </div>
               <p className="text-sm text-[var(--muted-light)] leading-relaxed max-w-sm">
-                {release.tag}{release.codename ? ` (${release.codename})` : ''} · MIT open source · Windows x64<br />
+                Indra Finance OS · Origo Labs · NVIDIA Inception program member<br />
                 SPIT Mumbai · Mihir Khatri, Kaivalya Sonawane &amp; Divya Pandey
               </p>
               <p className="text-sm text-[var(--muted-light)] leading-relaxed max-w-sm">
-                <a className="underline" href="#pilot-form" onClick={() => window.dispatchEvent(new Event('indra:design-partner'))}>Join as a Corporate Harness design partner.</a>
+                <a className="underline" href="#download" onClick={() => window.dispatchEvent(new Event('indra:design-partner'))}>Book a 30-day 100-SME pilot (₹25,000/month).</a>
               </p>
               <p className="text-xs text-[var(--muted-light)] leading-relaxed max-w-sm">
-                Hosted APIs receive the context you send. Choose local inference to keep prompts on your machine.
+                Client financial data stays inside your own private cloud in Mumbai or on your office PC / Mac mini.
               </p>
               <div className="font-mono-tech text-xs space-y-1">
                 <div>
@@ -456,7 +426,7 @@ export function BuilderTiersAndFooter() {
 
           <div className="pt-6 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] text-[var(--muted-light)]">
             <span>
-              © 2026 INDRA BY ORIGO LABS · MIHIR KHATRI, KAIVALYA SONAWANE &amp; DIVYA PANDEY · MIT LICENSED
+              © 2026 INDRA FINANCE OS BY ORIGO LABS · MIHIR KHATRI, KAIVALYA SONAWANE &amp; DIVYA PANDEY
             </span>
             <BackToTop />
           </div>

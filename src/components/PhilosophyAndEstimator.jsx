@@ -9,8 +9,8 @@ import {
 import { ScrollRevealStatement, SectionLabel } from './Primitives'
 
 export function PhilosophyAndEstimator() {
-  const [filesCount, setFilesCount] = useState(120)
-  const [weeklyRuns, setWeeklyRuns] = useState(25)
+  const [filesCount, setFilesCount] = useState(100)
+  const [weeklyRuns, setWeeklyRuns] = useState(65)
   const [inferenceMode, setInferenceMode] = useState('local')
   const [strictGuard, setStrictGuard] = useState(true)
 
@@ -32,20 +32,31 @@ export function PhilosophyAndEstimator() {
   )
 
   const estimate = useMemo(() => {
-    const indexMb = Math.max(1, Math.round(filesCount * 0.045))
-    const checkpoints = weeklyRuns * (strictGuard ? 3 : 1)
-
+    const spotCompute = Math.max(850, Math.round((filesCount / 100) * 3400))
+    const planLabel =
+      filesCount <= 60
+        ? '₹15,000 / mo · Mid-Size CA Firm'
+        : filesCount <= 120
+        ? '₹25,000 / mo · 100-SME Pilot'
+        : 'Custom · Enterprise / Multi-Office'
+    const juniorSeats = Math.max(1, Math.ceil(filesCount / 28))
     const hosted = inferenceMode === 'hosted'
-    const boundary = hosted ? 'Selected context goes to your cloud provider' : 'Run inference on your own hardware'
+    const boundary = hosted
+      ? 'Your own private cloud in Mumbai · Zero foreign uploads'
+      : 'Local office PC / Mac mini · Stays inside your office'
     const posture = hosted
-      ? 'Connect a compatible cloud API with your own credentials.'
-      : inferenceMode === 'guided'
-        ? 'We’ll help you install a local model and configure retrieval for your files.'
-        : 'Connect your local model and choose embeddings for your documents.'
+      ? `Pay-as-you-use cloud servers est. ~₹${spotCompute.toLocaleString('en-IN')}/mo for ${filesCount} SMEs (under ₹3,500/mo per 100 SMEs).`
+      : `Runs privately on existing office hardware · zero cloud server bill.`
 
     return {
-      indexMb,
-      checkpoints,
+      primaryValue: hosted ? `₹${spotCompute.toLocaleString('en-IN')}` : '₹0 cloud',
+      primaryCaption: hosted
+        ? `EST. MONTHLY CLOUD SERVER COST (${filesCount} SMEs)`
+        : 'OFFICE PC / MAC MINI · NO CLOUD FEES',
+      planLabel,
+      juniorSeats,
+      hoursSaved: `${weeklyRuns}%`,
+      auditMode: strictGuard ? 'Signed audit log (MCA Rule 11(g) ready)' : 'Standard local history',
       boundary,
       posture,
     }
@@ -66,8 +77,8 @@ export function PhilosophyAndEstimator() {
             <div className="lg:col-span-8">
               <ScrollRevealStatement
                 light
-                text="MODELS PROPOSE WORK. HARNESSES OWN PERMISSIONS. EVIDENCE PROVES THE RESULT."
-                highlights={['HARNESSES', 'PERMISSIONS', 'EVIDENCE']}
+                text="EXACT ACCOUNTING MATH. TOTAL DATA PRIVACY. AUDIT-READY LOGS."
+                highlights={['EXACT', 'PRIVACY.', 'LOGS.']}
               />
             </div>
 
@@ -156,15 +167,15 @@ export function PhilosophyAndEstimator() {
           <div className="grid lg:grid-cols-12 gap-8 items-end mb-10">
             <div className="lg:col-span-8">
               <div className="font-mono-tech text-xs text-[var(--muted-light)] mb-3">
-                INTERACTIVE BOUNDARY PLANNER
+                CA FIRM ROI &amp; COMPUTE PLANNER
               </div>
               <h2 className="kyma-h2 text-[#09090b] m-0">
-                MODEL YOUR WORKSPACE <span className="text-[var(--accent-strong)]">BOUNDARY.</span>
+                ESTIMATE YOUR <span className="text-[var(--accent-strong)]">RECONCILIATION SAVINGS.</span>
               </h2>
             </div>
-            <p className="lg:col-span-4 text-sm text-[var(--muted-light)] font-medium m-0">
-              Adjust your document count, weekly tasks and model setup to estimate storage and review needs.
-            </p>
+            <div className="lg:col-span-4 text-sm text-[var(--muted-light)] font-medium m-0">
+              Slide your client count and choose cloud or office setup to see estimated server cost, staff capacity relief, and the best plan.
+            </div>
           </div>
 
           <div className="bg-[#09090b] text-[var(--ink-light)] scroll-panel rounded-2xl border border-zinc-800 p-6 sm:p-10 shadow-2xl">
@@ -173,70 +184,69 @@ export function PhilosophyAndEstimator() {
                 <div>
                   <div className="flex justify-between items-center mb-3">
                     <label htmlFor="files-range" className="font-mono-tech text-xs text-[var(--muted-dark)]">
-                      01 / SCOPED PROJECT DOCUMENTS
+                      01 / SME CLIENTS MANAGED
                     </label>
                     <span className="font-mono-tech text-lg font-bold text-[var(--accent-bright)] tabular-nums">
-                      {filesCount} FILES
+                      {filesCount} SMEs
                     </span>
                   </div>
                   <input
                     id="files-range"
                     type="range"
-                    min="10"
-                    max="1000"
-                    step="10"
+                    min="25"
+                    max="500"
+                    step="25"
                     value={filesCount}
                     onChange={(e) => setFilesCount(Number(e.target.value))}
                     className="indra-slider"
                     style={{
-                      background: `linear-gradient(90deg, var(--accent) ${((filesCount - 10) / 990) * 100}%, #27272a ${((filesCount - 10) / 990) * 100}%)`,
+                      background: `linear-gradient(90deg, var(--accent) ${((filesCount - 25) / 475) * 100}%, #27272a ${((filesCount - 25) / 475) * 100}%)`,
                     }}
                   />
                   <div className="flex justify-between font-mono-tech text-[10px] text-white/40 mt-1.5">
-                    <span>10 FILES</span>
-                    <span>500 FILES</span>
-                    <span>1,000 FILES</span>
+                    <span>25 SMEs</span>
+                    <span>250 SMEs</span>
+                    <span>500 SMEs</span>
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between items-center mb-3">
                     <label htmlFor="runs-range" className="font-mono-tech text-xs text-[var(--muted-dark)]">
-                      02 / WEEKLY AGENT TASKS
+                      02 / TARGET RECONCILIATION HOURS CUT
                     </label>
                     <span className="font-mono-tech text-lg font-bold text-[var(--accent-bright)] tabular-nums">
-                      {weeklyRuns} TASKS / WK
+                      {weeklyRuns}% SAVED
                     </span>
                   </div>
                   <input
                     id="runs-range"
                     type="range"
-                    min="5"
-                    max="150"
+                    min="60"
+                    max="75"
                     step="5"
                     value={weeklyRuns}
                     onChange={(e) => setWeeklyRuns(Number(e.target.value))}
                     className="indra-slider"
                     style={{
-                      background: `linear-gradient(90deg, var(--accent) ${((weeklyRuns - 5) / 145) * 100}%, #27272a ${((weeklyRuns - 5) / 145) * 100}%)`,
+                      background: `linear-gradient(90deg, var(--accent) ${((weeklyRuns - 60) / 15) * 100}%, #27272a ${((weeklyRuns - 60) / 15) * 100}%)`,
                     }}
                   />
                   <div className="flex justify-between font-mono-tech text-[10px] text-white/40 mt-1.5">
-                    <span>5 TASKS</span>
-                    <span>75 TASKS</span>
-                    <span>150 TASKS</span>
+                    <span>60%</span>
+                    <span>65%–70%</span>
+                    <span>75%</span>
                   </div>
                 </div>
 
                 <div>
                   <div className="font-mono-tech text-xs text-[var(--muted-dark)] mb-3">
-                    03 / MODEL SETUP
+                    03 / DEPLOYMENT ENVIRONMENT
                   </div>
-                  <div className="grid sm:grid-cols-3 gap-2.5">
+                  <div className="grid sm:grid-cols-2 gap-2.5">
                     {[
-                      ['local', 'Local model'],
-                      ['hosted', 'Cloud API'],
-                      ['guided', 'Set it up for me'],
+                      ['hosted', 'Private cloud (Mumbai)'],
+                      ['local', 'Office PC / Mac mini'],
                     ].map(([id, label]) => (
                       <button
                         key={id}
@@ -258,15 +268,15 @@ export function PhilosophyAndEstimator() {
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10">
                   <div>
                     <div className="font-mono-tech text-xs text-white">
-                      POST-UNTRUSTED ONE-OP HUMAN REVIEW + QUARANTINE
+                      DPDP &amp; MCA RULE 11(g) SIGNED AUDIT TRAIL
                     </div>
                     <div className="text-xs text-[var(--muted-dark)] mt-0.5">
-                      Mandatory in Indra when untrusted tool or document text enters context.
+                      Every bank entry, GST check, and Tally XML voucher gets an Ed25519 receipt.
                     </div>
                   </div>
                   <div className="inline-flex rounded-full border border-white/15 bg-[#121218] p-1">
                     {[
-                      [true, 'ENABLED'],
+                      [true, 'ED25519 ON'],
                       [false, 'STANDARD'],
                     ].map(([val, lbl]) => (
                       <button
@@ -290,13 +300,13 @@ export function PhilosophyAndEstimator() {
               <div className="lg:col-span-5 rounded-2xl bg-[#121218] border border-white/10 p-6 flex flex-col justify-between gap-6">
                 <div>
                   <div className="font-mono-tech text-[11px] text-[var(--muted-dark)] mb-2">
-                    ESTIMATED RAG INDEX SIZE
+                    RECOMMENDED PLAN · {estimate.planLabel.toUpperCase()}
                   </div>
                   <div className="font-display font-extrabold text-5xl sm:text-6xl text-[var(--accent-bright)] tracking-[-0.04em] tabular-nums">
-                    ~{estimate.indexMb} MB
+                    {estimate.primaryValue}
                   </div>
                   <div className="font-mono-tech text-[11px] text-white/70 mt-2">
-                    LOCAL VECTOR INDEX ONLY · MODEL FILES EXCLUDED
+                    {estimate.primaryCaption}
                   </div>
                 </div>
 
@@ -304,33 +314,34 @@ export function PhilosophyAndEstimator() {
                   <div className="flex items-start gap-3">
                     <Lock className="w-4 h-4 text-[var(--signal)] shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">WHERE YOUR DATA GOES</div>
+                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">DATA RESIDENCY</div>
                       <div className="font-mono-tech text-xs text-white font-bold">{estimate.boundary}</div>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <Cpu className="w-4 h-4 text-[var(--accent-bright)] shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">YOUR SETUP</div>
+                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">COMPUTE &amp; CAPACITY</div>
                       <div className="text-xs text-white/90">{estimate.posture}</div>
-                      {inferenceMode === 'guided' && (
-                        <a className="inline-block mt-2 text-sm text-[var(--accent-bright)] underline" href="#pilot-form">Request local setup</a>
-                      )}
+                      <div className="text-xs text-[var(--muted-dark)] mt-1">
+                        Relieves heavy manual work across ~{estimate.juniorSeats} junior accountant seat{estimate.juniorSeats > 1 ? 's' : ''} (25–30 SMEs/head baseline).
+                      </div>
+                      <a className="inline-block mt-2 text-sm text-[var(--accent-bright)] underline" href="#download">Book a live demo</a>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <ShieldAlert className="w-4 h-4 text-[var(--ember)] shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">HUMAN APPROVAL CHECKPOINTS</div>
+                      <div className="font-mono-tech text-[10px] text-[var(--muted-dark)]">RECON TIME &amp; AUDIT</div>
                       <div className="font-mono-tech text-xs text-white">
-                        ~{estimate.checkpoints} REVIEWS PER WEEK
+                        {estimate.hoursSaved} FEWER RECON HOURS · {estimate.auditMode.toUpperCase()}
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <p className="text-[11px] text-[var(--muted-dark)] leading-relaxed m-0">
-                  Estimates assume 45 KB per file and one or three reviews per task, depending on review mode. Actual size depends on document length, chunking and your choice of embeddings.
+                  Planning estimate based on our pilot design: under ₹3,500/mo cloud server cost per 100 SMEs and 60%–75% fewer reconciliation hours. Exact savings depend on statement volume and GST complexity.
                 </p>
               </div>
             </div>
